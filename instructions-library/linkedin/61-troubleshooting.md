@@ -17,7 +17,7 @@ who: profile owner / agent
 | `linkedin_check_connection` → "client_id/client_secret required" | `LINKEDIN_CLIENT_ID_*` or `LINKEDIN_CLIENT_SECRET_*` is missing from the token file | Run `get_token.py` again (module 11), it writes both |
 | `get_token.py` ends with "No response from LinkedIn" | The redirect URI doesn't match, or the browser never came back | Compare with module 10, try another `--redirect-uri` port |
 | selftest can't reach `api.linkedin.com` | A firewall or VPN blocks it | Check that `https://api.linkedin.com` and `https://www.linkedin.com` open on your computer |
-| The post went out without its image or link | `image` or `article_url` wasn't passed, or the image wasn't uploaded first | Module 20, the two-step image process |
+| The post went out without its image or link | `image` or `article_url` wasn't passed, or `linkedin_upload_image` wasn't called first | Module 20, the two-step image process |
 | `linkedin_create_post` → HTTP 426 "Requested version ... is not active" | LinkedIn retired the version in `LINKEDIN_API_VERSION` (**happened 2026-12-29** with the old default `202411`) | 1) Set a current `LINKEDIN_API_VERSION` in the token file (module 62, format `YYYYMM`). 2) **Quit the Claude app completely and reopen it.** The connector reads its settings once at startup, so editing the file alone changes nothing |
 
 If you can't find the cause, tell the person the exact error (without the token) and what you were doing. LinkedIn Developer support is reachable through developers.linkedin.com. We haven't checked the address of an API status page, so don't guess it.
