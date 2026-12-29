@@ -1,65 +1,65 @@
 ---
 module: 21-meta-app-organic
-status: перевірено 2026-12-04 (тестовий застосунок)
-time: ~15 хв
-who: адміністратор портфоліо (з повним доступом до сторінки та Instagram)
+status: tested 2026-12-04 (test app)
+time: ~15 min
+who: portfolio admin with full access to the page and Instagram
 ---
 
-# 21. Застосунок Meta для органіки
+# 21. Meta app for posts and comments
 
-## Навіщо
-Офіційного MCP для органіки немає. Щоб Claude публікував пости, працював з коментарями і читав статистику сторінки та Instagram, потрібен власний застосунок Meta з доступом до Graph API.
+## Why
+There is no official MCP for posts and comments. For Claude to publish, work with comments and read stats for your page and Instagram, you need your own Meta app with Graph API access.
 
-## Передумови
-- Модулі 10–11 пройдено, Instagram прив'язано до сторінки.
-- Обліковий запис розробника на https://developers.facebook.com (якщо вже є хоч один застосунок, він точно є).
-- Під рукою пароль від Facebook: Meta попросить ввести його ще раз при створенні застосунку.
+## Requirements
+- Modules 10-11 are done, Instagram is linked to the page.
+- A developer account at https://developers.facebook.com.
+- Your Facebook password at hand. Meta asks for it again when you create the app.
 
-## Кроки
-1. https://developers.facebook.com/apps → зелена кнопка **Create App** (справа вгорі).
-2. Може з'явитися вікно «There's a new way to create apps with Meta» → **Create app**.
-3. **App details:** назва `<Компанія> Organic Tools` (до 30 символів). Email підставляється автоматично, перевірте, що він робочий → **Next**.
-4. **Use cases:** потрібних варіантів **немає** у фільтрі Featured. Зліва виберіть фільтр **Content management** і відмітьте:
-   - **Manage messaging & content on Instagram**;
-   - **Manage everything on your Page**.
-   Внизу має бути «2 use cases added». Threads, Ads, WhatsApp не відмічаємо → **Next**.
-5. **Business:** виберіть портфоліо клієнта (не плутайте з іншими портфоліо в списку) → **Next**. Непідтверджене (unverified) портфоліо підходить.
-6. **Requirements:** має бути «No requirements identified» → **Next**.
-7. **Overview:** перевірте все → **Create app**. Натискаючи, ви погоджуєтесь з Meta Platform Terms.
-8. Вікно «Please re-enter your password» → людина вводить **свій** пароль сама (Claude паролі не вводить).
-9. Відкриється Dashboard застосунку, закрийте вітальне вікно. Режим лишається Development (у меню «Публікація: Unpublished»).
-10. Меню зліва **Use cases** (може бути «Сценарії використання») → **Manage everything on your Page → Customize**. Закрийте підказку «Learn how to customize» (**Done**). Натисніть **Add** біля:
-    - `pages_manage_posts`, `pages_manage_engagement`, `pages_read_engagement`, `pages_read_user_content`, `read_insights`.
-    `pages_show_list`, `business_management`, `public_profile` уже додані автоматично.
-    Для `pages_read_engagement` з'явиться вікно «will affect other use cases» → **Add**.
-    Якщо вискочить «Something went wrong» → OK і натисніть Add ще раз (у тесті допомогло з другої спроби).
-11. **Use cases → Manage messaging & content on Instagram → Customize → Permissions and features** (пункт зліва). Натисніть **Add** біля:
-    - `instagram_basic`, `instagram_content_publish`, `instagram_manage_comments`, `instagram_manage_insights`;
-    - опційно: `instagram_manage_messages`.
-    **Не** беріть дозволи з назвою `instagram_business_*`: вони для входу через Instagram, а нам потрібен вхід через Facebook (один токен на сторінку й Instagram).
-    Вкладку «API setup with Facebook login» налаштовувати не треба: для токена через Graph API Explorer достатньо доданих дозволів. (Meta пише, що Instagram login для нових застосунків недоступний, замість нього «Unified login», це нормально.)
-12. Ролі: людина, яка створила застосунок, автоматично Administrator. Іншим співробітникам: **App roles → Roles → Add People**.
-13. Портфоліо: застосунок з'являється в Business Settings → Accounts → **Apps** автоматично, якщо на кроці 5 вибрали портфоліо.
+## Steps
+1. https://developers.facebook.com/apps → the green **Create App** button (top right).
+2. You may see "There's a new way to create apps with Meta" → **Create app**.
+3. **App details:** name it `<Company> Organic Tools` (up to 30 characters). The email is filled in, check that it works → **Next**.
+4. **Use cases:** the ones you need are **not** under Featured. Choose the **Content management** filter on the left and tick:
+   - **Manage messaging & content on Instagram**
+   - **Manage everything on your Page**
+   At the bottom it should say "2 use cases added". Skip Threads, Ads and WhatsApp → **Next**.
+5. **Business:** choose your portfolio (don't mix it up with others in the list) → **Next**. An unverified portfolio is fine.
+6. **Requirements:** it should say "No requirements identified" → **Next**.
+7. **Overview:** check everything → **Create app**. By clicking you accept the Meta Platform Terms.
+8. "Please re-enter your password" → the person types **their own** password (Claude doesn't type passwords).
+9. The app's Dashboard opens. Close the welcome window. The app stays in Development mode (Publish: Unpublished).
+10. **Use cases** on the left → **Manage everything on your Page → Customize**. Close the "Learn how to customize" tip (**Done**). Click **Add** next to:
+    - `pages_manage_posts`, `pages_manage_engagement`, `pages_read_engagement`, `pages_read_user_content`, `read_insights`
+    `pages_show_list`, `business_management` and `public_profile` are already there.
+    For `pages_read_engagement` a window says it "will affect other use cases" → **Add**.
+    If you get "Something went wrong" → OK and click Add again (it worked on the second try for us).
+11. **Use cases → Manage messaging & content on Instagram → Customize → Permissions and features** (on the left). Click **Add** next to:
+    - `instagram_basic`, `instagram_content_publish`, `instagram_manage_comments`, `instagram_manage_insights`
+    - optional: `instagram_manage_messages`
+    **Don't** take permissions named `instagram_business_*`. They are for logging in through Instagram, and we use the Facebook login (one token for the page and Instagram).
+    You don't need the "API setup with Facebook login" tab. The permissions you added are enough for a token from the Graph API Explorer. (Meta says Instagram login isn't available for new apps and offers "Unified login" instead. That's fine.)
+12. Roles: whoever creates the app becomes its Administrator. For others: **App roles → Roles → Add People**.
+13. Portfolio: if you chose it in step 5, the app appears in Business Settings → Accounts → **Apps** by itself.
 
-## App Review: чи потрібен
-- Для **власних** сторінок і Instagram клієнта, коли токен генерує людина з роллю в застосунку: **не потрібен**, режим Development достатній (перевірено: читання постів, статистики та Instagram працює).
-- Потрібен, якщо застосунок має працювати з активами, якими клієнт не володіє, або для вебхуків (вони вимагають Live-режиму).
-- Блок «Become a Tech Provider» на Dashboard стосується лише агенцій, які обслуговують чужі портфоліо через App Review. Для власних активів клієнта його пропускаємо (перевірено 2026-12-09: застосунок в Unpublished, Required actions 0, усе працює).
-- Дозволу `pages_messaging` у цьому use case немає. Для повідомлень сторінки потрібен окремий use case з Messenger; додаємо лише коли справді потрібно.
+## Do you need App Review?
+- For **your own** page and Instagram, when the token comes from a person with a role in the app: **no**. Development mode is enough (tested: reading posts, stats and Instagram works).
+- Yes, if the app has to work with assets you don't own, or with webhooks (they require Live mode).
+- The "Become a Tech Provider" block on the Dashboard is only for agencies serving other people's portfolios. Skip it for your own assets (checked 2026-12-09: the app is Unpublished, 0 required actions, everything works).
+- This use case has no `pages_messaging` permission. Page messages need a separate Messenger use case. Add it only if you really need it.
 
-## Перевірка «працює»
-- Use cases показує обидва сценарії.
-- У кожному use case дозволи з кроків 10–11 мають статус **Ready for testing**, а кнопка Add змінилася на **Actions**.
-- App ID записано в паспорт.
+## Check
+- Use cases shows both.
+- In each, the permissions from steps 10-11 say **Ready for testing**, and the Add button has changed to **Actions**.
+- The App ID is in your setup record.
 
-## Типові помилки
-| Симптом | Причина | Що робити |
+## Common errors
+| Symptom | Cause | What to do |
 |---|---|---|
-| Немає потрібного use case | Відкрито фільтр Featured | Фільтр **Content management** або **All** |
-| «Something went wrong» при Add | Збій інтерфейсу Meta | OK → Add ще раз; оновіть сторінку |
-| Дозвіл недоступний для додавання | Потрібна верифікація бізнесу | Модуль 10, крок 5 |
-| Застосунок не видно в портфоліо | Не вибрано портфоліо на кроці 5 | Business Settings → Apps → Add |
-| Замість кнопки Create app крутиться коло | Чекає пароль у вікні | Введіть пароль у вікні «re-enter your password» |
+| The use case isn't in the list | The Featured filter is on | Use the **Content management** or **All** filter |
+| "Something went wrong" on Add | A glitch in Meta's interface | OK → Add again, or reload the page |
+| A permission can't be added | It needs business verification | Module 10, step 5 |
+| The app isn't in the portfolio | No portfolio was chosen in step 5 | Business Settings → Apps → Add |
+| A spinner instead of Create app | It's waiting for the password | Type it in the "re-enter your password" window |
 
-## Запиши в паспорт
-App ID, назва, портфоліо, режим (Development), список дозволів, дата.
+## Add to your setup record
+App ID, name, portfolio, mode (Development), list of permissions, date.

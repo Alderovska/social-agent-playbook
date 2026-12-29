@@ -1,43 +1,43 @@
 ---
 module: 10-portfolio-and-roles
-status: перевірено на реальному сетапі 2026-12-09
-time: ~20 хв
-who: власник або адміністратор портфоліо
+status: tested on a real setup 2026-12-09
+time: ~20 min
+who: portfolio owner or admin
 ---
 
-# 10. Бізнес-портфоліо, ролі і 2FA
+# 10. Business portfolio, roles and 2FA
 
-## Навіщо
-Усі підключення Claude дивляться на активи через бізнес-портфоліо. Якщо сторінка чи кабінет висить на особистому профілі або в чужому портфоліо, Claude їх не побачить або побачить не з тими правами.
+## Why
+All of Claude's connections see your assets through a business portfolio. If a page or an ad account sits on a personal profile or in someone else's portfolio, Claude won't see it, or will see it with the wrong permissions.
 
-## Передумови
-- Особистий профіль Facebook людини, яка буде адміністратором.
-- Доступ адміністратора до сторінки, Instagram і рекламного кабінету.
+## Requirements
+- The personal Facebook profile of the person who will be the admin.
+- Admin access to the page, Instagram and the ad account.
 
-## Кроки
-Інтерфейс часто українською. Відповідники: Business info = «Інформація про компанію», Users → People = «Користувачі → Люди», Security Center = «Центр безпеки», Business verification = «Підтвердження компанії». Пряма адреса розділу: `business.facebook.com/latest/settings/<розділ>?business_id=<ID>` (розділи: `business_users`, `security_center`, `pages`, `ad_accounts`, `instagram_account`, `system_users`).
+## Steps
+Direct address of any section: `business.facebook.com/latest/settings/<section>?business_id=<ID>`. Sections: `business_users`, `security_center`, `pages`, `ad_accounts`, `instagram_account`, `system_users`.
 
-1. Відкрийте https://business.facebook.com/settings. Якщо портфоліо немає: «Create a business portfolio», вкажіть юридичну назву компанії та робочий email.
-2. **Business info:** перевірте назву, адресу, сайт. Запишіть Business ID у паспорт. Сайт: **вставте тут ваш сайт** `https://<ваш-домен>`. Власний домен обов'язковий для підтвердження бізнесу, адреса сторінки Facebook не підійде (модуль 13).
-3. **Users → People:** мінімум **два адміністратори** з повним доступом (основний і резервний). Решті давайте лише потрібні права на конкретні активи.
-   - Якщо компанія з однієї людини (ФОП), резервним адміністратором Meta зараховує й вхід через Instagram того самого власника (у списку він показується з іконкою Instagram). Це рятує, якщо зламають профіль Facebook, але краще мати ще одну довірену людину.
-4. **Security Center:** увімкніть обов'язкову двофакторну автентифікацію для всіх («Required for everyone» = «Усі»). Під перемикачем має бути «0 з N люд. повинні ввімкнути…», тобто всі вже з 2FA.
-5. **Business verification (Security Center → Start verification):** рекомендовано. Потрібна для частини дозволів застосунків, розширеного доступу і більшої кількості системних користувачів. Займає від кількох днів.
+1. Open https://business.facebook.com/settings. If you have no portfolio, choose "Create a business portfolio" and enter the legal name and a work email.
+2. **Business info:** check the name, address and website. Copy the Business ID to your setup record. For the website, **enter your own site**, `https://<your-domain>`. Business verification requires your own domain. A Facebook page address won't do (module 13).
+3. **Users → People:** at least **two admins** with full access, a main one and a backup. Everyone else gets only the permissions they need on specific assets.
+   - If you work alone, Meta also counts your own Instagram login as a backup admin (it appears in the list with an Instagram icon). That helps if your Facebook profile is hacked, but another trusted person is better.
+4. **Security Center:** require two-factor authentication for everyone ("Required for everyone"). Under the switch it should say that 0 of N people still need to turn it on.
+5. **Business verification (Security Center → Start verification):** recommended. Some app permissions, advanced access and more system users depend on it. It takes a few days or more.
 
-## Перевірка «працює»
-- У People є щонайменше два адміністратори з увімкненою 2FA.
-- Business ID записано в паспорт.
+## Check
+- People lists at least two admins with 2FA on.
+- The Business ID is in your setup record.
 
-## Безпека і обмеження
-- Не давайте агенції чи підрядникам роль у People, якщо можна дати доступ як партнеру (модуль 12).
-- Людина, яка підключатиме Claude (модуль 20), має бачити в портфоліо всі потрібні активи: конектор отримує ті самі права.
+## Safety and limits
+- Don't add an agency or contractors under People if you can give them partner access (module 12).
+- The person who connects Claude (module 20) must see all the needed assets in the portfolio. The connector gets the same permissions they have.
 
-## Типові помилки
-| Симптом | Причина | Що робити |
+## Common errors
+| Symptom | Cause | What to do |
 |---|---|---|
-| Не можна додати людину | 2FA не ввімкнена в неї | Людина вмикає 2FA у своєму профілі |
-| Видалили людину-вхід через Instagram, і з портфоліо зник Instagram-акаунт | Такий «користувач» тримає доступ до свого IG-активу | Не видаляйте його; перейменуйте (Meta вимагає ім'я та прізвище) |
-| Портфоліо обмежене | Порушення політик, неперевірені дані | Security Center → вимоги; модуль 61 |
+| You can't add a person | They don't have 2FA | They turn it on in their own profile |
+| You removed an "Instagram login" person, and the Instagram account left the portfolio | That "user" holds the access to its Instagram asset | Don't remove it. Rename it instead (Meta requires a first and last name) |
+| The portfolio is restricted | A policy violation or unverified details | Security Center → requirements, module 61 |
 
-## Запиши в паспорт
-Business ID, адміністратори, статус верифікації.
+## Add to your setup record
+Business ID, admins, verification status.

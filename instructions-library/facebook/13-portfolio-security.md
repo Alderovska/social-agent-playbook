@@ -1,80 +1,79 @@
 ---
 module: 13-portfolio-security
-status: чернетка (частково перевірено 12.2026)
-time: ~30 хв + 2-14 днів на підтвердження Meta
-who: адміністратор портфоліо з повним доступом
+status: draft (partly tested 12.2026)
+time: ~30 min + 2-14 days for Meta's answer
+who: portfolio admin with full access
 ---
 
-# 13. Безпека портфоліо і підтвердження бізнесу
+# 13. Portfolio security and business verification
 
-## Навіщо
-Портфоліо без обов'язкової 2FA і без підтвердження легко вкрасти (фішинг адміністратора) і його частіше обмежують. Підтвердження потрібне для розширених дозволів застосунків (модуль 21), більшої кількості системних користувачів (модуль 12) і лімітів реклами.
+## Why
+A portfolio without mandatory 2FA and verification is easy to steal by phishing an admin, and Meta restricts it more often. Verification is needed for advanced app permissions (module 21), more system users (module 12) and ad limits.
 
-## Де що лежить
-Усі сторінки: `business.facebook.com/latest/settings/<розділ>?business_id=<ID>`
-- `security_center`: Центр безпеки (2FA, ключі доступу, підтвердження, резервний адмін, Peer Approval, довірені домени).
-- `business_info`: Інформація про компанію (юр. назва, адреса, телефон, сайт, основна сторінка, статус підтвердження).
-- `business_users`: Люди.
-- 2FA особистого акаунта: `accountscenter.facebook.com/password_and_security/two_factor`.
-  Якщо Chrome зараз працює від імені Сторінки, Facebook спершу попросить «перейти в обліковий запис» особи, це безпечно.
+## Where things are
+All sections: `business.facebook.com/latest/settings/<section>?business_id=<ID>`
+- `security_center`: 2FA, passkeys, verification, backup admin, Peer Approval, trusted domains.
+- `business_info`: legal name, address, phone, website, primary page, verification status.
+- `business_users`: People.
+- 2FA for your personal account: `accountscenter.facebook.com/password_and_security/two_factor`. If Chrome is currently acting as your page, Facebook first asks you to switch to your personal account. That's safe.
 
-## Кроки
-1. **Аудит.** Відкрийте Центр безпеки, блок «Потрібна дія». Запишіть, що там червоне.
-2. **Своя 2FA.** Accounts Center → Вхід і безпека → Двоетапна перевірка. Має бути «налаштовано». Краще застосунок-автентифікатор, не SMS. Коди вводить лише власник акаунта, ніколи Claude.
-3. **2FA для портфоліо.** Центр безпеки → Two-Factor Authentication → «Who's required...» → **Усі** (мінімум «Адміністратори»). Після цього люди без 2FA втратять доступ, доки не ввімкнуть її, тож попередьте команду заздалегідь.
-4. **Ключі доступу (passkey).** Рекомендація Meta, не обов'язково. Спершу хай кожен додасть passkey у своєму акаунті, потім можна вимагати.
-5. **Люди.** Повний доступ максимум у 2-3 осіб: власник + резервний адміністратор. Резервний адмін потрібен: без нього Центр безпеки показує ризик. Користувачі, що входять через Instagram, теж рахуються; їм 2FA вмикається в Instagram. Неактивних і невідомих видаляйте (лише після окремого «так» власника).
-   **Увага:** запис людини з іконкою Instagram (вхід через Instagram) часто є самим Instagram-профілем бренду. Вікно «Видалити з портфоліо» тоді попереджає, що разом з людиною з портфоліо вийде і профіль Instagram. Прочитайте це вікно повністю, перш ніж натискати «Вилучити».
-6. **Інформація про компанію.** Юридична назва, адреса, телефон, сайт, email **точно як у реєстраційному документі** (для ФОП: як у витязі з ЄДР). Виберіть основну сторінку.
-   > **ВСТАВТЕ ТУТ ВАШ САЙТ:** `https://<ваш-домен>` (власний домен компанії, не facebook.com, instagram.com, linktr.ee чи інший публічний сервіс). Поки сайту немає, цей крок можна заповнити тимчасово, але підтвердження бізнесу (крок 7) без власного сайту не пройде.
-7. **Підтвердження бізнесу.** ⚠ Перед стартом потрібен власний сайт: **вставте тут ваш сайт** `https://<ваш-домен>` у «Інформацію про компанію» і в майстер. Центр безпеки → Підтвердження компанії → «Почати підтвердження» (якщо «Відповідає вимогам»). Meta просить:
-   - документ на юридичну назву: для ФОП витяг з ЄДР (або виписка з реєстру платників податків);
-   - документ на адресу або телефон на ту саму назву: рахунок за комунальні послуги, банківська виписка;
-   - підтвердження зв'язку: код на телефон/email компанії або підтвердження домену сайту.
-   Документи завантажує власник. Відповідь зазвичай від 2 днів до 2 тижнів.
-8. **Додатково:** довірені домени (Безпека домену), Peer Approval для реклами, якщо в портфоліо кілька людей.
+## Steps
+1. **Audit.** Open the Security Center and look at the actions it says are required. Write down what's red.
+2. **Your own 2FA.** Accounts Center → Password and security → Two-factor authentication. It should be on. An authenticator app is better than SMS. Only the account owner types the codes, never Claude.
+3. **2FA for the portfolio.** Security Center → Two-Factor Authentication → "Who's required..." → **Everyone** (at least admins). People without 2FA lose access until they turn it on, so warn them first.
+4. **Passkeys.** Meta recommends them, they are optional. Let everyone add one to their account before you require it.
+5. **People.** Full access for 2-3 people at most: the owner and a backup admin. Without a backup admin the Security Center shows a risk. People who log in through Instagram count too, and they turn on 2FA in Instagram. Remove inactive or unknown people only after a separate "yes" from the owner.
+   **Careful:** a person with an Instagram icon is often the brand's Instagram profile itself. The removal window warns that the Instagram profile will leave the portfolio too. Read it to the end before you click Remove.
+6. **Business info.** Legal name, address, phone, website and email **exactly as in your registration document**. Choose the primary page.
+   > **ENTER YOUR SITE HERE:** `https://<your-domain>`. It must be your own domain, not facebook.com, instagram.com, linktr.ee or another public service. Without a site you can fill in the rest for now, but verification (step 7) won't pass.
+7. **Business verification.** Security Center → Business verification → Start verification (if it says you're eligible). You need your own site first. Meta asks for:
+   - a document with the legal name, such as a registration extract
+   - a document with the address or phone under the same name, such as a utility bill or a bank statement
+   - proof of contact: a code sent to the company's phone or email, or domain verification
+   The owner uploads the documents. The answer usually takes from 2 days to 2 weeks.
+8. **Also:** trusted domains, and Peer Approval for ads if several people are in the portfolio.
 
-## Що показує Meta після «Усі» (перевірено 2026-12-07)
-Під списком з'являється рядок «0 з N люд. повинні ввімкнути двофакторну автентифікацію, перш ніж вони зможуть отримати доступ» і кнопка «Review People's Access» (веде у «Люди»). Це лічильник тих, кому ще треба ввімкнути 2FA, а не помилка. Запис, що входить через Instagram, 2FA вмикає в самому Instagram (Налаштування → Центр облікових записів → Пароль і безпека → Двоетапна перевірка). Ваш власний акаунт Facebook із 2FA доступ зберігає.
+## What Meta shows after you require 2FA (checked 2026-12-07)
+Under the list it says that 0 of N people still need to turn on two-factor authentication to get access, with a "Review People's Access" button that leads to People. It's a counter, not an error. An Instagram login turns on 2FA in Instagram itself (Settings → Accounts Center → Password and security → Two-factor authentication). Your own Facebook account with 2FA keeps its access.
 
-## Перенесення сторінок і Instagram в інше портфоліо
-1. Нове портфоліо → Облікові записи → Сторінки → Додати → «Додайте наявну сторінку Facebook» → вставте ID сторінки.
-2. Якщо до сторінки прив'язаний Instagram, Meta додасть його разом: галочка умов → «Заявити права на сторінку й Instagram» → вхід в Instagram (робить власник).
-3. Запит до сторінки, де ви повний адміністратор, схвалюється автоматично, сторінка переходить у власність нового портфоліо.
-4. У «Профілі в Instagram» буде «Потрібно ввійти», а на сторінці «Підключені ресурси» зв'язок «не завершено». Лікується входом в Instagram (Review connection). Без цього призначення людей на Instagram недоступне.
-5. Токени сторінок і автопостинг після переносу працюють, бо токен прив'язаний до користувача і сторінки, а не до портфоліо. Перевірте командою `check`.
-6. Запис «людини» з іконкою Instagram у старому портфоліо не видаляйте: разом з ним зникне і Instagram з портфоліо.
+## Moving pages and Instagram to another portfolio
+1. New portfolio → Accounts → Pages → Add → add an existing Facebook page → paste the page ID.
+2. If Instagram is linked to the page, Meta adds it too: accept the terms → claim the page and Instagram → log in to Instagram (the owner does this).
+3. If you are a full admin of the page, the request is approved automatically and the page moves to the new portfolio.
+4. Under Instagram accounts it may say a login is needed, and on the page's connected assets the link may show as incomplete. Log in to Instagram (Review connection) to fix it. Until then you can't assign people to Instagram.
+5. Page tokens and calendar posting keep working after the move, because the token belongs to the user and the page, not to the portfolio. Confirm with the `check` command.
+6. Don't delete the "person" with the Instagram icon in the old portfolio. Instagram would leave with it.
 
-## Підтвердження бізнесу: на що зважати (приклад для ФОП)
-Порядок у майстрі: країна → тип компанії («Приватний підприємець») → «Зареєстрована» → назва → адреса → телефон і сайт → підтвердження зв'язку (код на телефон/пошту) → документи, якщо компанію не знайдено в реєстрах.
-- Дані з витягу ЄДР вводяться в «Інформація про компанію» заздалегідь, майстер їх підтягує. Для ФОП назва: ПІБ як у витязі (без слова «ФОП»). Адреса: як у витязі.
-- Поле «Сайт компанії» обов'язкове і при збереженні даних, і в майстрі.
-- **Meta не приймає сторінку Facebook, Instagram чи інший публічний домен як сайт** («Не можна підтвердити компанію, сайт якої знаходиться в загальнодоступному домені»). Потрібен власний домен, навіть простий одностор. сайт. Для збереження форми «Інформація про компанію» адреса сторінки Facebook проходить, для майстра підтвердження ні.
-- Основна сторінка має належати до того самого портфоліо, яке підтверджується.
-- Підтверджуйте те портфоліо, де лежать основні активи; сайт і email на тому ж домені допоможуть пройти перевірку.
+## Business verification: what to watch for (sole proprietor in Ukraine as an example)
+The wizard's order: country → business type → registered → name → address → phone and site → contact confirmation (a code by phone or email) → documents, if the business isn't found in the registers.
+- Enter the registration details in Business info first, the wizard picks them up. For a Ukrainian sole proprietor (FOP), the name is the full name from the registry extract without the word "FOP". The address is the one in the extract.
+- The website field is required both when saving the details and in the wizard.
+- **Meta doesn't accept a Facebook page, Instagram or another public domain as your site.** You need your own domain, even a simple one-page site. A Facebook page address is enough to save Business info, but not for verification.
+- The primary page has to belong to the portfolio you are verifying.
+- Verify the portfolio that holds your main assets. A site and an email on the same domain help.
 
-### Якщо сайту ще немає: пауза
-Підготуйте все, крім сайту (2FA «Усі», юр. дані, основна сторінка). Коли сайт з'явиться:
-1. Вставте адресу `https://<ВАШ-САЙТ>` у Інформація про компанію → Відомості про компанію → Редагувати → «Сайт компанії».
-2. Центр безпеки → Підтвердження компанії → «Почати підтвердження» → країна → тип компанії → «Зареєстрована» → далі за кроками, у полі «Сайт» ту саму адресу.
-3. Код підтвердження на телефон або email приходить власнику, документи завантажує власник.
-4. Після відправки статус стане «На розгляді», відповідь за 2-14 днів.
+### No site yet
+Prepare everything else (2FA for everyone, legal details, primary page). When the site is ready:
+1. Enter `https://<YOUR-SITE>` in Business info → Business details → Edit → Website.
+2. Security Center → Business verification → Start verification, and use the same address in the site field.
+3. The owner gets the confirmation code by phone or email and uploads the documents.
+4. The status changes to "In review". The answer comes in 2-14 days.
 
-## Перевірка «працює»
-- Центр безпеки: 2FA «Усі», «Резервного адміністратора додано», немає людей з повним доступом, яких ви не знаєте.
-- Інформація про компанію: заповнена, статус підтвердження «На розгляді» або «Підтверджено».
+## Check
+- Security Center: 2FA for everyone, a backup admin added, no unknown people with full access.
+- Business info: filled in, verification in review or verified.
 
-## Правила для Claude
-- Змінює налаштування лише після явного «так» власника на кожну зміну.
-- Не вводить паролі, коди 2FA, не завантажує документи.
-- Не видаляє людей без окремого підтвердження.
+## Rules for Claude
+- Changes a setting only after the owner's clear "yes" to that change.
+- Doesn't type passwords or 2FA codes and doesn't upload documents.
+- Doesn't remove people without separate confirmation.
 
-## Типові помилки
-| Симптом | Причина | Що робити |
+## Common errors
+| Symptom | Cause | What to do |
 |---|---|---|
-| Підтвердження відхилено | Назва/адреса в портфоліо не збігається з документом | Виправити business_info буква в букву, подати знову |
-| Немає кнопки «Почати підтвердження» | Портфоліо ще не відповідає вимогам (замолоде, немає активів) | Додати сторінку/кабінет, почекати |
-| Людина втратила доступ після 2FA «Усі» | У неї вимкнена 2FA | Хай увімкне у своєму акаунті |
+| Verification rejected | The name or address doesn't match the document | Correct it letter by letter and submit again |
+| No "Start verification" button | The portfolio isn't eligible yet (too new, no assets) | Add a page or an ad account and wait |
+| Someone lost access after you required 2FA | Their 2FA is off | They turn it on in their account |
 
-## Запиши в паспорт
-Рівень 2FA, список адміністраторів, статус підтвердження і дату подачі.
+## Add to your setup record
+2FA level, list of admins, verification status and submission date.

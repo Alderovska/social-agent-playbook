@@ -1,56 +1,56 @@
 ---
 module: 20-ads-mcp
-status: перевірено на реальному сетапі 2026-12-09
-time: ~15 хв
-who: людина з повними правами на активи (модуль 11, крок 10)
+status: tested on a real setup 2026-12-09
+time: ~15 min
+who: a person with full permissions on the assets (module 11, step 10)
 ---
 
-# 20. Meta Ads MCP у Claude
+# 20. Meta Ads MCP in Claude
 
-## Навіщо
-Основний маршрут для реклами. Дає Claude доступ до реклами, креативів, аудиторій, датасетів, каталогів, тестів, статистики і доступів. Працює (перевірено 2026-12-09: читання кабінету і створення чернетки кампанії). Органіку цей конектор **не** покриває (модулі 21–23).
+## Why
+The main route for ads. Claude gets access to ads, creatives, audiences, datasets, catalogs, tests, stats and permissions. Tested 2026-12-09: reading an ad account and creating a draft campaign. This connector **doesn't** cover posts and comments (modules 21-23).
 
-**Завантажити чи встановити його не можна:** це сервер Meta за адресою `https://mcp.facebook.com/ads`, у Claude він додається як конектор за URL (кроки нижче). Meta вмикає його для кабінетів поступово. Якщо потрібний кабінет ще не ввімкнено (`is_ads_mcp_enabled: false`), не чекайте: базова робота з рекламою йде через власний конектор, модуль 26.
+**There is nothing to download or install.** It's Meta's own server at `https://mcp.facebook.com/ads`, and Claude adds it as a connector by URL. Meta enables it account by account. If yours isn't enabled yet (`is_ads_mcp_enabled: false`), don't wait: basic ad work goes through your own connector, module 26.
 
-## Передумови
-- Модулі 10–11 пройдено.
-- Акаунт Claude. Custom connectors є на всіх планах; на Free лише один custom connector. На Team/Enterprise конектор спершу додає власник організації.
+## Requirements
+- Modules 10-11 are done.
+- A Claude account. Custom connectors are available on every plan, but Free allows only one. On Team and Enterprise the organization owner adds the connector first.
 
-## Кроки
-1. Claude (сайт або застосунок) → **Customize → Connectors** → «+» → **Add custom connector**.
-2. Назва: `Meta Ads`. URL: `https://mcp.facebook.com/ads` → Add.
-3. Біля конектора натисніть **Connect** → відкриється вхід Facebook.
-4. Увійдіть під людиною з модуля 11. На екранах дозволів виберіть:
-   - бізнес-портфоліо клієнта (краще **лише вибрані**, а не «всі поточні і майбутні»);
-   - сторінки та Instagram (так само, вибрані).
-5. **Customize → Connectors → Meta Ads → налаштування інструментів:** інструменти, що змінюють дані (create, update, activate, delete, duplicate, set permissions, boost), переведіть у **Needs approval**. Див. модуль 03.
-6. У новому чаті: «+» → Connectors → увімкніть Meta Ads.
-7. **Обмеження на боці Meta:** Business Settings → Налаштування → **«MCP-сервер для реклами»** (у меню розділ «Інтеграції»; пряма адреса `business.facebook.com/latest/settings/ads_mcp_server?business_id=<ID>`). Вкладки Ad accounts і Catalogs. Для кожного кабінету «Інформація» → вимкніть дії, які Claude робити не повинен (за замовчуванням дозволено все). Якщо Actions allowed = «-» і при наведенні «Керування правилами недоступне», Meta ще не ввімкнула MCP для кабінету.
+## Steps
+1. Claude (web or app) → **Customize → Connectors** → "+" → **Add custom connector**.
+2. Name: `Meta Ads`. URL: `https://mcp.facebook.com/ads` → Add.
+3. Click **Connect** next to the connector. A Facebook login opens.
+4. Log in as the person from module 11. On the permission screens choose:
+   - your business portfolio (**only the selected ones**, not "all current and future")
+   - pages and Instagram (also selected ones)
+5. **Customize → Connectors → Meta Ads → tool settings:** set tools that change data (create, update, activate, delete, duplicate, set permissions, boost) to **Needs approval**. See module 03.
+6. In a new chat: "+" → Connectors → turn on Meta Ads.
+7. **Limits on Meta's side:** Business Settings → Settings → **"MCP server for ads"** (under Integrations; direct address `business.facebook.com/latest/settings/ads_mcp_server?business_id=<ID>`). There are tabs for ad accounts and catalogs. Open each account's details and switch off what Claude shouldn't do. Everything is allowed by default. If "Actions allowed" is "-" and hovering says rule management isn't available, Meta hasn't enabled the MCP for that account.
 
-## Перевірка «працює»
-Напишіть Claude: «Покажи мої рекламні кабінети і чи ввімкнено для них Ads MCP».
-Очікувано: список кабінетів з полем `is_ads_mcp_enabled`. Для потрібного кабінету має бути `true`.
-Далі: «Покажи Instagram-акаунти, доступні для реклами в кабінеті <ID>». Очікувано: кожен IG з `page_id` своєї сторінки.
-Не покладайтесь на «сторінки кабінету» (`ads_get_ad_account_pages`): там лише сторінки, які вже рекламувались, у нового кабінету список порожній.
+## Check
+Ask Claude: "Show my ad accounts and whether the Ads MCP is enabled for them."
+Expected: a list with the field `is_ads_mcp_enabled`, and `true` for the account you need.
+Then: "Show the Instagram accounts available for ads in account <ID>." Expected: each Instagram with the `page_id` of its page.
+Don't rely on `ads_get_ad_account_pages`. It lists only pages that have already been advertised, so it's empty for a new account.
 
-## Що це дає Claude
-Розділ 4 карти (модулі 40–49).
+## What this gives Claude
+Section 4 of the map (modules 40-49).
 
-## Безпека і обмеження
-- Конектор успадковує всі права вашого користувача Facebook, включно з іншими портфоліо. Обмежуйте вибором портфоліо на кроці 4 і правилами на кроці 7.
-- Зараз у Meta Ads MCP увімкнено режим чернеток: усе нове з'являється як чернетка в Ads Manager і нічого не витрачає. Але публікація чернетки одразу робить кампанію **активною** (без проміжної паузи). Публікує лише людина або Claude після її «так» (модулі 03, 41).
-- Особистий рекламний кабінет без портфоліо теж видно (у полі business порожньо), якщо людина має до нього доступ. Перевірено: такий кабінет мав Ads MCP раніше, ніж кабінет у портфоліо.
-- Інструмент помилок бачить помилки налаштування, але не відхилення модерацією і не обмеження акаунта.
-- Бета з поступовим розгортанням: інструменти і доступні кабінети можуть відрізнятися.
+## Safety and limits
+- The connector inherits all permissions of your Facebook user, including other portfolios. Limit it by choosing portfolios in step 4 and rules in step 7.
+- The Meta Ads MCP currently works in draft mode: everything new appears as a draft in Ads Manager and spends nothing. But publishing a draft makes the campaign **active** at once, with no pause in between. Only a person publishes, or Claude after their "yes" (modules 03, 41).
+- A personal ad account outside a portfolio is visible too (its business field is empty) if you have access to it. In our test such an account got the Ads MCP earlier than one inside a portfolio.
+- The error tool sees setup errors but not review rejections or account restrictions.
+- It's a beta with a gradual rollout, so tools and available accounts may differ.
 
-## Типові помилки
-| Симптом | Причина | Що робити |
+## Common errors
+| Symptom | Cause | What to do |
 |---|---|---|
-| `is_ads_mcp_enabled: false`, причина «Ads MCP is gradually being rolled out» | Meta ще не ввімкнула MCP для цього кабінету | Прискорити не можна. Поки що працювати через власний конектор (модуль 26); перевіряти раз на тиждень і перейти на офіційний, щойно стане `true` |
-| Кабінету немає в списку | Не вибрано портфоліо на кроці 4 або немає прав | Відключити і підключити конектор заново; модуль 11, крок 10 |
-| Кабінету немає в Налаштування → «MCP-сервер для реклами» | Портфоліо ще не має доступу до функції | Як у першому рядку |
-| Немає даних після підключення | Бета | Повторити пізніше; спитати Claude, які інструменти доступні |
-| `has_payment_method: false` | Немає способу оплати | Модуль 11, крок 7 |
+| `is_ads_mcp_enabled: false`, "Ads MCP is gradually being rolled out" | Meta hasn't enabled it for this account | You can't speed it up. Use your own connector (module 26), check weekly and switch once it's `true` |
+| The account isn't in the list | The portfolio wasn't chosen in step 4, or no permissions | Disconnect and connect again, module 11, step 10 |
+| The account isn't under "MCP server for ads" | The portfolio doesn't have the feature yet | Same as the first row |
+| No data after connecting | Beta | Try later, ask Claude which tools it has |
+| `has_payment_method: false` | No payment method | Module 11, step 7 |
 
-## Запиши в паспорт
-Статус «Ads MCP у Claude», дата, хто підключив, які кабінети мають `is_ads_mcp_enabled: true`.
+## Add to your setup record
+"Ads MCP in Claude" status, date, who connected it, which accounts have `is_ads_mcp_enabled: true`.

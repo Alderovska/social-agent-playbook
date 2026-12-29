@@ -1,66 +1,66 @@
 ---
 module: 12-system-user-and-partners
-status: системний користувач перевірено 12.2026 (ролі Admin і Employee); партнерський доступ ще не перевірено
-time: ~20 хв
-who: адміністратор портфоліо
+status: system user tested 12.2026 (Admin and Employee roles); partner access not tested
+time: ~20 min
+who: portfolio admin
 ---
 
-# 12. Системний користувач і доступ агенції
+# 12. System user and partner access
 
-## Навіщо
-- **Системний користувач** дає токен, який не прив'язаний до особистого профілю і не злітає, коли людина звільняється чи змінює пароль. Використовується для конектора органіки (модуль 23) і регулярних автоматизацій.
-- **Партнерський доступ** дає агенції працювати з активами клієнта зі свого портфоліо, не стаючи «людиною» в портфоліо клієнта.
+## Why
+- A **system user** gives you a token that isn't tied to a personal profile, so it survives when someone leaves or changes a password. The posts connector (module 23) and scheduled jobs use it.
+- **Partner access** lets an agency work with your assets from its own portfolio without becoming a person in yours.
 
-## Передумови
-- Модулі 10–11 пройдено.
-- Для токена потрібен застосунок Meta (модуль 21). Користувача можна створити зараз, токен (крок 7) після модуля 21.
+## Requirements
+- Modules 10-11 are done.
+- The token needs a Meta app (module 21). You can create the user now and the token (step 7) after module 21.
 
-## Кроки: застосунок у портфоліо
-1. Налаштування → Облікові записи → **Додатки**. Якщо застосунку з модуля 21 тут немає:
-   - застосунок без портфоліо: **Додати → Підключення ID додатка**;
-   - застосунок належить **іншому** портфоліо (агенції чи другому портфоліо клієнта): **Додати → Надіслати запит на доступ до ідентифікатора додатка** → App ID. Якщо людина, що надсилає, адміністратор застосунку, запит схвалюється одразу («Ваш запит автоматично схвалено…», перевірено), інакше його схвалює власник застосунку у своєму портфоліо.
+## Steps: add the app to the portfolio
+1. Settings → Accounts → **Apps**. If the app from module 21 isn't there:
+   - an app without a portfolio: **Add → Connect an app ID**
+   - an app that belongs to **another** portfolio: **Add → Request access to an app ID** → App ID. If the person sending the request is an admin of the app, it's approved at once (tested). Otherwise the app's owner approves it in their portfolio.
 
-## Кроки: системний користувач
-2. Налаштування → Користувачі → **Системні користувачі** → **Додати**.
-3. Перший раз у портфоліо Meta показує вікно про **Політику недискримінації** в рекламі «від імені ваших системних користувачів» → **Приймаю**. Це прийняття умов: лише зі згоди власника портфоліо.
-4. Ім'я (наприклад `claude-<компанія>`) і роль:
-   - **Employee** (стоїть за замовчуванням): досить для контенту, статистики, реклами. Рекомендовано, перевірено: токен Employee читає сторінку, IG і статистику.
-   - **Admin**: ще й керує доступами всього портфоліо. Лише якщо Claude справді має роздавати доступи.
+## Steps: system user
+2. Settings → Users → **System users** → **Add**.
+3. The first time, Meta shows its **non-discrimination policy** for ads, accepted on behalf of your system users → **I accept**. This is accepting terms, so do it only with the portfolio owner's consent.
+4. Name (for example `claude-<company>`) and role:
+   - **Employee** (the default) is enough for content, stats and ads. Recommended and tested: an Employee token reads the page, Instagram and stats.
+   - **Admin** can also manage access for the whole portfolio. Choose it only if Claude really has to hand out access.
    → **Create system user**.
-5. У картці користувача → **Призначити ресурси**. Зліва тип ресурсу, посередині ресурс, справа права (перемикачі):
-   - **Сторінки Facebook** → сторінка → Контент, Дії в спільноті, Повідомлення та виклики, Статистика (Оголошення лише якщо буде реклама). Повний доступ не потрібен.
-   - **Облікові записи Instagram** → акаунт → Контент, Повідомлення, Дії в спільноті, Статистика.
-   - **Додатки** → застосунок з модуля 21 → **Тестування додатку**. Для застосунку в режимі Development цього досить (перевірено).
-   → **Призначити ресурси** → «Ресурси призначено» → Готово.
-6. Перевірка: у картці «<ім'я> має доступ до 3 ресурсів компанії» (сторінка, застосунок, Instagram).
+5. Open the user → **Assign assets**. Asset type on the left, the asset in the middle, permissions on the right:
+   - **Facebook pages** → your page → Content, Community activity, Messages and calls, Insights (Ads only if you will run ads). Full control isn't needed.
+   - **Instagram accounts** → your account → Content, Messages, Community activity, Insights.
+   - **Apps** → the app from module 21 → **Test app**. Enough for an app in Development mode (tested).
+   → **Assign assets** → Done.
+6. Check: the user's card says they have access to 3 business assets (page, app, Instagram).
 
-## Кроки: токен
-7. У картці користувача → **Згенерувати маркер** (Generate token):
-   - **Вибір додатка**: застосунок з модуля 21 → Далі;
-   - **Термін дії**: за замовчуванням «60 днів (рекомендовано)», перемкніть на **Ніколи** → Далі;
-   - **Дозволи**: у списку лише дозволи, які є в застосунку. Відмітьте ті самі, що в модулі 21 (у тесті 11: business_management, instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_insights, pages_manage_engagement, pages_manage_posts, pages_read_engagement, pages_read_user_content, pages_show_list, read_insights). Поле покаже «11 варіантів вибрано». При повторній генерації вони вже відмічені.
-   - **Generate token** → вікно «Token created» → **Копіювати**. Якщо список дозволів ще розгорнутий, перший клік по Generate token лише закриває його: натисніть ще раз.
-8. **Не закривайте вікно**, поки токен не збережено (модуль 22, «Зберігання», команда для Mac). Meta показує токен один раз. Якщо вікно закрилось, згенеруйте новий (крок 7, перевірено). Старий при цьому лишається дійсним: якщо він міг десь залишитись, натисніть **Revoke tokens** і згенеруйте заново.
+## Steps: token
+7. On the user's card → **Generate token**:
+   - **App**: the one from module 21 → Next
+   - **Expiration**: the default is "60 days (recommended)". Switch to **Never** → Next
+   - **Permissions**: the list has only those your app has. Tick the same ones as in module 21 (11 in our test: business_management, instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_insights, pages_manage_engagement, pages_manage_posts, pages_read_engagement, pages_read_user_content, pages_show_list, read_insights). The field shows how many are selected. Next time they are already ticked.
+   - **Generate token** → the "Token created" window → **Copy**. If the permission list is still open, the first click only closes it. Click again.
+8. **Don't close the window** until the token is saved (module 22, "Storage", the Mac command). Meta shows it once. If the window closes, generate a new one (step 7, tested). The old token stays valid. If a copy might be lying around somewhere, click **Revoke tokens** and generate again.
 
-## Кроки: доступ агенції як партнера (не перевірено)
-9. Налаштування → Користувачі → **Партнери** → Додати → «Give a partner access to your assets» → Business ID агенції.
-10. Виберіть активи і права. Агенція в себе роздає доступ своїм людям.
+## Steps: agency as a partner (not tested)
+9. Settings → Users → **Partners** → Add → "Give a partner access to your assets" → the agency's Business ID.
+10. Choose the assets and permissions. The agency assigns its own people.
 
-## Перевірка «працює»
-- Системні користувачі: користувач з 3 призначеними ресурсами.
-- Токен працює: модуль 22, «Перевірка» для варіанта A.
+## Check
+- System users shows the user with 3 assigned assets.
+- The token works: module 22, the check for option A.
 
-## Безпека
-- Токен системного користувача дорівнює ключу від усіх призначених активів. Тільки у файлі з токенами або менеджері паролів, ніколи в чаті, листі чи документі.
-- Кількість системних користувачів обмежена, без верифікації бізнесу менше.
+## Safety
+- A system user's token is a key to all its assigned assets. Keep it only in the token file or a password manager, never in a chat, an email or a document.
+- The number of system users is limited, and lower without business verification.
 
-## Типові помилки
-| Симптом | Причина | Що робити |
+## Common errors
+| Symptom | Cause | What to do |
 |---|---|---|
-| Немає вкладки «Системні користувачі» | Немає прав адміністратора | Вхід під адміністратором портфоліо |
-| Застосунку немає у списку при генерації | Застосунок не в портфоліо або не призначений користувачу | Крок 1, потім крок 5 (Додатки) |
-| Потрібного дозволу немає у списку | Його немає у застосунку | Модуль 21: додати use case / дозвіл |
-| Токен «зник» | Вікно закрили до збереження | Згенерувати новий, старий відкликати (Revoke tokens) |
+| No "System users" tab | You aren't an admin | Log in as a portfolio admin |
+| The app isn't in the list when generating | It isn't in the portfolio or isn't assigned to the user | Step 1, then step 5 (Apps) |
+| A permission is missing from the list | The app doesn't have it | Module 21: add the use case or permission |
+| The token is "gone" | The window was closed too early | Generate a new one, revoke the old one (Revoke tokens) |
 
-## Запиши в паспорт
-Назва і ID системного користувача, роль, призначені активи і права, дата токена, де зберігається (без самого токена), агенція-партнер.
+## Add to your setup record
+System user's name and ID, role, assigned assets and permissions, token date, where it's stored (not the token), the partner agency if any.

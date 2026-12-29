@@ -1,48 +1,49 @@
 ---
 module: 02-architecture
-status: чернетка (дані станом на 12.2026)
-time: ~10 хв читання
-who: усі
+status: draft (as of 12.2026)
+time: ~10 min read
+who: everyone
 ---
 
-# 02. Як Claude підключається до Meta
+# 02. How Claude connects to Meta
 
-## Навіщо
-Зрозуміти, яке підключення закриває яку задачу, щоб не шукати в одному інструменті те, чого там немає.
+## Why
+To know which connection covers which task, so you don't look for something in a tool that doesn't have it.
 
-## Три шари
-1. **Meta Business (портфоліо).** Тут живуть сторінки, Instagram, кабінети, датасети, каталоги і права людей. Без правильно налаштованого портфоліо жодне підключення не побачить активи (модулі 10–12).
-2. **Офіційні MCP від Meta.** Готові сервери, які Claude підключає як конектор за посиланням. Вхід через Facebook Login.
-3. **Graph API через власний застосунок Meta.** Для того, чого офіційні MCP не вміють, насамперед органіки.
+## Three layers
+1. **Meta Business (the portfolio).** Pages, Instagram, ad accounts, datasets, catalogs and people's permissions live here. If the portfolio isn't set up properly, no connection will see your assets (modules 10-12).
+2. **Meta's official MCP servers.** Claude connects to them by URL. You log in with Facebook.
+3. **The Graph API through your own Meta app.** For what the official servers don't do, mainly posts and comments.
 
-## Що чим закривається
-| Задача для Claude | Підключення | Модуль |
+## What covers what
+| Task | Connection | Module |
 |---|---|---|
-| Кампанії, групи, оголошення, бюджети, статуси | Meta Ads MCP | 20 |
-| Креативи, прев'ю, варіації зображень | Meta Ads MCP | 20 |
-| Аудиторії (custom, lookalike) | Meta Ads MCP | 20 |
-| Датасети, події, якість сигналу | Meta Ads MCP | 20 |
-| Каталоги, фіди, набори товарів | Meta Ads MCP | 20 |
-| A/B-тести, тести приросту | Meta Ads MCP | 20 |
-| Статистика реклами, аномалії, бенчмарки | Meta Ads MCP | 20 |
-| Буст посту Instagram | Meta Ads MCP | 20 |
-| Бібліотека реклами (конкуренти) | Meta Ads MCP | 20 |
-| Люди і права на активи | Meta Ads MCP | 20 |
-| **Публікація постів, Reels, Stories на сторінці та в Instagram** | Graph API + конектор органіки | 21–23 |
-| **Коментарі і повідомлення** | Graph API + конектор органіки | 21–23 |
-| **Статистика сторінки та Instagram** | Graph API + конектор органіки | 21–23 |
-| Діагностика застосунку, вебхуки, документація | Meta Social Technologies MCP | 24 |
-| WhatsApp Business | WhatsApp Business Tools MCP | поза цією версією |
+| Campaigns, ad sets, ads, budgets, statuses | Meta Ads MCP | 20 |
+| Creatives, previews, image variants | Meta Ads MCP | 20 |
+| Audiences (custom, lookalike) | Meta Ads MCP | 20 |
+| Datasets, events, signal quality | Meta Ads MCP | 20 |
+| Catalogs, feeds, product sets | Meta Ads MCP | 20 |
+| A/B tests, lift tests | Meta Ads MCP | 20 |
+| Ad stats, anomalies, benchmarks | Meta Ads MCP | 20 |
+| Boosting an Instagram post | Meta Ads MCP | 20 |
+| Ad Library (competitors) | Meta Ads MCP | 20 |
+| People and permissions on assets | Meta Ads MCP | 20 |
+| **Publishing posts, Reels and Stories on the page and Instagram** | Graph API + posts connector | 21-23 |
+| **Comments** | Graph API + posts connector | 21-23 |
+| **Messages** | not covered by our app, see module 32 | 32 |
+| **Page and Instagram stats** | Graph API + posts connector | 21-23 |
+| App diagnostics, webhooks, docs | Meta Social Technologies MCP | 24 |
+| WhatsApp Business | WhatsApp Business Tools MCP | not in this version |
 
-## Офіційні MCP Meta
-| Сервер | Адреса |
+## Meta's official MCP servers
+| Server | Address |
 |---|---|
 | Meta Ads MCP | `https://mcp.facebook.com/ads` |
 | Meta Social Technologies MCP | `https://mcp.facebook.com/devtools` |
 | WhatsApp Business Tools MCP | `https://mcp.facebook.com/whatsapp_business_tools` |
 
-Офіційного MCP для органіки немає (перевірено 12.2026). Перевіряйте список раз на квартал: https://developers.facebook.com/documentation/mcp
+There is no official MCP for posts and comments (checked 12.2026). Look at the list once a quarter: https://developers.facebook.com/documentation/mcp
 
-## Важливо знати
-- Ads MCP у відкритій беті з поступовим доступом: набір інструментів може відрізнятися між акаунтами. Спитайте Claude «які інструменти Meta тобі доступні».
-- Конектор бачить усе, до чого має доступ ваш користувач Facebook, включно з чужими портфоліо. Обмежуйте доступ на рівні портфоліо (20, крок 7).
+## Good to know
+- The Ads MCP is in open beta with a gradual rollout, so the set of tools may differ between accounts. Ask Claude "which Meta tools do you have".
+- The connector sees everything your Facebook user can access, including other people's portfolios. Limit access at the portfolio level (module 20, step 7).
