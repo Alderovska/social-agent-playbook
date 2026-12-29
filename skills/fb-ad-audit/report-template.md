@@ -1,30 +1,30 @@
-# Аудит кабінету: {клієнт}, {період}
+# Account audit: {brand}, {period}
 
-## Коротко
-{3 речення: що добре, що погано, що робити першим}
+## In short
+{3 sentences: what's good, what's bad, what to do first}
 
-## Цифри
-| Показник | Цей період | Попередній | Зміна |
+## Numbers
+| Metric | This period | Previous | Change |
 |---|---|---|---|
-| Витрати | | | |
-| Результати ({подія}) | | | |
-| Ціна за результат | | | |
-| CTR (посилання) | | | |
-| Частота | | | |
-| ROAS (якщо є) | | | |
+| Spend | | | |
+| Results ({event}) | | | |
+| Cost per result | | | |
+| CTR (link) | | | |
+| Frequency | | | |
+| ROAS (if any) | | | |
 
-## Що блокує або шкодить
-- {факт з цифрою}
+## What blocks or hurts
+- {a fact with a number}
 
-## Креативи
-| Оголошення | Формат | Витрати | Ціна результату | CTR | Частота | Висновок |
+## Creatives
+| Ad | Format | Spend | Cost per result | CTR | Frequency | Conclusion |
 |---|---|---|---|---|---|---|
 
-## Рекомендації (від найдорожчої проблеми)
-1. **{що змінити}**. Чому: {цифра}. Очікую: {ефект}. Ризик: {ризик}.
+## Recommendations (most expensive problem first)
+1. **{what to change}**. Why: {number}. I expect: {effect}. Risk: {risk}.
 
-## Гіпотези для креативів
-1. {кут / обіцянка / формат} - чому: {дані}
+## Creative hypotheses
+1. {angle / promise / format} - why: {data}
 
-## Що не вдалося перевірити
-- {чого не було в даних}
+## What couldn't be checked
+- {what the data didn't have}

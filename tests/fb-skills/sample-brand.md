@@ -1,32 +1,32 @@
-# Тестовий бренд (вигаданий)
+# Test brand (made up)
 
-Усі назви, цифри й тексти нижче вигадані для перевірки навичок. Збіги з реальними компаніями випадкові.
+All names, numbers and texts below are invented for testing the skills. Any match with real companies is a coincidence.
 
-## Клієнт
-- Назва: Стоматологія «Приклад Дент», Київ, 1 філія.
-- Сторінка Facebook / Instagram: @example_dent (не існує).
-- Мова: українська, на «Ви».
-- Пропозиція для нових пацієнтів: діагностичний візит 1 000 грн (огляд, 3D-знімок, план лікування з кошторисом).
-- Інші послуги: професійна гігієна 1 800 грн, лікування карієсу від 1 500 грн, імплантація від 18 000 грн.
-- Чим відрізняємось (каже клієнт): кошторис лікування письмово до початку робіт; лікар пояснює кожен зуб на знімку.
-- Мета реклами: заявки на діагностичний візит. Цільова ціна заявки: 250 грн.
-- Посадкова сторінка: https://example.com/diagnostyka
-- Заборонено: «без болю», «найкращі», гарантії результату, фото «до/після».
+## Brand
+- Name: "Example Dent" dental clinic, Kyiv, 1 branch.
+- Facebook page / Instagram: @example_dent (doesn't exist).
+- Language: English for this test, polite tone.
+- Offer for new patients: a diagnostic visit for 1,000 UAH (examination, 3D scan, treatment plan with a cost estimate).
+- Other services: professional hygiene 1,800 UAH, cavity treatment from 1,500 UAH, implants from 18,000 UAH.
+- How we differ (the client's words): a written cost estimate before any work starts; the doctor explains every tooth on the scan.
+- Ad goal: leads for the diagnostic visit. Target cost per lead: 250 UAH.
+- Landing page: https://example.com/diagnostyka
+- Forbidden: "painless", "the best", guaranteed results, before/after photos.
 
-## Голос бренду (приклади постів клієнта)
-1. «Знімок показує те, чого не видно в дзеркалі. Тому на першому візиті ми спершу дивимось, а потім говоримо про лікування.»
-2. «Кошторис ви отримуєте до того, як лікар візьме інструмент. Ніяких сюрпризів у кінці.»
-3. «Питання "а що буде, якщо не лікувати" нормальне. Лікар відповість чесно.»
+## Brand voice (sample posts)
+1. "An X-ray shows what the mirror doesn't. So on the first visit we look first and talk about treatment second."
+2. "You get the estimate before the doctor picks up an instrument. No surprises at the end."
+3. "It's normal to ask 'what if I don't treat it'. The doctor will give you an honest answer."
 
-## Відгуки (вигадані, для тесту витягу «слів клієнтів»)
-- «Вперше мені показали на знімку, що саме не так, і скільки коштуватиме, ще до лікування.»
-- «Боялась, що нарахують зайвого. Кошторис збігся до гривні.»
-- «Довго відкладала, бо нічого не боліло. Виявилось, два зуби вже треба було лікувати.»
+## Reviews (made up, for testing how "customers' words" are picked out)
+- "For the first time someone showed me on the scan what was wrong and how much it would cost, before treatment."
+- "I was afraid they'd charge extra. The estimate matched to the last hryvnia."
+- "I put it off for a long time because nothing hurt. It turned out two teeth already needed treatment."
 
-## Конкуренти (вигадані тексти оголошень, як їх видно в Бібліотеці реклами)
-| Сторінка | Старт показу | Формат | Суть тексту |
+## Competitors (made-up ad texts as they look in the Ad Library)
+| Page | Started | Format | What the text says |
 |---|---|---|---|
-| Конкурент А | 01.09 (понад 90 днів) | відео 0:30 | гігієна зі знижкою 40%, запис у Direct |
-| Конкурент А | 05.12 | статика | безкоштовна консультація до кінця місяця + розіграш щітки |
-| Конкурент Б | 20.10 (понад 50 днів) | відео 0:45 | імплантація, «10 років досвіду», гарантія 5 років |
-| Конкурент В | 10.12 | відео 1:20 | лікування дорослих, «вік не обмеження» |
+| Competitor A | 01.09 (over 90 days) | video 0:30 | hygiene with a 40% discount, booking in Direct |
+| Competitor A | 05.12 | static | free consultation until the end of the month + a toothbrush giveaway |
+| Competitor B | 20.10 (over 50 days) | video 0:45 | implants, "10 years of experience", 5-year guarantee |
+| Competitor C | 10.12 | video 1:20 | treatment for adults, "age is no limit" |

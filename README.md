@@ -4,12 +4,12 @@ English | [Українська](README.uk.md)
 
 A free template for people who are building a personal brand, blogging or looking for a job. Your AI assistant (the **agent**) collects post ideas, drafts posts, publishes them and brings the numbers back. Anything other people can see, or that costs money, waits for your "yes".
 
-> The step-by-step modules are still in Ukrainian. Your agent can read them and guide you in English, just ask it to. The names of buttons and menus may need a second look.
+> Everything here is in English. The full Ukrainian version, modules included, is in the [`uk` branch](https://github.com/Alderovska/social-agent-playbook/tree/uk). Part of the Meta setup was tested in a Ukrainian interface, so a few button names may differ from what you see.
 
 ## Start here
 
 1. Click **Use this template → Create a new repository** and choose **Private**. Your copy will fill up with personal notes. No GitHub account? Use **Code → Download ZIP**.
-2. Give the folder to your agent and write: **"Read AGENTS.md and guide me step by step in English."**
+2. Give the folder to your agent and write: **"Read AGENTS.md and guide me step by step."** It can do that in your language.
 3. Pick a route:
 
 | You want | Go to | Time |

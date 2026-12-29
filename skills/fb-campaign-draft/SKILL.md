@@ -1,43 +1,43 @@
 ---
 name: fb-campaign-draft
-description: Збирає рекламну кампанію Meta як чернетку в Ads Manager через Ads MCP за брифом і неймінгом агенції - кампанія, групи, оголошення, без запуску. Використовуй, коли просять "збери кампанію", "створи рекламу", "заведи оголошення в кабінет", "чернетка кампанії".
+description: Builds a Meta ad campaign as a draft in Ads Manager through the Ads MCP from a brief and a naming scheme - campaign, ad sets, ads, no launch. Use when asked to "build a campaign", "create an ad", "set up the ads in the account", "campaign draft".
 ---
 
-# Чернетка кампанії Meta
+# Meta campaign draft
 
-Усе створюється лише як чернетка. Публікація чернетки одразу запускає показ і витрати, тому її робить людина або Claude після явного «так» (модуль 03, 41).
+Everything is created only as a draft. Publishing a draft starts delivery and spending at once, so a person does it, or Claude after a clear "yes" (modules 03, 41).
 
-## 0. Чи можна створювати
-Якщо в паспорті клієнта немає ID кабінету, сторінки або партнерського доступу агенції (проспект, договір ще не підписано), роби лише план з кроку 1 як документ. `ads_create_*` не викликай.
+## 0. May you create anything
+If the setup record has no ad account ID or page ID, or you have no agreed access to the account, only write the plan from step 1 as a document. Don't call `ads_create_*`.
 
-## 1. План перед створенням
-Збери і покажи людині одним блоком, до будь-яких викликів `ads_create_*`:
-- Кабінет (назва й ID з паспорта), сторінка і Instagram (ID з паспорта).
-- Мета кампанії й подія оптимізації. Датасет (піксель), якщо мета - конверсії.
-- Бюджет: денний чи загальний, на рівні кампанії (Advantage) чи групи. Перевір мінімум кабінету (`min_daily_budget` з `ads_get_ad_accounts`).
-- Дати старту й завершення.
-- Групи: гео, вік, стать, аудиторії (свої, схожі, широка), плейсменти (Advantage+ за замовчуванням).
-- Оголошення: креатив (файл або посилання), тексти з `fb-ad-copy`, кнопка, посилання з UTM.
-- Назви за неймінгом: `<Клієнт>_<Мета>_<Гео>_<ДДММРР>`, група `…_<Аудиторія>`, оголошення `…_<Креатив>`.
+## 1. Plan before creating
+Collect this and show it to the person in one block, before any `ads_create_*` call:
+- Ad account (name and ID from the setup record), page and Instagram (IDs from the setup record).
+- Campaign goal and optimization event. A dataset (pixel) if the goal is conversions.
+- Budget: daily or lifetime, at campaign level (Advantage) or ad set level. Check the account minimum (`min_daily_budget` from `ads_get_ad_accounts`).
+- Start and end dates.
+- Ad sets: location, age, gender, audiences (custom, lookalike, broad), placements (Advantage+ by default).
+- Ads: creative (file or link), copy from `fb-ad-copy`, button, link with UTM.
+- Names: `<Brand>_<Goal>_<Location>_<DDMMYY>`, ad set `..._<Audience>`, ad `..._<Creative>`.
 
-UTM за замовчуванням: `utm_source=meta&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}`.
+Default UTM: `utm_source=meta&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}`.
 
-Чекай підтвердження плану («так, створюй чернетку»). Це не дозвіл на публікацію.
+Wait for the plan to be confirmed ("yes, create the draft"). This isn't permission to publish.
 
-## 2. Створення
-1. Креативи: `ads_creative_upload_media` (за посиланням) або `ads_create_upload_url` → `ads_finalize_upload` (файл). Для відео дочекайся статусу ready.
+## 2. Creating
+1. Creatives: `ads_creative_upload_media` (from a link) or `ads_create_upload_url` → `ads_finalize_upload` (a file). For video wait for the status ready.
 2. `ads_create_campaign` → `ads_create_ad_set` → `ads_create_creative` → `ads_create_ad`.
-3. Помилку виправляй і повторюй один раз. Якщо знову помилка, зупинись і покажи текст помилки людині.
+3. Fix an error and retry once. If it fails again, stop and show the person the error text.
 
-## 3. Перевірка
-- `ads_get_ad_entities` з `object_state=draft`: усе на місці, `active_errors` порожні.
-- `ads_get_ad_preview` або `ads_get_ad_preview_screenshot` для кожного оголошення: покажи людині.
-- Прожени `fb-creative-qa` по кожному оголошенню.
+## 3. Checking
+- `ads_get_ad_entities` with `object_state=draft`: everything is there, `active_errors` is empty.
+- `ads_get_ad_preview` or `ads_get_ad_preview_screenshot` for each ad: show it to the person.
+- Run `fb-creative-qa` on each ad.
 
-## 4. Підсумок людині
-Таблиця: що створено (назва, рівень, статус DRAFT), бюджет, дати, прев'ю, результат QA. Останнім рядком: «Щоб запустити, напишіть "публікуй <назва>". Після публікації кампанія одразу почне витрачати бюджет».
+## 4. Summary for the person
+A table: what was created (name, level, status DRAFT), budget, dates, preview, QA result. The last line: "To launch, write 'publish <name>'. Once published, the campaign starts spending its budget at once."
 
-## Заборонено
-- `ads_activate_entity` без окремого «так» саме на публікацію, з назвою кампанії.
-- Змінювати чи видаляти наявні кампанії клієнта.
-- Вгадувати ID сторінки, кабінету, датасету.
+## Forbidden
+- `ads_activate_entity` without a separate "yes" to publishing, with the campaign name.
+- Changing or deleting existing campaigns.
+- Guessing page, account or dataset IDs.

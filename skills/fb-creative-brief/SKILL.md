@@ -1,33 +1,33 @@
 ---
 name: fb-creative-brief
-description: Бриф на рекламні креативи для Facebook та Instagram - кути, обіцянки, хуки, формати, на основі даних кабінету, відгуків клієнтів і реклами конкурентів з Бібліотеки реклами Meta. Використовуй, коли просять "бриф на креативи", "ідеї для реклами", "що тестувати", "нові креативи", "creative brief".
+description: Brief for Facebook and Instagram ad creatives - angles, promises, hooks, formats, based on account data, customer reviews and competitors' ads in the Meta Ad Library. Use when asked for a "creative brief", "ad ideas", "what should we test", "new creatives".
 ---
 
-# Бриф на креативи для Meta
+# Creative brief for Meta
 
-Мета: дати дизайнеру, монтажеру або AI-генератору зрозуміле завдання, де кожна ідея спирається на дані, а не на смак.
+Goal: give a designer, a video editor or an AI generator a clear task where every idea rests on data, not on taste.
 
-## Вхідні дані (збери, чого бракує, одним запитанням)
-1. Продукт і пропозиція: що продаємо, ціна, головна вигода, чим відрізняємось.
-2. Аудиторія: хто купує, які страхи й заперечення. Джерела по черзі: відгуки, коментарі під постами (конектор органіки, модуль 32), повідомлення в Direct, якщо людина їх дала.
-3. Дані кабінету: якщо нещодавно був `fb-ad-audit`, бери висновки звідти. Якщо ні, коротко прочитай топ і найгірші оголошення через `ads_get_ad_entities`.
-4. Конкуренти: `ads_library_search` за ключовими словами ніші й назвами 3-5 конкурентів, країна з паспорта, `ad_active_status=ACTIVE`. Пошук за словами нечіткий: звір `page_name` і далі шукай за `page_ids`.
-   - Інструмент повертає лише сторінку, заголовок посилання, дати (Unix-секунди, переведи в дати) і `ad_snapshot_url`. Тексту, формату й картинок у відповіді немає. Щоб побачити тексти і формати, відкрий у браузері `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=<КРАЇНА>&view_all_page_id=<page_id>` і читай сторінку як текст. Якщо браузера немає, дай людині це посилання і працюй з тим, що є.
-   - Дивись, які оголошення крутяться довше 30 днів (від `ad_delivery_start_time` до сьогодні): це ознака, що вони окупаються. Відповідь іде від нових до старих, тому якщо `estimated_total_count` більший за `limit`, найстаріші могли не потрапити.
-   - Якщо довгоживучих немає (часто в сезон акцій), так і напиши і бери кути з повторюваних тем у свіжих оголошеннях, без висновку «окупається».
-5. Бренд: тон, заборонені слова, обмеження ніші (медицина, фінанси, схуднення мають жорсткі правила Meta).
+## Input (ask for what's missing in one question)
+1. Product and offer: what we sell, price, main benefit, how we differ.
+2. Audience: who buys, their fears and objections. Sources in order: reviews, comments under posts (posts connector, module 32), direct messages if the person provided them.
+3. Account data: if there was a recent `fb-ad-audit`, take its conclusions. If not, briefly read the best and worst ads with `ads_get_ad_entities`.
+4. Competitors: `ads_library_search` by niche keywords and the names of 3-5 competitors, country from the setup record, `ad_active_status=ACTIVE`. Keyword search is fuzzy: check `page_name`, then search by `page_ids`.
+   - The tool returns only the page, link title, dates (Unix seconds, convert them) and `ad_snapshot_url`. No text, format or images. To see them, open `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=<COUNTRY>&view_all_page_id=<page_id>` in a browser and read the page as text. Without a browser, give the person this link and work with what you have.
+   - Look for ads running longer than 30 days (from `ad_delivery_start_time` to today): a sign they pay off. Results go from new to old, so if `estimated_total_count` is larger than `limit`, the oldest may be missing.
+   - If there are no long-running ads (common in sale season), say so and take angles from repeated themes in recent ads, without concluding that they pay off.
+5. Brand: tone, forbidden words, niche restrictions (Meta has strict rules for medicine, finance and weight loss).
 
-## Як будувати бриф
-1. **Кути (angles):** 3-5 різних причин купити. Кожен кут = одна думка, наприклад «економія часу», «страх помилитися з вибором», «статус». Для кожного вкажи, з якого джерела він узявся (цитата відгуку, цифра з кабінету, оголошення конкурента).
-2. **Для кожного кута 2-3 хуки:** перші 1-3 секунди відео або перший рядок тексту. Хук має бути зрозумілий без звуку.
-3. **Формат:** статика 1:1 або 4:5, карусель, відео 9:16 для Reels і Stories, UGC (людина в кадрі), демонстрація продукту, до/після (лише де це дозволяють правила Meta для ніші).
-4. **Пріоритет:** спершу кути, яких ще немає в кабінеті, але є в довгоживучих оголошеннях конкурентів або у словах клієнтів.
-5. **Тест:** скільки варіантів у першій хвилі (рекомендовано 3 кути × 2 хуки), що вважаємо перемогою (метрика й поріг), скільки днів чекати.
+## How to build the brief
+1. **Angles:** 3-5 different reasons to buy. One angle = one thought, for example "saves time", "fear of choosing wrong", "status". For each, name its source (a review quote, a number from the account, a competitor's ad).
+2. **2-3 hooks per angle:** the first 1-3 seconds of video or the first line of text. The hook must work without sound.
+3. **Format:** static 1:1 or 4:5, carousel, 9:16 video for Reels and Stories, UGC (a person on camera), product demo, before/after (only where Meta's rules for the niche allow it).
+4. **Priority:** first the angles the account doesn't have yet but long-running competitor ads or customers' words do.
+5. **Test:** how many variants in the first wave (3 angles × 2 hooks recommended), what counts as a win (metric and threshold), how many days to wait.
 
-## Чого не робити
-- Не копіюй тексти, візуал чи сценарії конкурентів. З Бібліотеки реклами береш лише спостереження: кут, формат, тривалість показу.
-- Не вигадуй відгуки, цифри чи результати клієнтів.
-- Не обіцяй медичних, фінансових чи «гарантованих» результатів.
+## Don't
+- Don't copy competitors' texts, visuals or scripts. From the Ad Library take only observations: angle, format, how long it has run.
+- Don't invent reviews, numbers or customer results.
+- Don't promise medical, financial or "guaranteed" results.
 
-## Результат
-Заповни `brief-template.md` з цієї папки. Наприкінці запропонуй: тексти (`fb-ad-copy`), сценарії для Reels (`fb-reels-script`), або чернетку кампанії (`fb-campaign-draft`).
+## Result
+Fill in `brief-template.md` from this folder. At the end offer copy (`fb-ad-copy`), Reels scripts (`fb-reels-script`) or a campaign draft (`fb-campaign-draft`).

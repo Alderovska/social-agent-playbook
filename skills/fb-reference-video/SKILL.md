@@ -1,56 +1,56 @@
 ---
 name: fb-reference-video
-description: Розбір референсного відео (своє відео, посилання на Reels/TikTok, оголошення з Бібліотеки реклами Meta) - структура, хук, темп, план кадрів, текст на екрані, звук - і план ремейку в OpenMotion під бренд клієнта. Використовуй, коли кажуть "розбери це відео", "референс", "зроби так само для нас", "ремейк ролика", "OpenMotion", "break down this video".
+description: Breakdown of a reference video (your own video, a Reels/TikTok link, an ad from the Meta Ad Library) - structure, hook, pace, shot list, on-screen text, sound - and a plan to remake it in OpenMotion for your brand. Use when asked to "break down this video", "use this as a reference", "make one like this for us", "remake this clip", "OpenMotion".
 ---
 
-# Розбір референсного відео і ремейк під бренд
+# Reference video breakdown and remake
 
-Мета: зрозуміти, чому чуже відео працює, і зібрати своє з тією ж механікою, але з власними кадрами, текстами і брендом. Чужі кадри, музику, голос, тексти й логотипи не використовуємо.
+Goal: understand why someone else's video works and build your own with the same mechanics but your own shots, texts and brand. We don't use other people's footage, music, voice, texts or logos.
 
-## 0. Що потрібно
-- Референс: файл, посилання на соцмережу або `ad_snapshot_url` з Бібліотеки реклами (`ads_library_search`). Завантаження чужого відео = окремий дозвіл людини (назва файлу, джерело, розмір). Без файлу розбирай кадри в браузері на сторінці оголошення, але звуку не буде: репліки відновлюй із субтитрів у кадрі і познач це в розборі. Пряме посилання на відео (fbcdn) тимчасове.
-- Бренд клієнта: логотип, кольори, шрифти, продукт, тон, факти, які можна казати. Якщо вже є бриф (`fb-creative-brief`), бери звідти.
-- **OpenMotion** (відкритий відеоредактор для агентів, github.com/nexu-io/openmotion). Перевір, чи підключений його MCP-сервер `openmotion`: подивись список інструментів (`/mcp` у Claude Code). Він з'являється після десктоп-застосунку OpenDesign або після навички `openmotion` і підключення Cloud MCP. Окремої CLI-команди немає, працює як MCP-сервер (stdio). Перевірені 11.12.2026 інструменти: `openmotion_get_project`, `openmotion_create_project`, `openmotion_import_assets`, `openmotion_open_preview` (begin / complete_generation / open), `openmotion_edit_project`, `openmotion_export_request`. Якщо назви інші, бери їх зі списку, не вгадуй. Якщо перший виклик падає з «потрібні облікові дані редактора», редактор ще стартує: зачекай і повтори один раз.
-- Якщо OpenMotion не підключено: розбери відео іншим способом (кроки 1-2 через навичку перегляду відео, кадри + розшифровку, або за таймкодами від людини), а ремейк (крок 4) запропонуй зробити, коли OpenMotion буде на місці.
+## 0. What you need
+- The reference: a file, a social media link or an `ad_snapshot_url` from the Ad Library (`ads_library_search`). Downloading someone else's video needs the person's separate permission (file name, source, size). Without a file, go through the shots in a browser on the ad's page. There will be no sound, so restore lines from the subtitles and say so in the breakdown. Direct video links (fbcdn) are temporary.
+- The brand: logo, colors, fonts, product, tone, facts you may state. If there's a brief (`fb-creative-brief`), take them from there.
+- **OpenMotion** (an open video editor for agents, github.com/nexu-io/openmotion). Check whether its MCP server `openmotion` is connected: look at the list of tools (`/mcp` in Claude Code). It appears after installing the OpenDesign desktop app, or the `openmotion` skill with Cloud MCP. There's no separate CLI command, it works as an MCP server (stdio). Tools checked on 2026-12-11: `openmotion_get_project`, `openmotion_create_project`, `openmotion_import_assets`, `openmotion_open_preview` (begin / complete_generation / open), `openmotion_edit_project`, `openmotion_export_request`. If the names differ, take them from the list, don't guess. If the first call fails because editor credentials are required, the editor is still starting: wait and retry once.
+- If OpenMotion isn't connected: break the video down another way (steps 1-2 with a video viewing skill, frames + a transcript, or the person's timecodes), and offer the remake (step 4) for when OpenMotion is in place.
 
-## 1. Розбір
-Пройди відео від початку до кінця і заповни таблицю:
+## 1. Breakdown
+Go through the video from start to end and fill in the table:
 
-| # | Час | Кадр (що видно) | Рух камери / монтажний перехід | Текст на екрані | Звук / голос | Навіщо цей кадр |
+| # | Time | Shot (what we see) | Camera move / transition | On-screen text | Sound / voice | Why this shot |
 |---|---|---|---|---|---|---|
 
-Окремо порахуй і запиши:
-- **Хук (0-3 с):** що саме зупиняє палець - дія, питання, незвичний кадр, обіцянка. Чи зрозуміло без звуку.
-- **Темп:** кількість склейок, середня довжина кадру, де темп змінюється.
-- **Драматургія:** проблема → рішення → доказ → заклик, або інша схема. На якій секунді з'являється продукт і бренд.
-- **Текст і субтитри:** розмір, позиція, чи в безпечній зоні 9:16.
-- **Звук:** музика, голос, ефекти; чи працює ролик без звуку.
-- **Заклик:** що і коли просить зробити.
+Also count and write down:
+- **Hook (0-3 s):** what stops the scroll - an action, a question, an unusual shot, a promise. Is it clear without sound.
+- **Pace:** number of cuts, average shot length, where the pace changes.
+- **Story:** problem → solution → proof → call to action, or another scheme. At which second the product and brand appear.
+- **Text and subtitles:** size, position, whether they're in the 9:16 safe zone.
+- **Sound:** music, voice, effects. Does the video work without sound.
+- **Call to action:** what it asks for and when.
 
-## 2. Чому це працює і що беремо
-Три колонки: «механіка, яку беремо» (хук, темп, порядок блоків, тип переходів), «що замінюємо на своє» (продукт, кадри, тексти, голос, музика, бренд), «що не підходить клієнту» (тон, обіцянки, ніша, правила Meta для ніші).
+## 2. Why it works and what we take
+Three columns: "mechanics we take" (hook, pace, order of blocks, type of transitions), "what we replace with our own" (product, shots, texts, voice, music, brand), "what doesn't suit the brand" (tone, promises, niche, Meta's rules for the niche).
 
-## 3. Motion.md для ремейку
-Motion.md (порядок кадрів, тривалість, переходи, що замінюється, розділ Brand Kit) OpenMotion не читає як сценарій: це текстове завдання, за яким Claude пише сцени. Склади його з розбору:
-- кадри в тому ж ритмі, але зі змістом клієнта;
-- Brand Kit: логотип, кольори, шрифти, тон, дозволені факти, заборонені слова;
-- формат 9:16, тривалість, субтитри в безпечній зоні;
-- список медіа: що є у клієнта (фото, відео, скріншоти), що треба зняти, що згенерувати.
+## 3. Motion.md for the remake
+OpenMotion doesn't read Motion.md (order of shots, length, transitions, what's replaced, a Brand Kit section) as a script. It's a written task from which Claude writes the scenes. Build it from the breakdown:
+- shots in the same rhythm, but with the brand's content
+- Brand Kit: logo, colors, fonts, tone, allowed facts, forbidden words
+- 9:16 format, length, subtitles in the safe zone
+- media list: what the person has (photos, video, screenshots), what to film, what to generate
 
-Покажи людині розбір і Motion.md. Чекай «так» перед кроком 4.
+Show the person the breakdown and Motion.md. Wait for a "yes" before step 4.
 
-## 4. Ремейк в OpenMotion (після «так»)
-1. Створи проєкт в OpenMotion, імпортуй матеріали клієнта і збери сцени за Motion.md. Кожну сцену клади окремим файлом `compositions/<сцена>.html`, інакше лінтер проєкту не пропускає збірку.
-2. Генерацію відсутніх зображень, кліпів, музики чи голосу через платні сервіси генерації за ключами агенції запускай лише після окремого «так» з орієнтовною ціною. Ціни генерації в OpenMotion видно лише після входу в акаунт; якщо входу немає, так і скажи і не запускай. Без генерації збирай з матеріалів клієнта і анімованого тексту.
-3. Покажи прев'ю, внеси правки словами людини, експортуй MP4 і збережи джерело проєкту. Редактор відкривається лише локально на тому комп'ютері (127.0.0.1), тому людині надсилай готовий MP4 або кадри, а не посилання на редактор.
-4. Прожени результат через `fb-creative-qa`.
+## 4. Remake in OpenMotion (after a "yes")
+1. Create a project in OpenMotion, import the person's material and build the scenes from Motion.md. Put each scene in its own file, `compositions/<scene>.html`, otherwise the project linter rejects the build.
+2. Generate missing images, clips, music or a voice through paid services with the person's keys only after a separate "yes" with an estimated price. OpenMotion shows generation prices only after login. If you aren't logged in, say so and don't start. Without generation, build from the person's material and animated text.
+3. Show a preview, make changes the person describes, export an MP4 and save the project source. The editor opens only locally on that computer (127.0.0.1), so send the person the finished MP4 or frames, not a link to the editor.
+4. Run the result through `fb-creative-qa`.
 
-## 5. Далі
-- Сценарій і підпис для Reels: `fb-reels-script` (передай йому таблицю розбору і Motion.md).
-- Публікація: конектор органіки (модуль 30) лише після «так» на точний текст і файл.
-- Реклама: `fb-campaign-draft`, лише як чернетка.
+## 5. Next
+- Script and caption for Reels: `fb-reels-script` (give it the breakdown table and Motion.md).
+- Publishing: the posts connector (module 30), only after a "yes" to the exact text and file.
+- Ads: `fb-campaign-draft`, only as a draft.
 
-## Межі
-- Шаблони й медіа з бібліотеки OpenMotion мають свої ліцензії: перевір перед комерційним використанням.
-- Не відтворюй впізнаваних людей, персонажів, голоси чи бренди з референсу.
-- Нічого не публікуй і не запускай у межах цієї навички.
+## Limits
+- Templates and media from the OpenMotion library have their own licenses. Check them before commercial use.
+- Don't recreate recognizable people, characters, voices or brands from the reference.
+- Don't publish or launch anything within this skill.

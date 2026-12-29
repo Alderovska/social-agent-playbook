@@ -1,42 +1,42 @@
 ---
 name: fb-ad-audit
-description: Аудит рекламного кабінету Meta (Facebook, Instagram) за даними Ads MCP - що працює, що палить бюджет, втома креативів, що змінити. Використовуй, коли просять "аудит кабінету", "розбери рекламу", "чому дорогий лід", "що з рекламою", "audit my Meta ads".
+description: Audit of a Meta (Facebook, Instagram) ad account using Ads MCP data - what works, what burns budget, creative fatigue, what to change. Use when asked to "audit my Meta ads", "audit the ad account", "review my Facebook ads", "why are leads so expensive", "what's wrong with my ads".
 ---
 
-# Аудит рекламного кабінету Meta
+# Meta ad account audit
 
-Лише читання. Нічого не змінюй у кабінеті в межах цієї навички.
+Reading only. Don't change anything in the account within this skill. Reply in the person's language.
 
-## Перед стартом
-1. Візьми назву й ID кабінету з паспорта підключення клієнта (модуль 01). Якщо паспорта немає, виклич `ads_get_ad_accounts` і спитай, який кабінет брати. ID не вгадуй.
-2. Період за замовчуванням: останні 28 днів проти попередніх 28. Якщо людина назвала інший, бери його.
-3. Спитай одне, якщо невідомо: яка головна дія для бізнесу (лід, покупка, повідомлення, трафік) і яка цільова ціна за неї. Без відповіді рахуй по оптимізаційній події кампаній і познач це в звіті.
+## Before you start
+1. Take the account name and ID from the setup record (module 01). If there is none, call `ads_get_ad_accounts` and ask which account to use. Don't guess IDs.
+2. Default period: the last 28 days against the previous 28. If the person named another, use it.
+3. Ask one thing if you don't know it: the main action for the business (lead, purchase, message, traffic) and the target cost. Without an answer, use the campaigns' optimization event and say so in the report.
 
-## Збір даних
-1. `ads_get_ad_accounts`: статус, спосіб оплати, валюта, `is_ads_mcp_enabled`.
-2. `ads_get_errors`: що блокує покази.
-3. `ads_get_ad_entities` по кампаніях, групах і оголошеннях з метриками: витрати, покази, охоплення, частота, CTR (link), CPC, результати, ціна за результат, ROAS, якщо є покупки. Виконай обов'язкові `next_actions`, які поверне інструмент.
-4. `ads_insights_performance_trend` і `ads_insights_anomaly_signal`: динаміка й аномалії.
-5. `ads_insights_performance_vs_peers` або `ads_insights_industry_benchmark`: порівняння з ринком, якщо доступно.
-6. `ads_get_opportunity_score`: рекомендації Meta (лише як вхідні дані, не як висновок).
+## Collecting data
+1. `ads_get_ad_accounts`: status, payment method, currency, `is_ads_mcp_enabled`.
+2. `ads_get_errors`: what blocks delivery.
+3. `ads_get_ad_entities` for campaigns, ad sets and ads with metrics: spend, impressions, reach, frequency, CTR (link), CPC, results, cost per result, ROAS if there are purchases. Do the mandatory `next_actions` the tool returns.
+4. `ads_insights_performance_trend` and `ads_insights_anomaly_signal`: trends and anomalies.
+5. `ads_insights_performance_vs_peers` or `ads_insights_industry_benchmark`: comparison with the market, if available.
+6. `ads_get_opportunity_score`: Meta's recommendations (input only, not a conclusion).
 
-## Якщо витрат за період немає
-Не вигадуй аналіз. Покажи дані за весь час (`date_preset=maximum`), стан кабінету (оплата, помилки, MCP) і запропонуй наступний крок: бриф і тестову кампанію-чернетку або аудит органіки.
+## If there was no spend in the period
+Don't invent an analysis. Show all-time data (`date_preset=maximum`) and the state of the account (payment, errors, MCP), and suggest a next step: a brief and a test campaign draft, or a review of ordinary posts.
 
-## Аналіз
-Пройди по шарах і для кожного дай факт з цифрою:
-- **Структура:** скільки активних кампаній і груп, чи не дрібнить бюджет (група з бюджетом менше ~50 цільових подій на тиждень навчається погано), дублі аудиторій.
-- **Аудиторії:** широкі чи вузькі, перетини, частота понад 3 за 7 днів на холодній аудиторії = сигнал вигорання.
-- **Креативи:** топ-3 і найгірші 3 оголошення за ціною результату. Втома: CTR падає більш ніж на 20% за 2 тижні при зростанні частоти. Скільки форматів (статика, відео, карусель, Reels) реально крутиться.
-- **Воронка:** клік → результат. Високий CTR і погана конверсія = проблема посадкової сторінки або обіцянки в креативі, а не таргетингу.
-- **Відстеження:** чи є датасет (піксель) і чи збігаються події з метою кампанії.
+## Analysis
+Go layer by layer and give a fact with a number for each:
+- **Structure:** how many active campaigns and ad sets, whether the budget is split too thin (an ad set with fewer than ~50 target events a week learns poorly), duplicate audiences.
+- **Audiences:** broad or narrow, overlaps. Frequency above 3 in 7 days on a cold audience is a sign of burnout.
+- **Creatives:** best 3 and worst 3 ads by cost per result. Fatigue: CTR falls by more than 20% in 2 weeks while frequency grows. How many formats (static, video, carousel, Reels) are really running.
+- **Funnel:** click → result. High CTR with poor conversion points to the landing page or the promise in the ad, not to targeting.
+- **Tracking:** is there a dataset (pixel), and do its events match the campaign goal.
 
-## Формат звіту
-Використай `report-template.md` з цієї папки. Правила:
-- Спершу висновок у 3 реченнях: що добре, що погано, що робити першим.
-- Кожна рекомендація: що змінити, чому (цифра), очікуваний ефект, ризик. Не більше 5 рекомендацій, від найдорожчої проблеми.
-- Окремо блок «Гіпотези для креативів»: 3-5 ідей, які піде перевіряти навичка `fb-creative-brief`.
-- Не обіцяй результат у цифрах. Пиши «очікую зниження», а не «знизиться на 30%».
+## Report format
+Use `report-template.md` from this folder. Rules:
+- Start with a 3-sentence conclusion: what's good, what's bad, what to do first.
+- Each recommendation: what to change, why (a number), expected effect, risk. At most 5, the most expensive problem first.
+- A separate block, "Creative hypotheses": 3-5 ideas for `fb-creative-brief` to check.
+- Don't promise results in numbers. Write "I expect a lower cost", not "it will drop by 30%".
 
-## Після звіту
-Запропонуй наступний крок одним реченням: бриф на нові креативи (`fb-creative-brief`) або чернетку змін. Будь-яку зміну бюджету, статусу чи налаштувань роби лише після явного «так» людини (модуль 03).
+## After the report
+Suggest the next step in one sentence: a brief for new creatives (`fb-creative-brief`) or a draft of the changes. Change budgets, statuses or settings only after the person's clear "yes" (module 03).
