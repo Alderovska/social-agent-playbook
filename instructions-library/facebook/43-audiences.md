@@ -1,23 +1,23 @@
 ---
 module: 43-audiences
-status: читання перевірено 2026-12-04
-who: менеджер з реклами
+status: reading tested 2026-12-04
+who: whoever runs the ads
 ---
 
-# 43. Аудиторії
+# 43. Audiences
 
-## Навіщо
-Custom, lookalike, виключення.
+## Why
+Custom and lookalike audiences, exclusions.
 
-## Передумови
-- Модуль 20: Meta Ads MCP підключено в Claude, у потрібного кабінету `is_ads_mcp_enabled: true` (запит «Покажи мої рекламні кабінети»).
-- Правила модуля 03: усе нове створюється як чернетка в Ads Manager; публікація (вона одразу запускає показ), бюджет і видалення лише після вашого «так».
+## Requirements
+- Module 20: the Meta Ads MCP is connected in Claude, and your account has `is_ads_mcp_enabled: true` (ask "Show my ad accounts").
+- The rules from module 03: everything new is created as a draft in Ads Manager. Publishing (it starts delivery at once), budgets and deleting need your "yes".
 
-## Інструменти
-`ads_get_ad_account_custom_audiences` (список), `ads_get_custom_audience`, `ads_create_custom_audience`, `ads_update_custom_audience`, `ads_delete_custom_audience`.
+## Tools
+`ads_get_ad_account_custom_audiences` (list), `ads_get_custom_audience`, `ads_create_custom_audience`, `ads_update_custom_audience`, `ads_delete_custom_audience`.
 
-## Перевірка
-Список аудиторій читається. Створення не тестувалось.
+## Check
+The list of audiences loads. Creating one wasn't tested.
 
-## Безпека
-Списки клієнтів (email, телефони) завантажуються лише з дозволу клієнта і з хешуванням на боці Meta. Не вставляти персональні дані в чат.
+## Safety
+Upload customer lists (emails, phones) only with the customers' consent, and make sure they are hashed. Don't paste personal data into a chat.

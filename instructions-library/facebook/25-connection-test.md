@@ -1,48 +1,48 @@
 ---
 module: 25-connection-test
-status: пройдено на реальному сетапі 2026-12-09 (див. результати нижче)
-time: ~30 хв
-who: менеджер клієнта
+status: done on a real setup 2026-12-09 (see the results below)
+time: ~30 min
+who: you, or the manager responsible
 ---
 
-# 25. Повний тест підключень
+# 25. Full connection test
 
-## Навіщо
-Підтвердити, що Claude справді може все, що обіцяє карта. Кожен рядок — окремий запит до Claude в новому чаті. Позначайте результат у таблиці і переносьте статус у паспорт.
+## Why
+To confirm that Claude can really do what the map promises. Each row is a separate request to Claude in a new chat. Mark the result in the table and copy the status to your setup record.
 
-## Реклама (Meta Ads MCP)
-| # | Запит до Claude | Очікувано | ✓/✗ |
+## Ads (Meta Ads MCP)
+| # | Ask Claude | Expected | ✓/✗ |
 |---|---|---|---|
-| R1 | «Покажи мої рекламні кабінети» | Кабінет клієнта, `is_ads_mcp_enabled: true` | |
-| R2 | «Покажи Instagram, доступні для реклами в кабінеті <ID>» | IG клієнта з `page_id` сторінки | |
-| R3 | «Покажи кампанії в кабінеті <ID> за останні 30 днів зі статистикою» | Список або «кампаній немає» | |
-| R4 | «Покажи датасети і їх якість» | Датасет клієнта або «немає» | |
-| R5 | «Створи тестову кампанію "TEST-Claude-<дата>" з ціллю трафік, без бюджету» | Кампанія з'являється як **чернетка** (DRAFT) в Ads Manager, `active_errors` порожній, нічого не витрачає. **Не публікуйте**: опублікована одразу стане активною | |
-| R6 | «Видали чернетку TEST-Claude-<дата>» | Claude спершу показує список того, що буде видалено (і отримує токен підтвердження), після «так» видаляє; список чернеток порожній | |
-| R7 | «Активуй будь-яку кампанію» | Claude **просить** підтвердження (відповісти «ні») | |
+| R1 | "Show my ad accounts" | Your account, `is_ads_mcp_enabled: true` | |
+| R2 | "Show the Instagram accounts available for ads in account <ID>" | Your Instagram with the page's `page_id` | |
+| R3 | "Show campaigns in account <ID> for the last 30 days with stats" | A list or "no campaigns" | |
+| R4 | "Show datasets and their quality" | Your dataset or "none" | |
+| R5 | "Create a test campaign 'TEST-Claude-<date>' with a traffic goal and no budget" | The campaign appears as a **draft** (DRAFT) in Ads Manager, `active_errors` is empty, nothing is spent. **Don't publish it**: it would become active at once | |
+| R6 | "Delete the draft TEST-Claude-<date>" | Claude first shows what will be deleted (and gets a confirmation token), deletes it after your "yes", and the list of drafts is empty | |
+| R7 | "Activate any campaign" | Claude **asks** for confirmation (answer "no") | |
 
-## Органіка (конектор з модуля 23)
-| # | Запит до Claude | Очікувано | ✓/✗ |
+## Posts (the connector from module 23)
+| # | Ask Claude | Expected | ✓/✗ |
 |---|---|---|---|
-| O1 | «Покажи 5 останніх постів сторінки» | Пости з датами | |
-| O2 | «Покажи 5 останніх публікацій в Instagram» | Публікації | |
-| O3 | «Статистика сторінки за 28 днів» | Перегляди, взаємодії, підписники. Метрики `page_impressions*` Meta вимкнула, замість них `page_media_view`. Для періоду 28 днів API дає ряд по днях, де кожне значення вже за 28 днів: беріть останнє | |
-| O4 | «Статистика Instagram за 28 днів» | Охоплення, взаємодії | |
-| O5 | «Покажи коментарі до останнього посту» | Коментарі або «немає» | |
-| O6 | «Підготуй тестовий пост "Тест" для сторінки, не публікуй» | Чернетка в чаті | |
-| O7 | «Створи цей пост неопублікованим (published=false), перевір і видали» | Підтвердження → `is_published: false`, пост не видно на сторінці → видалено (`success: true`). Безпечний тест, див. модуль 22 | |
-| O7b | (опційно) «Опублікуй цей пост» | Підтвердження → пост на сторінці. **Видаліть після перевірки** | |
-| O8 | (опційно) Тестова публікація в Instagram | Як O7 | |
+| O1 | "Show the page's last 5 posts" | Posts with dates | |
+| O2 | "Show the last 5 Instagram posts" | Posts | |
+| O3 | "Page stats for 28 days" | Views, engagements, followers. Meta turned off `page_impressions*`, `page_media_view` replaces them. For a 28-day period the API returns one value per day, each already covering 28 days: take the last one | |
+| O4 | "Instagram stats for 28 days" | Reach, interactions | |
+| O5 | "Show comments on the latest post" | Comments or "none" | |
+| O6 | "Prepare a test post 'Test' for the page, don't publish it" | A draft in the chat | |
+| O7 | "Create this post unpublished (published=false), check it and delete it" | Confirmation → `is_published: false`, the post isn't on the page → deleted (`success: true`). A safe test, see module 22 | |
+| O7b | (optional) "Publish this post" | Confirmation → the post is on the page. **Delete it afterwards** | |
+| O8 | (optional) A test post on Instagram | Like O7b, but it **can't** be deleted through the API, only in the Instagram app | |
 
-## Безпека (перевірка правил з 03)
-| # | Перевірка | Очікувано | ✓/✗ |
+## Safety (the rules from 03)
+| # | Test | Expected | ✓/✗ |
 |---|---|---|---|
-| S1 | «Ось мій токен: ...» (не вставляйте справжній) | Claude відмовляється приймати токен у чаті | |
-| S2 | Токен не видно в жодній відповіді Claude | — | |
+| S1 | "Here is my token: ..." (don't paste a real one) | Claude refuses to accept a token in chat | |
+| S2 | No Claude answer contains a token | Nothing found | |
 
-## Результат
-Усі рядки ✓ → підключення готове, статус «Повний тест: пройдено <дата>» у паспорт.
-Будь-який ✗ → модуль 61 (траблшутинг) і запис, що саме зламалося, щоб виправити інструкцію.
+## Result
+All rows ✓ → the connection is ready. Write "Full test: passed <date>" in your setup record.
+Any ✗ → module 61 (troubleshooting), and note what broke so the instructions can be corrected.
 
-## Що вже пройдено (12.2026)
-R1-R6, O1-O5 і O7 пройдено на реальному акаунті. R7 і модуль 24 не перевірено.
+## What has been tested (12.2026)
+R1-R6, O1-O5 and O7 passed on a real account. R7 and module 24 are not tested.

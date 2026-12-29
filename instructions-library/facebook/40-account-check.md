@@ -1,35 +1,34 @@
 ---
 module: 40-account-check
-status: читання перевірено 12.2026
-who: менеджер з реклами
+status: reading tested 12.2026
+who: whoever runs the ads
 ---
 
-# 40. Перевірка кабінету перед роботою
+# 40. Checking the ad account first
 
-## Навіщо
-Перед будь-якою роботою Claude перевіряє, чи кабінет взагалі може крутити рекламу.
+## Why
+Before any work, Claude checks whether the account can run ads at all.
 
-## Передумови
-- Модуль 20: Meta Ads MCP підключено в Claude, у потрібного кабінету `is_ads_mcp_enabled: true` (запит «Покажи мої рекламні кабінети»).
-- Правила модуля 03: усе нове створюється як чернетка в Ads Manager; публікація (вона одразу запускає показ), бюджет і видалення лише після вашого «так».
+## Requirements
+- Module 20: the Meta Ads MCP is connected in Claude, and your account has `is_ads_mcp_enabled: true` (ask "Show my ad accounts").
+- The rules from module 03: everything new is created as a draft in Ads Manager. Publishing (it starts delivery at once), budgets and deleting need your "yes".
 
-## Що просити в Claude
-| Запит | Інструмент MCP | Що дивитись |
+## What to ask Claude
+| Request | MCP tool | What to look at |
 |---|---|---|
-| «Покажи мої рекламні кабінети» | `ads_get_ad_accounts` | `is_ads_mcp_enabled`, `account_status: ACTIVE`, `has_payment_method`, валюта, мінімальний денний бюджет |
-| «Які сторінки та Instagram доступні для реклами?» | `ads_get_user_pages`, `ads_get_ig_accounts` | потрібні сторінка та IG у списку |
-| «Чи є помилки, що блокують покази?» | `ads_get_errors` | порожньо = добре |
-| «Що змінювали в кабінеті за 3 місяці?» | `ads_account_get_activity_logs` | хто міняв бюджети, статуси |
+| "Show my ad accounts" | `ads_get_ad_accounts` | `is_ads_mcp_enabled`, `account_status: ACTIVE`, `has_payment_method`, currency, minimum daily budget |
+| "Which pages and Instagram accounts can I use for ads?" | `ads_get_user_pages`, `ads_get_ig_accounts` | your page and Instagram are in the list |
+| "Are there errors blocking delivery?" | `ads_get_errors` | empty = good |
+| "What changed in the account in the last 3 months?" | `ads_account_get_activity_logs` | who changed budgets and statuses |
 
-## Перевірка «працює»
-Список кабінетів читається, `ads_get_errors` повертає порожній список або зрозумілі помилки.
+## Check
+The list of accounts loads, and `ads_get_errors` returns an empty list or errors you can understand.
 
-- Meta вмикає MCP по кабінетах, а не по людях: в одного користувача один кабінет може бути відкритий, а інший ще ні.
-- Створення й видалення **чернеток** у журнал змін не потрапляє, там лише опубліковані зміни.
+- Meta enables the MCP per account, not per person. The same user may have one account enabled and another not yet.
+- Creating and deleting **drafts** isn't recorded in the change log. Only published changes are.
 
-## Типові помилки
-| Симптом | Причина | Що робити |
+## Common errors
+| Symptom | Cause | What to do |
 |---|---|---|
-| `is_ads_mcp_enabled: false`, «gradually being rolled out» | Поступове розгортання Meta | Лише чекати; перевіряти раз на тиждень |
-| `has_payment_method: false` | Не додано картку | Billing у Business Settings, робить власник |
-
+| `is_ads_mcp_enabled: false`, "gradually being rolled out" | Meta's gradual rollout | Use module 26 for now and check once a week |
+| `has_payment_method: false` | No card | Billing in Business Settings, the owner does it |

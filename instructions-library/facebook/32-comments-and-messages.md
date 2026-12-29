@@ -1,39 +1,39 @@
 ---
 module: 32-comments-and-messages
-status: читання і відповідь в Instagram перевірено (2026-12-04, повторно 2026-12-09); приховування і повідомлення не перевірено
-time: ~10 хв
-who: менеджер клієнта
+status: reading and replying on Instagram tested (2026-12-04, again 2026-12-09); hiding and messages not tested
+time: ~10 min
+who: you, or the manager responsible
 ---
 
-# 32. Коментарі і повідомлення
+# 32. Comments and messages
 
-## Навіщо
-Claude читає коментарі під постами у Facebook та Instagram, готує відповіді і, після вашого «так», відповідає або приховує спам.
+## Why
+Claude reads comments under your Facebook and Instagram posts, drafts replies and, after your "yes", replies or hides spam.
 
-## Передумови
-- Модулі 21–23. Дозволи: `pages_read_user_content`, `pages_manage_engagement` (Facebook), `instagram_manage_comments` (Instagram).
+## Requirements
+- Modules 21-23. Permissions: `pages_read_user_content`, `pages_manage_engagement` (Facebook), `instagram_manage_comments` (Instagram).
 
-## Запити
-| Що | Запит |
+## Requests
+| What | Request |
 |---|---|
-| Коментарі до постів FB | `GET <page-id>/posts?fields=comments.summary(true){id,from,message,created_time}` |
-| Відповісти у FB | `POST <comment-id>/comments` `message=…` |
-| Приховати у FB | `POST <comment-id>` `is_hidden=true` |
-| Коментарі IG | `GET <ig-user-id>/media?fields=comments{id,username,text,timestamp}` |
-| Відповісти в IG | `POST <comment-id>/replies` `message=…` |
-| Приховати в IG | `POST <comment-id>` `hide=true` |
+| Comments on Facebook posts | `GET <page-id>/posts?fields=comments.summary(true){id,from,message,created_time}` |
+| Reply on Facebook | `POST <comment-id>/comments` `message=...` |
+| Hide on Facebook | `POST <comment-id>` `is_hidden=true` |
+| Instagram comments | `GET <ig-user-id>/media?fields=comments{id,username,text,timestamp}` |
+| Reply on Instagram | `POST <comment-id>/replies` `message=...` |
+| Hide on Instagram | `POST <comment-id>` `hide=true` |
 
-## Перевірка «працює»
-«Покажи коментарі до 5 останніх постів у Facebook та Instagram» → кількість і текст коментарів.
-Перевірено 12.2026: в Instagram коментарі читаються разом з username, відповідь публікується і видна в списку як `replies`. Запит до Facebook працює, але читання справжніх коментарів там ще не перевірено. Конектор з модуля 23 показує коментарі разом з відповідями, тож Claude бачить, на що вже відповіли.
+## Check
+"Show comments on the last 5 posts on Facebook and Instagram" → the number and text of comments.
+Tested 12.2026: Instagram comments come with the username, and a reply is published and appears in the list under `replies`. The Facebook request works, but we haven't read real comments there yet. The connector from module 23 shows comments together with replies, so Claude sees what has been answered.
 
-## Обмеження
-- Автор коментаря у Facebook (`from`) за документацією Meta в режимі Development може не повертатися для сторонніх людей. У тесті коментарів у Facebook не було, тож це ще не перевірено. Якщо автора не видно, потрібна функція Business Asset User Profile Access (і App Review).
-- **Повідомлення (Messenger, Direct)** цим застосунком не читаються: потрібен дозвіл `pages_messaging`, якого немає в use case сторінки (перевірено: помилка #200). Для повідомлень додається окремий use case з Messenger і `instagram_manage_messages`, і для них потрібен App Review.
+## Limits
+- According to Meta's docs, in Development mode the author of a Facebook comment (`from`) may be missing for people outside the app. Our test page had no Facebook comments, so this isn't confirmed. If the author is missing, you need the Business Asset User Profile Access feature (and App Review).
+- This app can't read **messages (Messenger, Direct)**. They need the `pages_messaging` permission, which the page use case doesn't have (tested: error #200). Messages require a separate Messenger use case, `instagram_manage_messages` and App Review.
 
-## Безпека
-- Кожна відповідь чи приховування лише після «так». Автовідповіді без людини не налаштовуємо.
-- Не відповідати на скарги та юридичні питання без менеджера.
+## Safety
+- Every reply or hidden comment needs a "yes". We don't set up auto-replies without a person.
+- Complaints and legal questions go to a person first.
 
-## Запиши в паспорт
-Хто погоджує відповіді, чи підключені повідомлення.
+## Add to your setup record
+Who approves replies, whether messages are connected.

@@ -1,29 +1,29 @@
 ---
 module: 42-creatives
-status: завантаження зображення за посиланням перевірено 12.2026
-who: менеджер з реклами
+status: uploading an image from a link tested 12.2026
+who: whoever runs the ads
 ---
 
-# 42. Креативи
+# 42. Creatives
 
-## Навіщо
-Завантаження зображень і відео, варіації, прев'ю оголошень.
+## Why
+Uploading images and video, making variants, previewing ads.
 
-## Передумови
-- Модуль 20: Meta Ads MCP підключено в Claude, у потрібного кабінету `is_ads_mcp_enabled: true` (запит «Покажи мої рекламні кабінети»).
-- Правила модуля 03: усе нове створюється як чернетка в Ads Manager; публікація (вона одразу запускає показ), бюджет і видалення лише після вашого «так».
+## Requirements
+- Module 20: the Meta Ads MCP is connected in Claude, and your account has `is_ads_mcp_enabled: true` (ask "Show my ad accounts").
+- The rules from module 03: everything new is created as a draft in Ads Manager. Publishing (it starts delivery at once), budgets and deleting need your "yes".
 
-## Інструменти
-`ads_create_upload_url` / `ads_creative_upload_media` → `ads_finalize_upload` (завантаження), `ads_get_ad_images`, `ads_get_ad_videos`, `ads_create_creative`, `ads_creative_create_image_variations`, `ads_get_ad_preview`.
+## Tools
+`ads_create_upload_url` / `ads_creative_upload_media` → `ads_finalize_upload` (uploading), `ads_get_ad_images`, `ads_get_ad_videos`, `ads_create_creative`, `ads_creative_create_image_variations`, `ads_get_ad_preview`.
 
-## Перевірка «працює»
-«Завантаж цю картинку в кабінет як TEST-Claude-<дата>» → `ads_creative_upload_media` з `upload_source=URL`, `media_type=IMAGE` → повертає `hash`, розміри, статус ACTIVE. Потім «Покажи зображення в кабінеті» (`ads_get_ad_images`).
-Зображення за посиланням завантажується за секунди. У бібліотеці його ніхто не бачить, поки його не використали в оголошенні; витрат немає.
+## Check
+"Upload this image to the account as TEST-Claude-<date>" → `ads_creative_upload_media` with `upload_source=URL`, `media_type=IMAGE` → returns a `hash`, dimensions and the status ACTIVE. Then "Show the images in the account" (`ads_get_ad_images`).
+An image from a link uploads in seconds. Nobody sees it in the library until an ad uses it, and it costs nothing.
 
-## Видалення
-«Видали картинку TEST-Claude-<дата> з бібліотеки» → `ads_delete_local_ad_image` з `image_hash` → `success: true`; `ads_get_ad_images` з назвою більше її не показує. Перевірено 2026-12-05.
+## Deleting
+"Delete the image TEST-Claude-<date> from the library" → `ads_delete_local_ad_image` with `image_hash` → `success: true`. `ads_get_ad_images` no longer finds it by name. Tested 2026-12-05.
 
-## Нюанси
-- Посилання має віддавати сам файл. Посилання Google Drive, Dropbox, Canva з входом не підходять.
-- Файл з комп'ютера: `ads_create_upload_url` → завантаження → `ads_finalize_upload` (або `LOCAL_FILE`, якщо клієнт Claude підтримує вікно вибору файлу).
-- Відео після завантаження обробляється; використовувати лише коли статус `ready`.
+## Details
+- The link has to return the file itself. Google Drive, Dropbox or Canva links that need a login don't work.
+- A file from your computer: `ads_create_upload_url` → upload → `ads_finalize_upload` (or `LOCAL_FILE`, if your Claude client supports a file picker).
+- Video is processed after uploading. Use it only when the status is `ready`.

@@ -1,22 +1,22 @@
 ---
 module: 49-ad-library
-status: перевірено 2026-12-04
-who: менеджер з реклами
+status: tested 2026-12-04
+who: whoever runs the ads
 ---
 
-# 49. Бібліотека реклами
+# 49. Ad Library
 
-## Навіщо
-Дослідження реклами конкурентів.
+## Why
+Researching competitors' ads.
 
-## Передумови
-- Модуль 20: Meta Ads MCP підключено в Claude, у потрібного кабінету `is_ads_mcp_enabled: true` (запит «Покажи мої рекламні кабінети»).
-- Правила модуля 03: усе нове створюється як чернетка в Ads Manager; публікація (вона одразу запускає показ), бюджет і видалення лише після вашого «так».
+## Requirements
+- Module 20: the Meta Ads MCP is connected in Claude, and your account has `is_ads_mcp_enabled: true` (ask "Show my ad accounts").
+- The rules from module 03: everything new is created as a draft in Ads Manager. Publishing (it starts delivery at once), budgets and deleting need your "yes".
 
-## Інструмент
-`ads_library_search` (ключові слова, сторінки, країни ISO-2). Працює лише для людини, у якої є хоч один активний рекламний кабінет.
+## Tool
+`ads_library_search` (keywords, pages, ISO-2 country codes). It works only for a person who has at least one active ad account.
 
-## Перевірка
-Запит «знайди активні оголошення зі словом <ваша ніша> в Україні» повертає список з назвою сторінки і посиланням на картку в бібліотеці.
+## Check
+"Find active ads with the word <your niche> in <country>" returns a list with page names and links to the ads in the library.
 
-Тексти оголошень інструмент не завжди повертає: для деталей відкривайте `ad_snapshot_url`.
+The tool doesn't always return the ad text. Open `ad_snapshot_url` for details.

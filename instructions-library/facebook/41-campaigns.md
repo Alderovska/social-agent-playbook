@@ -1,31 +1,31 @@
 ---
 module: 41-campaigns
-status: створення чернетки перевірено 12.2026, публікацію не перевіряли
-who: менеджер з реклами
+status: creating a draft tested 12.2026, publishing not tested
+who: whoever runs the ads
 ---
 
-# 41. Створення кампаній
+# 41. Creating campaigns
 
-## Навіщо
-Claude збирає кампанію, групу оголошень і оголошення за брифом. Усе створюється на паузі.
+## Why
+Claude builds a campaign, ad set and ads from a brief. Nothing goes live by itself.
 
-## Передумови
-- Модуль 20: Meta Ads MCP підключено в Claude, у потрібного кабінету `is_ads_mcp_enabled: true` (запит «Покажи мої рекламні кабінети»).
-- Правила модуля 03: усе нове створюється як чернетка в Ads Manager; публікація (вона одразу запускає показ), бюджет і видалення лише після вашого «так».
+## Requirements
+- Module 20: the Meta Ads MCP is connected in Claude, and your account has `is_ads_mcp_enabled: true` (ask "Show my ad accounts").
+- The rules from module 03: everything new is created as a draft in Ads Manager. Publishing (it starts delivery at once), budgets and deleting need your "yes".
 
-## Як
-1. Бриф: мета, бюджет, гео, аудиторія, сторінка/IG, креатив, посилання.
-2. Неймінг: `<Клієнт>_<Мета>_<Гео>_<ДДММРР>` для кампанії, `…_<Аудиторія>` для групи, `…_<Креатив>` для оголошення.
+## How
+1. Brief: goal, budget, location, audience, page/Instagram, creative, link.
+2. Names: `<Brand>_<Goal>_<Location>_<DDMMYY>` for the campaign, `..._<Audience>` for the ad set, `..._<Creative>` for the ad.
 3. Claude: `ads_create_campaign` → `ads_create_ad_set` → `ads_create_creative` → `ads_create_ad`.
-   **Важливо (стан 12.2026):** у Meta Ads MCP увімкнено «режим чернеток». Усе, що створює Claude, з'являється як **чернетка в Ads Manager** (status DRAFT), а не як жива кампанія на паузі. Нічого не крутиться і не витрачає гроші, доки чернетку не опублікують.
-4. Перевірка: «Покажи мої чернетки» (`ads_get_ad_entities` з `object_state=draft`), `ads_get_ad_preview`, поле `active_errors`.
-5. Публікація: `ads_activate_entity` лише після «так». **Опублікована кампанія одразу стає ACTIVE** (окремого кроку «зняти з паузи» немає), тому перед «так» перевірте бюджет, дати й аудиторію.
-6. Видалення чернетки: `ads_update_entity` з `discard_draft_changes=true` — спершу показує список, що буде видалено, і токен підтвердження; другим викликом з токеном видаляє. Скасувати не можна.
+   **Important (as of 12.2026):** the Meta Ads MCP works in draft mode. Everything Claude creates appears as a **draft in Ads Manager** (status DRAFT), not as a live paused campaign. Nothing runs or spends money until the draft is published.
+4. Review: "Show my drafts" (`ads_get_ad_entities` with `object_state=draft`), `ads_get_ad_preview`, the `active_errors` field.
+5. Publishing: `ads_activate_entity`, only after a "yes". **A published campaign becomes ACTIVE at once**, there is no separate unpause step. Check the budget, dates and audience before you say "yes".
+6. Deleting a draft: `ads_update_entity` with `discard_draft_changes=true`. The first call shows what will be deleted and returns a confirmation token, the second call with the token deletes it. This can't be undone.
 
-## Перевірка «працює»
-«Створи тестову кампанію TEST-Claude-<дата>, ціль трафік, без бюджету, покажи чернетки і видали її».
-Перевірено: чернетка створюється і видаляється, помилок немає. Публікацію не тестували.
+## Check
+"Create a test campaign TEST-Claude-<date>, traffic goal, no budget, show the drafts and delete it."
+Tested: the draft is created and deleted without errors. Publishing wasn't tested.
 
-## Безпека
-- У Business Settings → Налаштування → «MCP-сервер для реклами» можна обмежити дії Claude для кожного кабінету (модуль 20).
-- Мінімальний денний бюджет кабінету в UAH видно в `ads_get_ad_accounts` (`min_daily_budget`, у копійках).
+## Safety
+- In Business Settings → Settings → "MCP server for ads" you can limit Claude's actions for each account (module 20).
+- The account's minimum daily budget is in `ads_get_ad_accounts` (`min_daily_budget`, in the smallest currency units, such as cents).

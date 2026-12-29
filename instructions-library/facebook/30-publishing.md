@@ -1,53 +1,54 @@
 ---
 module: 30-publishing
-status: перевірено 2026-12-04 (тестові дії без публікації, з видаленням)
-time: ~10 хв на перевірку
-who: менеджер клієнта
+status: tested 2026-12-04 (test actions without publishing, then deleted)
+time: ~10 min to check
+who: you, or the manager responsible
 ---
 
-# 30. Публікація у Facebook та Instagram
+# 30. Publishing on Facebook and Instagram
 
-## Навіщо
-Claude готує й публікує пости на сторінці та в Instagram через конектор органіки (модуль 23), завжди за схемою чернетка → погодження → публікація.
+## Why
+Claude prepares and publishes posts on your page and Instagram through the posts connector (module 23), always in the order draft → approval → publish.
 
-## Передумови
-- Модулі 21–23 пройдено, Page token перевірено (модуль 22).
-- Дозволи: `pages_manage_posts` (Facebook), `instagram_content_publish` (Instagram). Режим Development достатній, App Review не потрібен.
+## Requirements
+- Modules 21-23 are done, the page token is checked (module 22).
+- Permissions: `pages_manage_posts` (Facebook), `instagram_content_publish` (Instagram). Development mode is enough, App Review isn't needed.
 
-## Як це працює (Graph API)
-| Що | Запит | Примітка |
+## How it works (Graph API)
+| What | Request | Note |
 |---|---|---|
-| Текстовий пост | `POST <page-id>/feed` `message=…` | `published=false` створює неопублікований пост (не видно в стрічці) |
-| Фото | `POST <page-id>/photos` `url=<публічне посилання на картинку>` `caption=…` | Meta сама завантажує картинку за посиланням |
-| Instagram, крок 1 | `POST <ig-user-id>/media` `image_url=…` `caption=…` | Створює **контейнер**, нічого не публікує |
-| Instagram, крок 2 | `GET <container-id>?fields=status_code` | Чекати `FINISHED` |
-| Instagram, крок 3 | `POST <ig-user-id>/media_publish` `creation_id=<container-id>` | **Публікація.** Лише після «так» |
-| Ліміт Instagram | `GET <ig-user-id>/content_publishing_limit` | 100 публікацій за 24 год |
-| Видалити пост FB | `DELETE <post-id>` | Пост Instagram через API видалити не можна, лише в застосунку |
+| Text post | `POST <page-id>/feed` `message=...` | `published=false` creates an unpublished post (not in the feed) |
+| Photo | `POST <page-id>/photos` `url=<public image link>` `caption=...` | Meta downloads the image itself |
+| Instagram, step 1 | `POST <ig-user-id>/media` `image_url=...` `caption=...` | Creates a **container**, publishes nothing |
+| Instagram, step 2 | `GET <container-id>?fields=status_code` | Wait for `FINISHED` |
+| Instagram, step 3 | `POST <ig-user-id>/media_publish` `creation_id=<container-id>` | **Publishes.** Only after a "yes" |
+| Instagram limit | `GET <ig-user-id>/content_publishing_limit` | 100 posts in 24 hours |
+| Delete a Facebook post | `DELETE <post-id>` | An Instagram post can't be deleted through the API, only in the app |
 
-Каруселі (`media_type=CAROUSEL`), Reels (`media_type=REELS`, `video_url`) і Stories (`media_type=STORIES`) йдуть тим самим шляхом контейнер → публікація. Перевірено 2026-12-04 до кроку контейнера (`FINISHED`): Stories, карусель (з фото і відео), Reels за публічним посиланням на MP4 і з локального файлу (конектор з модуля 23 сам завантажує файл). Посилання на відео з самого Instagram не підходять (помилка 2207076): потрібне звичайне публічне посилання на MP4 або локальний файл.
+Carousels (`media_type=CAROUSEL`), Reels (`media_type=REELS`, `video_url`) and Stories (`media_type=STORIES`) follow the same path, container → publish. Tested 2026-12-04 up to the container (`FINISHED`): Stories, a carousel (photo and video), Reels from a public MP4 link and from a local file (the connector from module 23 uploads it). Links to videos on Instagram itself don't work (error 2207076). Use an ordinary public MP4 link or a local file.
 
-## Перевірка «працює» (безпечна, нічого не з'являється публічно)
-1. «Створи неопублікований пост "Тест підключення" на сторінці, перевір і видали» → `is_published: false`, у стрічці його немає, `DELETE` → `success: true`.
-2. «Створи неопубліковане фото з картинкою з останнього поста і видали» → id фото, видалення `success: true`.
-3. «Створи контейнер Instagram з цією картинкою, не публікуй» → `status_code: FINISHED`. Контейнер без `media_publish` ніхто не бачить, він зникає сам через 24 год.
-Результати тесту 2026-12-04: усі три пройшли.
-Реальна публікація (`media_publish`) перевірена 2026-12-05 скриптом автопостингу (модуль 52).
+## Check (safe, nothing becomes public)
+1. "Create an unpublished post 'Connection test' on the page, check it and delete it" → `is_published: false`, it isn't in the feed, `DELETE` → `success: true`.
+2. "Create an unpublished photo with the image from the latest post and delete it" → a photo id, deletion returns `success: true`.
+3. "Create an Instagram container with this image, don't publish" → `status_code: FINISHED`. Nobody sees a container without `media_publish`, and it disappears in 24 hours.
 
-## Що це дає Claude
-Писати тексти, підбирати картинку, створювати пост у Facebook або Instagram і публікувати після вашого підтвердження.
+Results on 2026-12-04: all three passed.
+Real publishing (`media_publish`) was tested 2026-12-05 by the calendar posting script (module 52).
 
-## Безпека і обмеження
-- Публікація (`published=true`, `media_publish`) лише після явного «так» (модуль 03).
-- Пост в Instagram після публікації через API не видалити, тому спершу показуйте текст і картинку.
-- Картинка має бути за публічним посиланням, яке Meta може відкрити.
+## What this gives Claude
+Writing texts, choosing an image, creating a Facebook or Instagram post and publishing it after you confirm.
 
-## Типові помилки
-| Симптом | Причина | Що робити |
+## Safety and limits
+- Publishing (`published=true`, `media_publish`) only after a clear "yes" (module 03).
+- A published Instagram post can't be deleted through the API, so look at the text and image first.
+- The image needs a public link that Meta can open.
+
+## Common errors
+| Symptom | Cause | What to do |
 |---|---|---|
-| «Missing or invalid image file» (код 324) | Meta не змогла завантажити картинку (сайт блокує ботів, неправильний формат) | Інше посилання; перевірено, що працює посилання на картинку з постів самої сторінки |
-| Після видалення `GET` повертає помилку #10 «Object does not exist» | Пост видалено | Це очікувано, а не брак дозволу |
-| Контейнер Instagram `ERROR` | Формат або розмір медіа | Вимоги: JPEG, співвідношення від 4:5 до 1.91:1 |
+| "Missing or invalid image file" (code 324) | Meta couldn't download the image (the site blocks bots, wrong format) | Another link. A link to an image from the page's own posts works |
+| After deletion `GET` returns error #10 "Object does not exist" | The post is deleted | Expected, it isn't a missing permission |
+| Instagram container `ERROR` | Media format or size | JPEG, aspect ratio from 4:5 to 1.91:1 |
 
-## Запиши в паспорт
-Дата тесту публікації, що перевірено (FB текст, FB фото, IG контейнер).
+## Add to your setup record
+Date of the publishing test and what was tested (Facebook text, Facebook photo, Instagram container).

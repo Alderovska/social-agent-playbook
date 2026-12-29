@@ -1,91 +1,91 @@
 ---
 module: 23-organic-connector
-status: перевірено на реальному акаунті 2026-12-04 (читання, чернетки, планування, Stories, карусель, Reels, відповідь на коментар)
-time: ~15 хв на клієнта
-who: менеджер клієнта (встановлення: людина з доступом до Mac, де лежить файл токенів)
+status: tested on a real account 2026-12-04 (reading, drafts, scheduling, Stories, carousel, Reels, replying to a comment)
+time: ~15 min
+who: you (installation needs the Mac where the token file is)
 ---
 
-# 23. Конектор органіки для Claude: сервер `meta-organic`
+# 23. Posts connector for Claude: the `meta-organic` server
 
-## Навіщо
-Офіційний MCP Meta (модуль 20) працює лише з рекламою. Для органіки (пости, коментарі, статистика сторінки та Instagram) агенція має власний MCP-сервер `meta-organic`. Після встановлення в Claude з'являються готові інструменти, і Claude не формує запити до Graph API сам.
+## Why
+Meta's official MCP (module 20) works only with ads. For posts, comments and stats on your page and Instagram, this repository has its own MCP server, `meta-organic`. Once installed, it gives Claude ready-made tools, so Claude doesn't have to build Graph API requests itself.
 
-## Передумови
-- Модулі 21–22 пройдено: є застосунок Meta і файл токенів `~/.config/<компанія>/meta-tokens.env` (права 600).
-- Mac з Python 3.9+ (є в macOS; якщо ні: `xcode-select --install`).
-- Claude Code та/або застосунок Claude для комп'ютера.
-- Код сервера: папка `automations/meta-organic-mcp/` цього репозиторію (у ній **немає** токенів).
+## Requirements
+- Modules 21-22 are done: you have a Meta app and the token file `~/.config/<company>/meta-tokens.env` (permissions 600).
+- A Mac with Python 3.9+ (macOS has it; if not, `xcode-select --install`).
+- Claude Code and/or the Claude desktop app.
+- The server code: the folder `automations/meta-organic-mcp/` in this repository (it contains **no** tokens).
 
-## Що вміє (13 інструментів)
-| Інструмент | Що робить | Пише? |
+## What it can do (13 tools)
+| Tool | What it does | Writes? |
 |---|---|---|
-| `meta_list_accounts` | Сторінки і прив'язані Instagram з файлу токенів | ні |
-| `meta_check_connection` | Тип токена, термін дії, дозволи, ліміт публікацій IG | ні |
-| `meta_list_posts` | Пости сторінки (і заплановані) або публікації IG | ні |
-| `meta_get_object` | Один пост / коментар / контейнер за id | ні |
-| `meta_list_comments` | Коментарі під постом FB або IG з відповідями | ні |
-| `meta_page_insights` | Статистика сторінки (робочі метрики з модуля 33) | ні |
-| `meta_ig_insights` | Статистика Instagram за ≤30 днів + підписники | ні |
-| `meta_post_insights` | Статистика одного поста FB / IG | ні |
-| `meta_fb_create_post` | Пост FB: текст, посилання або фото; режими `unpublished` (за замовчуванням), `schedule`, `publish` | так |
-| `meta_fb_delete` | Видалити пост / фото FB | так |
-| `meta_ig_publish` | Instagram: фото, Stories, карусель (`media_type=CAROUSEL`, `media_urls` 2–10), Reels (`media_url` або `media_file` із шляхом до MP4/MOV на цьому комп'ютері, до 1 ГБ). Без `confirm` лише невидимий контейнер, з `confirm` публікація | так |
-| `meta_reply_comment` | Відповісти на коментар FB / IG | так |
-| `meta_hide_comment` | Приховати / показати коментар | так |
+| `meta_list_accounts` | Pages and linked Instagram accounts from the token file | no |
+| `meta_check_connection` | Token type, lifetime, permissions, Instagram publishing limit | no |
+| `meta_list_posts` | Page posts (scheduled ones too) or Instagram posts | no |
+| `meta_get_object` | One post, comment or container by id | no |
+| `meta_list_comments` | Comments under a Facebook or Instagram post, with replies | no |
+| `meta_page_insights` | Page stats (the working metrics from module 33) | no |
+| `meta_ig_insights` | Instagram stats for up to 30 days, plus followers | no |
+| `meta_post_insights` | Stats for one Facebook or Instagram post | no |
+| `meta_fb_create_post` | Facebook post: text, link or photo. Modes: `unpublished` (default), `schedule`, `publish` | yes |
+| `meta_fb_delete` | Delete a Facebook post or photo | yes |
+| `meta_ig_publish` | Instagram: photo, Stories, carousel (`media_type=CAROUSEL`, 2-10 `media_urls`), Reels (`media_url`, or `media_file` with the path to an MP4/MOV on this computer, up to 1 GB). Without `confirm` it only makes an invisible container, with `confirm` it publishes | yes |
+| `meta_reply_comment` | Reply to a Facebook or Instagram comment | yes |
+| `meta_hide_comment` | Hide or show a comment | yes |
 
-**Запобіжник.** Кожен інструмент, що пише, без параметра `confirm=true` лише показує, що зробив би (dry run). Claude має показати вам текст, картинку, час і отримати ваше «так», тільки потім повторити виклик з `confirm=true`. Пост FB за замовчуванням створюється **неопублікованим** (його ніхто не бачить).
+**Safeguard.** Without `confirm=true`, every tool that writes only shows what it would do (a dry run). Claude has to show you the text, image and time, get your "yes", and only then repeat the call with `confirm=true`. A Facebook post is created **unpublished** by default, so nobody sees it.
 
-## Кроки
-1. Скопіюйте папку `meta-organic-mcp` з файлів проєкту на Mac, наприклад у `~/Sites/meta-organic-mcp`.
-2. Перевірте файл токенів: назви змінних мають бути у форматі `META_PAGE_TOKEN_<КЛЮЧ>` (наприклад `META_PAGE_TOKEN_BRAND`). ID сторінки та Instagram необов'язкові: сервер знайде їх сам. Опційно: `META_GRAPH_VERSION=v23.0`.
-3. У Терміналі:
+## Steps
+1. Copy the `meta-organic-mcp` folder to your Mac, for example to `~/Sites/meta-organic-mcp`.
+2. Check the token file. Variable names must look like `META_PAGE_TOKEN_<KEY>` (for example `META_PAGE_TOKEN_BRAND`). Page and Instagram IDs are optional, the server finds them itself. Also optional: `META_GRAPH_VERSION=v23.0`.
+3. In Terminal:
    ```
    cd ~/Sites/meta-organic-mcp
-   bash install.sh ~/.config/<компанія>/meta-tokens.env <ключ-за-замовчуванням>
+   bash install.sh ~/.config/<company>/meta-tokens.env <default-key>
    ```
-   Скрипт копіює сервер у `~/.local/share/meta-organic-mcp`, реєструє його в Claude Code (`claude mcp add`, рівень user) і в застосунку Claude (`claude_desktop_config.json`, стара версія зберігається як `.bak-…`). Токени нікуди не копіюються: сервер читає файл при запуску.
-4. Перезапустіть застосунок Claude (Cmd+Q і відкрити знову) або нову сесію Claude Code.
-5. Кілька клієнтів на одному Mac: окремий файл токенів і окрема назва:
-   `MCP_NAME=meta-organic-<клієнт> bash install.sh ~/.config/<клієнт>/meta-tokens.env`
-   Або один файл з кількома `META_PAGE_TOKEN_<КЛЮЧ>`: тоді Claude вказує `account`.
+   The script copies the server to `~/.local/share/meta-organic-mcp` and registers it in Claude Code (`claude mcp add`, user level) and in the Claude app (`claude_desktop_config.json`, the old version is kept as `.bak-...`). Tokens aren't copied anywhere, the server reads the file when it starts.
+4. Restart the Claude app (Cmd+Q and open again) or start a new Claude Code session.
+5. Several brands on one Mac: a separate token file and a separate name:
+   `MCP_NAME=meta-organic-<brand> bash install.sh ~/.config/<brand>/meta-tokens.env`
+   Or one file with several `META_PAGE_TOKEN_<KEY>` lines. Claude then passes `account`.
 
-## Перевірка «працює»
-1. Термінал (безпечно, нічого публічного):
+## Check
+1. Terminal (safe, nothing becomes public):
    ```
-   META_TOKENS_FILE=~/.config/<компанія>/meta-tokens.env python3 ~/.local/share/meta-organic-mcp/selftest.py --account <ключ>
+   META_TOKENS_FILE=~/.config/<company>/meta-tokens.env python3 ~/.local/share/meta-organic-mcp/selftest.py --account <key>
    ```
-   Тест читає пости, коментарі, статистику; створює **неопублікований** пост FB, перевіряє `is_published: false` і видаляє; створює контейнер IG без публікації (зникає сам за 24 год). Очікувано: `failed 0`. Лише читання: додайте `--reads-only`.
-2. У Claude: «Покажи мої сторінки Meta» → `meta_list_accounts` повертає сторінку та Instagram.
-3. «Створи пост "Тест" на сторінці» → Claude показує dry run і питає дозволу. Без вашого «так» нічого не створюється.
+   The test reads posts, comments and stats, creates an **unpublished** Facebook post, checks `is_published: false` and deletes it, and creates an Instagram container without publishing it (it disappears within 24 hours). Expected: `failed 0`. For reading only, add `--reads-only`.
+2. In Claude: "Show my Meta pages" → `meta_list_accounts` returns the page and Instagram.
+3. "Create a post 'Test' on the page" → Claude shows a dry run and asks for permission. Nothing is created without your "yes".
 
-## Що це дає Claude
-Читати пости, коментарі і статистику; готувати чернетки постів; планувати пости FB (від 10 хв до 30 днів наперед); публікувати у FB та IG і відповідати на коментарі — після вашого підтвердження.
+## What this gives Claude
+Reading posts, comments and stats, preparing post drafts, scheduling Facebook posts (10 minutes to 30 days ahead), and, after your confirmation, publishing on Facebook and Instagram and replying to comments.
 
-## Безпека і обмеження
-- Токени лише у файлі `~/.config/<компанія>/meta-tokens.env` (600). Сервер передає їх тільки в заголовку `Authorization`, не повертає в Claude і вирізає з текстів помилок. Виняток: `meta_check_connection` надсилає токен у Meta як параметр `debug_token` (так вимагає API; лише HTTPS до graph.facebook.com).
-- Публікація в Instagram не скасовується: видалити пост IG через API не можна.
-- Картинки та відео — лише за публічним посиланням (JPEG для IG).
-- Перевірено на реальному акаунті: Stories, карусель (у т.ч. з відео з файлу), Reels за посиланням і з локального файлу, планування поста FB, відповідь на коментар. Посилання на відео з самого Instagram для Reels не підходить (помилка 2207076): потрібне публічне посилання на MP4 або `media_file`.
-- Повідомлення (Messenger, Direct) сервер не читає (модуль 32).
-- Автопостинг за календарем робить окремий скрипт `automations/autopost`; він може використовувати модуль `meta_graph.py` цього сервера.
+## Safety and limits
+- Tokens stay in `~/.config/<company>/meta-tokens.env` (600). The server sends them only in the `Authorization` header, never returns them to Claude and cuts them out of error texts. One exception: `meta_check_connection` sends the token to Meta as a `debug_token` parameter, because the API requires it (HTTPS to graph.facebook.com only).
+- Publishing on Instagram can't be undone: an Instagram post can't be deleted through the API.
+- Images need a public link (JPEG for Instagram). Video needs a public link or, for Reels, a local file.
+- Tested on a real account: Stories, a carousel (including a video from a file), Reels from a link and from a local file, scheduling a Facebook post, replying to a comment. A link to a video on Instagram itself doesn't work for Reels (error 2207076). Use a public MP4 link or `media_file`.
+- The server doesn't read messages (Messenger, Direct), see module 32.
+- Calendar posting is a separate script, `automations/autopost`. It can use this server's `meta_graph.py`.
 
-## Якщо з'явиться офіційний MCP Meta для органіки
-1. Підключіть його як конектор (як у модулі 20) і пройдіть модуль 25 на ньому.
-2. Порівняйте інструменти: публікація, планування, коментарі, статистика. Чого бракує — лишайте в `meta-organic`.
-3. Коли все покрито: `bash uninstall.sh` (прибирає сервер з Claude Code і застосунку Claude, файл токенів не чіпає), видаліть токени з файлу, якщо вони більше ніде не потрібні, оновіть паспорт.
-4. Щоб уникнути дублювання, не тримайте обидва конектори увімкненими для тих самих дій.
+## If Meta releases an official MCP for posts
+1. Connect it as in module 20 and run module 25 on it.
+2. Compare the tools: publishing, scheduling, comments, stats. Keep `meta-organic` for whatever is missing.
+3. When everything is covered, run `bash uninstall.sh` (removes the server from Claude Code and the Claude app, leaves the token file alone). Delete the tokens if nothing else needs them and update your setup record.
+4. Don't keep both connectors on for the same actions.
 
-## Типові помилки
-| Симптом | Причина | Що робити |
+## Common errors
+| Symptom | Cause | What to do |
 |---|---|---|
-| «No accounts configured» | Не той шлях до файлу / немає `META_PAGE_TOKEN_*` | Перевірте шлях в `install.sh`, назви змінних |
-| «Several accounts configured, pass account» | Кілька сторінок, немає ключа за замовчуванням | Скажіть Claude, яку сторінку, або перевстановіть з другим аргументом |
-| Інструментів немає в Claude | Застосунок не перезапущено | Cmd+Q і відкрити знову; `claude mcp list` |
-| «Python 3.9+ needed» | Старий Python | `xcode-select --install` |
-| Помилка 190 / «Session has expired» | Токен недійсний або минуло 90 днів доступу до даних | Модуль 22, оновіть файл |
-| «must be a valid insights metric» | Meta вимкнула метрику | Модуль 33 |
-| «scheduled_time must be between…» | Час менше ніж через 10 хв або пізніше 30 днів | Інший час, з часовим поясом |
-| Контейнер IG `ERROR` | Формат картинки | JPEG, 4:5 … 1.91:1 |
+| "No accounts configured" | Wrong file path or no `META_PAGE_TOKEN_*` | Check the path you gave `install.sh` and the variable names |
+| "Several accounts configured, pass account" | Several pages and no default key | Tell Claude which page, or reinstall with the second argument |
+| The tools aren't in Claude | The app wasn't restarted | Cmd+Q and open again, `claude mcp list` |
+| "Python 3.9+ needed" | Old Python | `xcode-select --install` |
+| Error 190 / "Session has expired" | The token is invalid, or 90 days of data access are over | Module 22, update the file |
+| "must be a valid insights metric" | Meta retired the metric | Module 33 |
+| "scheduled_time must be between..." | Less than 10 minutes or more than 30 days ahead | Another time, with a time zone |
+| Instagram container `ERROR` | Image format | JPEG, from 4:5 to 1.91:1 |
 
-## Запиши в паспорт
-Де встановлено (Mac, людина), назва сервера (`meta-organic` чи `meta-organic-<клієнт>`), ключі акаунтів, дата і результат selftest.
+## Add to your setup record
+Where it's installed (which Mac, whose), server name (`meta-organic` or `meta-organic-<brand>`), account keys, selftest date and result.
