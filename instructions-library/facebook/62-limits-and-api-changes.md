@@ -1,59 +1,59 @@
 ---
 module: 62-limits-and-api-changes
-status: чернетка (стан на 12.2026)
-time: ~10 хв читання, ~15 хв щоквартальна перевірка
-who: розробник агенції, відповідальний за бібліотеку
+status: draft (as of 12.2026)
+time: ~10 min read, ~15 min for the quarterly check
+who: whoever looks after the setup
 ---
 
-# 62. Межі і зміни API
+# 62. API limits and changes
 
-## Навіщо
-Meta регулярно змінює API, а Claude і конектори оновлюються. Цей модуль каже, чого Claude не вміє, і як вчасно помітити зміни, щоб автоматизації не зламались тихо.
+## Why
+Meta changes its API regularly, and Claude and the connectors get updates too. This module says what Claude can't do and how to notice changes in time, so your automation doesn't break quietly.
 
-## Чого Claude не вміє (12.2026)
-| Що | Чому | Обхід |
+## What Claude can't do (12.2026)
+| What | Why | Workaround |
 |---|---|---|
-| Органіка через офіційний MCP Meta | Meta Ads MCP її не покриває | Свій застосунок + конектор (21–23) |
-| Видалити пост Instagram | Graph API не дає | Вручну в Instagram |
-| Instagram за розкладом через API | Немає параметра розкладу | Автопостинг публікує в потрібну хвилину (52) або Business Suite |
-| Особисті повідомлення (Messenger / IG Direct) | Окремий use case і App Review, у нашому застосунку не налаштовано | Business Suite → Inbox |
-| Опублікувати кампанію одразу активною | Ads MCP створює чернетки, а публікація робить їх активними одразу | Людина перевіряє і публікує (41) |
-| Бачити відхилення модерацією і обмеження акаунта | Немає в інструментах | Account Quality вручну (40) |
-| Публікувати від імені особистого профілю | API працює лише зі сторінками і професійними IG | — |
-| Аналітика за старі періоди | IG insights до 30 днів за запит, частину метрик Meta прибрала (`page_impressions*`) | Регулярні звіти зберігати у файлах (50) |
-| Ads MCP на будь-якому кабінеті | Поступове розгортання (`is_ads_mcp_enabled: false`) | Чекати |
+| Posts and comments through Meta's official MCP | The Meta Ads MCP doesn't cover them | Your own app + connector (21-23) |
+| Delete an Instagram post | The Graph API doesn't allow it | By hand in Instagram |
+| Schedule an Instagram post through the API | There is no schedule parameter | Calendar posting publishes at the right minute (52), or Business Suite |
+| Private messages (Messenger / Instagram Direct) | A separate use case and App Review, not set up in our app | Business Suite → Inbox |
+| Publish a campaign and keep it paused | The Ads MCP creates drafts, and publishing makes them active at once | A person checks and publishes (41) |
+| See ad review rejections and account restrictions | The tools don't have it | Account Quality by hand (40) |
+| Publish from a personal Facebook profile | The API works only with pages and professional Instagram accounts | None |
+| Stats for old periods | Instagram insights cover up to 30 days per request, and Meta removed some metrics (`page_impressions*`) | Save regular reports to files (50) |
+| Ads MCP on any account | Gradual rollout (`is_ads_mcp_enabled: false`) | Your own connector (26) |
 
-## Як Meta змінює API
-- Graph API і Marketing API мають версії (`v23.0` … `v27.0`). Нова виходить кілька разів на рік; кожна працює щонайменше **2 роки**, точніше: до 2 років після виходу наступної.
-- Запит до вже вимкненої версії Meta перенаправляє на найстарішу робочу. Тобто нічого не падає одразу, але поведінка може змінитися непомітно.
-- Окремо від версій Meta іноді вимикає метрики чи поля в усіх версіях одразу (так зникли `page_impressions*`). Про це пишуть у changelog і листах розробникам.
-- Наш конектор (органіка і реклама) та автопостинг беруть версію зі змінної `META_GRAPH_VERSION` у файлі токенів; якщо її немає, за замовчуванням `v27.0` (піднято 2026-12-10, читання сторінок, Instagram і статистики перевірено). Під час щоквартальної перевірки (нижче) порівнюйте версію з поточною і піднімайте, коли до кінця підтримки лишається менше 6 місяців: спершу змінна у файлі токенів, потім `autopost.py check` і читаючі запити з модуля 22.
-- Перевірено 2026-12-09 на сторінці версій (developers.facebook.com/docs/graph-api/changelog/versions): **v23.0 діє до 8 жовтня 2027**, отже підняти версію треба до квітня 2027. Наступні: v24.0 до 18.02.2028, v25.0 до 29.07.2028, v26.0 (липень 2026) без дати кінця.
-- Meta Ads MCP оновлює сама Meta: інструменти можуть з'являтися, зникати чи перейменовуватись без попередження.
+## How Meta changes its API
+- The Graph API and Marketing API have versions (`v23.0` ... `v27.0`). A new one comes out several times a year. Each Graph API version works for at least **2 years**, until 2 years after the next one is released.
+- Requests to a retired version are redirected to the oldest working one. Nothing fails at once, but behavior can change unnoticed.
+- Apart from versions, Meta sometimes retires metrics or fields everywhere at once (that's how `page_impressions*` went). It announces this in the changelog and in emails to developers.
+- Our connector (posts and ads) and calendar posting take the version from `META_GRAPH_VERSION` in the token file. Without it the default is `v27.0` (raised 2026-12-10, reading pages, Instagram and stats tested). At the quarterly check, compare your version with the current one and raise it when less than 6 months of support are left: first the variable in the token file, then `autopost.py check` and the reading requests from module 22.
+- Checked 2026-12-09 on the versions page (developers.facebook.com/docs/graph-api/changelog/versions): **v23.0 works until October 8, 2027**, so raise it by April 2027. Next: v24.0 until 2028-02-18, v25.0 until 2028-07-29, v26.0 (July 2026) with no end date.
+- Meta updates the Meta Ads MCP itself. Tools can appear, disappear or be renamed without warning.
 
-## Де стежити
-| Джерело | Що там |
+## Where to look
+| Source | What's there |
 |---|---|
-| developers.facebook.com → Docs → Graph API → **Changelog** | Версії, дати кінця підтримки, зміни |
-| **Meta for Developers Blog** | Оголошення нових версій («Introducing Graph API vNN») |
-| developers.facebook.com → ваш застосунок → **Alerts / App Dashboard** | Попередження саме для вашого застосунку (дозволи, політики, версія) |
-| Пошта адміністратора застосунку | Листи Meta про застарілі API, які ви використовуєте |
-| metastatus.com | Збої платформи |
-| Довідка Claude (support.claude.com) | Зміни в конекторах, регулярних задачах, навичках |
+| developers.facebook.com → Docs → Graph API → **Changelog** | Versions, end-of-support dates, changes |
+| **Meta for Developers Blog** | New version announcements ("Introducing Graph API vNN") |
+| developers.facebook.com → your app → **Alerts / App Dashboard** | Warnings for your app (permissions, policies, version) |
+| The app admin's email | Meta's letters about retired APIs you use |
+| metastatus.com | Platform outages |
+| Claude help (support.claude.com) | Changes in connectors, scheduled tasks, skills |
 
-## Щоквартальна перевірка (15 хв)
-1. Changelog: чи вийшла нова версія, коли кінець підтримки нашої.
-2. App Dashboard: немає червоних попереджень; застосунок у потрібному режимі (Development / Live).
-3. Пройти модуль 25 скорочено: R1, R2, O1, O3, O4.
-4. Спитати Claude «які інструменти Meta тобі доступні» і порівняти зі списком у модулі 02.
-5. Знайдені зміни внести в модулі бібліотеки і поставити дату в рядок `status`.
+## Quarterly check (15 min)
+1. Changelog: is there a new version, when does support for ours end.
+2. App Dashboard: no red warnings, the app is in the right mode (Development / Live).
+3. A short version of module 25: R1, R2, O1, O3, O4.
+4. Ask Claude "which Meta tools do you have" and compare with module 02.
+5. Write the changes into the modules and put the date in the `status` line.
 
-## Перевірка «працює»
-У паспорті кожного клієнта є дата останньої щоквартальної перевірки, не старша 3 місяців.
+## Check
+Your setup record has the date of the last quarterly check, no older than 3 months.
 
-## Безпека і обмеження
-- Не піднімайте версію API одразу в усіх клієнтів: спершу на тестовому акаунті (модуль 25), потім решта.
-- Нові інструменти Ads MCP, що змінюють дані, переводьте в «Needs approval» одразу, як вони з'явились (03).
+## Safety and limits
+- If you look after several brands, don't raise the API version everywhere at once. Try one test account first (module 25), then the rest.
+- Set new Ads MCP tools that change data to "Needs approval" as soon as they appear (03).
 
-## Запиши в паспорт
-Версія Graph API у конекторі, дата останньої щоквартальної перевірки, знайдені обмеження.
+## Add to your setup record
+Graph API version in the connector, date of the last quarterly check, limits you found.

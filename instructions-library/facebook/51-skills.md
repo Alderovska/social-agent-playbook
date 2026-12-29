@@ -1,94 +1,94 @@
 ---
 module: 51-skills
-status: чернетка (кроки звірено з довідкою Claude 12.2026)
-time: ~30 хв на першу навичку
-who: менеджер клієнта або агенція
+status: draft (steps checked against Claude's help pages 12.2026)
+time: ~30 min for the first skill
+who: you, or the manager responsible
 ---
 
-# 51. Пакування сценаріїв у навички (skills) Claude
+# 51. Turning instructions into Claude skills
 
-## Навіщо
-Навичка (skill) зберігає готовий сценарій: кроки, правила, шаблон звіту. Менеджер пише одну фразу («зроби тижневий звіт по рекламі») і Claude щоразу робить однаково, без довгого пояснення в кожному чаті.
+## Why
+A skill stores a ready scenario: steps, rules, a report template. You write one phrase ("make the weekly ad report") and Claude does it the same way every time, without a long explanation in each chat.
 
-## Передумови
-- Сценарій уже працює вручну (модулі 30–49) і перевірений хоча б двічі.
-- У Claude увімкнено **Code execution and file creation** (Settings → Capabilities; на Team/Enterprise це вмикає власник в Organization settings → Plugins & skills → Policy разом зі **Skills**).
+## Requirements
+- The scenario already works by hand (modules 30-49) and you've checked it at least twice.
+- **Code execution and file creation** is on in Claude (Settings → Capabilities; on Team and Enterprise the owner turns it on in Organization settings → Plugins & skills → Policy together with **Skills**).
 
-## Що робити навичкою, а що ні
-| Навичка | Не навичка |
+## What to make a skill
+| Skill | Not a skill |
 |---|---|
-| Тижневий звіт за фіксованим шаблоном | Разове питання |
-| Запуск кампанії за неймінгом агенції (усе на паузі) | Токени, паролі, ID клієнта (вони в паспорті) |
-| Підготовка поста за правилами бренду і чек-листом монетизації | Те, що вже робить регулярна задача (модуль 50) без змін |
-| Розбір коментарів з шаблонами відповідей | |
+| A weekly report with a fixed template | A one-off question |
+| Creating a campaign with your naming scheme (all drafts) | Tokens, passwords, IDs (IDs are in the setup record) |
+| Preparing a post by brand rules and the monetization checklist | What a scheduled task (module 50) already does |
+| Reviewing comments with reply templates | |
 
-## Будова навички
-Папка з назвою навички, всередині обов'язковий файл `SKILL.md`:
+## What a skill looks like
+A folder with the skill's name and a required `SKILL.md` file:
 ```
 fb-weekly-report/
-  SKILL.md          # опис і кроки
-  report-template.md  # (необов'язково) шаблон, приклади, чек-лист
+  SKILL.md            # description and steps
+  report-template.md  # (optional) template, examples, checklist
 ```
-Початок `SKILL.md`:
+How `SKILL.md` begins:
 ```
 ---
 name: fb-weekly-report
-description: Тижневий звіт по рекламі та органіці Meta для клієнта. Використовуй, коли просять тижневий звіт, звіт за тиждень або підсумки по Facebook/Instagram.
+description: Weekly report on Meta ads and posts. Use when asked for a weekly report, last week's results or a Facebook/Instagram summary.
 ---
-1. Візьми назви кабінету, сторінки та Instagram з паспорта підключення (файл проєкту).
-2. Реклама: витрати, результати, ціна результату за 7 днів проти попередніх 7 (Meta Ads MCP).
-3. Органіка: метрики з модуля 33.
-4. Заповни report-template.md.
-5. Нічого не змінюй у кабінеті і не публікуй.
+1. Take the names of the ad account, page and Instagram from the setup record (project file).
+2. Ads: spend, results, cost per result for 7 days against the previous 7 (Meta Ads MCP).
+3. Posts: metrics from module 33.
+4. Fill in report-template.md.
+5. Don't change anything in the account and don't publish.
 ```
-Поле `description` вирішує, коли Claude візьме навичку: пишіть у ньому фрази, якими менеджер реально просить.
+The `description` decides when Claude picks the skill, so use the phrases people really say, in the language they use.
 
-## Кроки
-1. Найпростіше: попросіть Claude «зроби з цього чату навичку» або «створи навичку для тижневого звіту» (вбудована навичка skill-creator) і перевірте текст. Або напишіть `SKILL.md` за зразком вище.
-2. Додайте правила з модуля 03 в кожну навичку, яка щось змінює: «покажи, що зробиш, і чекай мого так».
-3. Запакуйте папку в ZIP (сама папка, а не її вміст окремо).
-4. Claude → **Customize → Skills** → «+» → **Create skill** → **Upload a skill** → ZIP.
-5. Увімкніть перемикач біля навички.
-6. Для команди (Team/Enterprise): три крапки біля навички → **Share** (конкретним людям, лише перегляд) або **Publish to org** (усім в організації). Власник має спершу дозволити поширення в Plugins & skills → Policy.
-7. Claude Code підхоплює ці навички автоматично, якщо вхід тим самим акаунтом (у `/skills` вони в розділі «claude.ai sync»).
+## Steps
+1. The easiest way: ask Claude to "make a skill from this chat" or "create a skill for the weekly report" (the built-in skill-creator), then check the text. Or write `SKILL.md` from the sample above.
+2. In every skill that changes something, add the rule from module 03: "show what you will do and wait for my yes".
+3. Zip the folder (the folder itself, not its contents separately).
+4. Claude → **Customize → Skills** → "+" → **Create skill** → **Upload a skill** → ZIP.
+5. Turn on the switch next to the skill.
+6. For a team (Team/Enterprise): three dots next to the skill → **Share** (specific people, view only) or **Publish to org** (everyone). The owner first allows sharing in Plugins & skills → Policy.
+7. Claude Code picks these skills up by itself if you log in with the same account (in `/skills` they are under "claude.ai sync").
 
-## Набір навичок агенції (рекомендовано)
-| Навичка | На основі модулів |
+## Skills worth making
+| Skill | Based on modules |
 |---|---|
 | `fb-weekly-report` | 33, 48 |
 | `fb-account-check` | 40 |
-| `fb-campaign-draft` (усе на паузі, неймінг) | 41–43 |
-| `fb-post-prep` (текст + чек-лист монетизації, без публікації) | 30, 52 |
-| `fb-comments-review` (чернетки відповідей) | 32 |
+| `fb-campaign-draft` (drafts only, naming scheme) | 41-43 |
+| `fb-post-prep` (text + monetization checklist, no publishing) | 30, 52 |
+| `fb-comments-review` (reply drafts) | 32 |
 
-Тексти навичок однакові для всіх клієнтів. Усе, що відрізняється (назви, ID, бюджети), Claude бере з паспорта підключення клієнта.
+The skill text is the same for every brand. Claude takes names, IDs and budgets from the setup record.
 
-## Як перевірити, які навички вже є
-Попросіть Claude «покажи мої навички» (або «які в мене є навички про Facebook»): Claude бачить усі увімкнені навички акаунта, свої й з плагінів.
-- Звірте з набором агенції вище: навички мають називатися `fb-…`.
-- Подивіться, чи немає навичок з плагінів, що перехоплюють ті самі запити. Наприклад, плагін Small Business має `ad-manager` («are my ads working») і `social-content-engine` («what should we post»). Якщо Claude бере не ту навичку, допишіть у `description` своєї навички точні фрази менеджерів і слово «Meta/Facebook».
+## Which skills you already have
+Ask Claude "show my skills" (or "which skills do I have for Facebook"). It sees all enabled skills, your own and from plugins.
+- The names from this repository start with `fb-`.
+- Look for plugin skills that catch the same requests. For example, the Small Business plugin has `ad-manager` ("are my ads working") and `social-content-engine` ("what should we post"). If Claude picks the wrong one, add your exact phrases and the words "Meta/Facebook" to your skill's `description`.
 
-## Перевірка «працює»
-У новому чаті без пояснень напишіть фразу з `description` («зроби звіт за тиждень»). Claude має показати, що використовує навичку, і видати результат у форматі шаблону.
+## Check
+In a new chat, write a phrase from the `description` with no explanation ("make the weekly report"). Claude should show that it's using the skill and return the result in the template's format.
 
-## Що це дає Claude
-Однакова якість у всіх менеджерів і клієнтів; новий співробітник отримує робочі сценарії в перший день.
+## What this gives Claude
+The same quality every time, whoever asks. A new teammate gets working scenarios on the first day.
 
-## Безпека і обмеження
-- У навичку ніколи не кладіть токени, паролі, ID клієнтів, особисті дані.
-- Навички з чужих джерел перевіряйте перед завантаженням: вони можуть містити інструкції та скрипти.
-- Поширена навичка доступна колегам лише для перегляду; зміни вносить автор і завантажує заново.
+## Safety and limits
+- Never put tokens, passwords, IDs or personal data in a skill.
+- Check skills from other people before uploading them. They can contain instructions and scripts.
+- A shared skill is view-only for colleagues. The author makes changes and uploads it again.
 
-## Типові помилки
-| Симптом | Причина | Що робити |
+## Common errors
+| Symptom | Cause | What to do |
 |---|---|---|
-| Немає розділу Skills | Вимкнено Code execution / Skills | Settings → Capabilities або власник організації |
-| ZIP не приймається | У корені архіву немає папки з `SKILL.md` або неправильний заголовок | Перевірити `name` і `description` між `---` |
-| Claude не бере навичку | `description` не схожий на запит | Дописати в `description` реальні фрази менеджерів |
-| Навичка робить дію без питання | У тексті немає правил з модуля 03 | Додати крок «чекай мого так»; інструменти Meta в «Needs approval» |
+| No Skills section | Code execution or Skills is off | Settings → Capabilities, or ask the organization owner |
+| The ZIP is rejected | No folder with `SKILL.md` at the top of the archive, or a wrong header | Check `name` and `description` between the `---` lines |
+| Claude doesn't use the skill | The `description` doesn't resemble the request | Add the phrases people really use |
+| The skill acts without asking | It lacks the rules from module 03 | Add a "wait for my yes" step, set Meta tools to "Needs approval" |
 
-## Запиши в паспорт
-Які навички увімкнено для клієнта і хто їх автор (для оновлень).
+## Add to your setup record
+Which skills are on and who wrote them (for updates).
 
-## Готовий набір
-Вісім навичок для повного рекламного циклу (аудит, бриф, тексти, сценарії, розбір референсних відео, чернетка кампанії, QA, перевірка чужих навичок) лежать у `skills/` і описані в модулі 53.
+## Ready-made skills
+Eight skills for the whole ad cycle (audit, brief, copy, scripts, reference videos, campaign draft, QA, checking other people's skills) are in `skills/` and described in module 53.

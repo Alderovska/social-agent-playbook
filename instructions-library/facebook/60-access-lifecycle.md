@@ -1,78 +1,80 @@
 ---
 module: 60-access-lifecycle
-status: чернетка
-time: ~15 хв на одну людину
-who: адміністратор портфоліо клієнта
+status: draft
+time: ~15 min per person
+who: portfolio admin
 ---
 
-# 60. Видача і відкликання доступів
+# 60. Granting and revoking access
 
-## Навіщо
-Люди приходять і йдуть, агенції змінюються. Цей модуль каже, що видати новій людині і що забрати, щоб у Claude і в Meta не лишилось «висячих» доступів.
+## Why
+People come and go, agencies change. This module says what to give a new person and what to take away, so that no forgotten access is left in Claude or Meta.
 
-## Принцип
-- Кожна людина має **свій** профіль Facebook з 2FA і мінімальні права для своєї роботи.
-- Автоматизації (конектор органіки, автопостинг, регулярні задачі) працюють від **системного користувача** (модулі 12, 22 варіант A), а не від особистого профілю. Тоді звільнення людини нічого не ламає.
-- Особистий профіль власника лише керує портфоліо: на ньому не тримають токенів, конекторів і щоденної роботи.
-- Якщо конектор органіки й автопостинг ще працюють на токенах сторінок, згенерованих від особистого профілю (варіант B модуля 22), вони зламаються, коли цей профіль втратить доступ. Переведіть їх на системного користувача заздалегідь.
+## Principle
+- Everyone has **their own** Facebook profile with 2FA and the minimum permissions for their work.
+- Automation (the posts connector, calendar posting, scheduled tasks) runs as a **system user** (module 12, module 22 option A), not as a personal profile. Then nothing breaks when someone leaves.
+- The owner's personal profile only manages the portfolio. No tokens, connectors or daily work on it.
+- If the posts connector and calendar posting still use page tokens from a personal profile (module 22, option B), they will break when that profile loses access. Move them to a system user beforehand.
 
-## Хто що отримує
-| Роль | Портфоліо (People) | Активи | Claude |
+If you work alone, you mostly need the section on disconnecting Claude.
+
+## Who gets what
+| Role | Portfolio (People) | Assets | Claude |
 |---|---|---|---|
-| Власник клієнта | Full control (адмін) | Усі | За бажанням |
-| Резервний адмін | Full control | Усі | Ні |
-| Менеджер з реклами | Employee (Basic) | Кабінет: Manage campaigns; сторінка: контент і реклама; IG: контент | Meta Ads MCP під своїм профілем |
-| Контент-менеджер | Employee | Сторінка та IG: контент, повідомлення, статистика | Конектор органіки (токен системного користувача) |
-| Агенція | Не людина, а **партнер** (Partners) | Ті самі активи через портфоліо агенції | Під профілями своїх людей |
-| Автоматизації | Системний користувач `claude-<компанія>` | Лише потрібні активи | Токен у файлі/менеджері паролів |
+| Owner | Full control (admin) | All | Optional |
+| Backup admin | Full control | All | No |
+| Ads manager | Employee (Basic) | Ad account: Manage campaigns; page: content and ads; Instagram: content | Meta Ads MCP under their own profile |
+| Content manager | Employee | Page and Instagram: content, messages, insights | Posts connector (system user token) |
+| Agency | Not a person but a **partner** (Partners) | The same assets through the agency's portfolio | Under their own people's profiles |
+| Automation | System user `claude-<company>` | Only the assets it needs | Token in a file and a password manager |
 
-## Кроки: новий співробітник
-1. Людина вмикає 2FA у своєму профілі Facebook.
-2. Business Settings → Users → **People** → Add → email → роль Employee → активи і права з таблиці.
-3. Людина приймає запрошення з пошти.
-4. Людина підключає Meta Ads MCP у **своєму** Claude (модуль 20) і проходить модуль 25 (рядки R1–R4, O1–O5).
-5. Дайте доступ до спільних навичок (модуль 51) і паспорта підключення (без токенів).
-6. Запишіть у паспорт: хто, коли, які права.
+## Steps: a new person
+1. They turn on 2FA in their Facebook profile.
+2. Business Settings → Users → **People** → Add → email → role Employee → assets and permissions from the table.
+3. They accept the invitation from the email.
+4. They connect the Meta Ads MCP in **their own** Claude (module 20) and go through module 25 (rows R1-R4, O1-O5).
+5. Give them the shared skills (module 51) and the setup record (no tokens).
+6. Write down who, when and which permissions.
 
-## Кроки: людина йде
-Робіть у день виходу, у цьому порядку:
-1. Business Settings → Users → **People** → людина → **Remove** (знімає доступ до всіх активів портфоліо).
-2. Перевірте сторінку і Instagram окремо: сторінка → Settings → **Page access** (доступ до сторінки поза портфоліо), Instagram → Settings → **Access** (якщо людина мала прямий доступ).
-3. Рекламний кабінет: Ad account settings → **Ad account roles** — приберіть людину, якщо вона є там напряму.
-4. Застосунок Meta (модуль 21): developers.facebook.com → застосунок → **App roles** → приберіть людину.
-5. Якщо токени органіки генерувала **ця людина** (варіант B модуля 22), вони перестануть працювати. Згенеруйте нові від системного користувача або від іншого адміна і замініть у файлі токенів, потім перевірка з модуля 22.
-6. Регулярні задачі і навички, створені людиною у своєму акаунті Claude, зникнуть разом з нею. Перенесіть потрібні в акаунт компанії заздалегідь.
-7. На Team/Enterprise: приберіть людину з організації Claude.
+## Steps: someone leaves
+On the day they leave, in this order:
+1. Business Settings → Users → **People** → the person → **Remove** (takes away all portfolio assets).
+2. Check the page and Instagram separately: page → Settings → **Page access** (access outside the portfolio), Instagram → Settings → **Access** (if they had direct access).
+3. Ad account: Ad account settings → **Ad account roles**. Remove them if they are listed directly.
+4. Meta app (module 21): developers.facebook.com → the app → **App roles** → remove them.
+5. If **this person** generated the tokens (module 22, option B), the tokens will stop working. Generate new ones as a system user or another admin, replace them in the token file and run the check from module 22.
+6. Scheduled tasks and skills they created in their own Claude account go with them. Move the ones you need beforehand.
+7. On Team/Enterprise, remove them from the Claude organization.
 
-## Кроки: зміна або завершення роботи з агенцією
-1. Business Settings → Users → **Partners** → агенція → **Remove** (або зніміть окремі активи).
-2. Якщо агенція мала системного користувача чи токени в портфоліо клієнта: System users → користувач агенції → **Revoke tokens**, потім видаліть користувача.
-3. Перевірте **Налаштування → «MCP-сервер для реклами»** і **«Додатки»**: приберіть застосунки агенції, які клієнту не потрібні.
-4. Нова агенція отримує доступ через Partners (модуль 12, кроки 6–7).
+## Steps: changing or leaving an agency
+1. Business Settings → Users → **Partners** → the agency → **Remove** (or remove separate assets).
+2. If the agency had a system user or tokens in your portfolio: System users → the agency's user → **Revoke tokens**, then delete the user.
+3. Look at **Settings → "MCP server for ads"** and **Apps** and remove agency apps you don't need.
+4. The new agency gets access through Partners (module 12, steps 9-10).
 
-## Кроки: відключити Claude від Meta повністю
-1. Claude → Customize → Connectors → Meta Ads → **Disconnect** (у кожної людини).
-2. Facebook людини → Settings & privacy → Settings → **Business integrations** → приберіть інтеграцію Meta Ads MCP / застосунки, які більше не потрібні.
-3. Business Settings → Налаштування → **«MCP-сервер для реклами»** → вимкніть дії для кабінетів.
-4. Токени органіки: System users → **Revoke tokens**; видаліть файл токенів з комп'ютерів і запис з менеджера паролів.
-5. Вимкніть автопостинг (`bash uninstall.sh`, модуль 52) і регулярні задачі (модуль 50).
+## Steps: disconnect Claude from Meta completely
+1. Claude → Customize → Connectors → Meta Ads → **Disconnect** (each person).
+2. Each person's Facebook → Settings & privacy → Settings → **Business integrations** → remove the Meta Ads MCP integration and apps you no longer need.
+3. Business Settings → Settings → **"MCP server for ads"** → switch off actions for your accounts.
+4. Tokens: System users → **Revoke tokens**. Delete the token file from computers and the entry from the password manager.
+5. Turn off calendar posting (`bash uninstall.sh`, module 52) and scheduled tasks (module 50).
 
-## Перевірка «працює»
-- Після видалення людини: її профіль не бачить портфоліо, а `meta_check_connection` (модуль 23) з токенами автоматизацій усе ще повертає OK.
-- Після відключення Claude: запит «покажи мої рекламні кабінети» повертає помилку доступу.
+## Check
+- After removing a person: their profile can't see the portfolio, and `meta_check_connection` (module 23) with the automation tokens still returns OK.
+- After disconnecting Claude: "show my ad accounts" returns an access error.
 
-## Безпека і обмеження
-- Завжди тримайте щонайменше двох адмінів портфоліо з 2FA (модуль 13). Не видаляйте останнього.
-- Видалення людини не скасовує токени системного користувача: їх відкликають окремо.
-- Видалення сторінки, кабінету чи портфоліо незворотне і в цей модуль не входить. Лише за окремим рішенням власника.
+## Safety and limits
+- Always keep at least two portfolio admins with 2FA (module 13). Don't remove the last one.
+- Removing a person doesn't revoke system user tokens. Revoke them separately.
+- Deleting a page, an ad account or a portfolio can't be undone and isn't part of this module. Only by a separate decision of the owner.
 
-## Типові помилки
-| Симптом | Причина | Що робити |
+## Common errors
+| Symptom | Cause | What to do |
 |---|---|---|
-| Після звільнення впав автопостинг | Токени були від особистого профілю | Перейти на токен системного користувача (22, варіант A) |
-| Людину прибрали, але вона бачить сторінку | Прямий Page access поза портфоліо | Крок 2 розділу «людина йде» |
-| Не можна видалити адміна | Він останній з Full control | Спершу призначити іншого |
-| Новий співробітник не бачить кабінет у Claude | Не видано права на кабінет або не обрано портфоліо при вході в конектор | Права в People; перепідключити конектор (модуль 20, крок 4) |
+| Calendar posting broke after someone left | The tokens came from their personal profile | Switch to a system user token (22, option A) |
+| A removed person still sees the page | Direct Page access outside the portfolio | Step 2 of "someone leaves" |
+| An admin can't be removed | They are the last one with Full control | Add another admin first |
+| A new person doesn't see the ad account in Claude | No permissions on it, or the portfolio wasn't chosen when connecting | Permissions in People, then reconnect (module 20, step 4) |
 
-## Запиши в паспорт
-Журнал доступів: людина, роль, права, дата видачі, дата відкликання; хто відповідає за токени.
+## Add to your setup record
+An access log: person, role, permissions, date granted, date revoked, and who is responsible for the tokens.
