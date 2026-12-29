@@ -1,30 +1,30 @@
-# Бриф на креативи: {клієнт}, {продукт}, {дата}
+# Creative brief: {brand}, {product}, {date}
 
-## Задача
-- Мета кампанії: {лід / покупка / повідомлення}
-- Цільова ціна результату: {сума}
-- Аудиторія: {хто, 1-2 речення}
-- Пропозиція: {що й за скільки, головна вигода}
+## Task
+- Campaign goal: {lead / purchase / message}
+- Target cost per result: {amount}
+- Audience: {who, 1-2 sentences}
+- Offer: {what and for how much, main benefit}
 
-## Що кажуть дані
-- Кабінет: {що працювало, що ні}
-- Клієнти: {2-3 дослівні фрази з відгуків чи коментарів}
-- Конкуренти: {кути й формати, які крутяться понад 30 днів; без копіювання}
+## What the data says
+- Account: {what worked, what didn't}
+- Customers: {2-3 exact phrases from reviews or comments}
+- Competitors: {angles and formats running over 30 days; no copying}
 
-## Кути і хуки
-| # | Кут | Джерело | Хук 1 | Хук 2 | Формат |
+## Angles and hooks
+| # | Angle | Source | Hook 1 | Hook 2 | Format |
 |---|---|---|---|---|---|
 | 1 | | | | | |
 
-## Обов'язкові елементи
-- Логотип / згадка бренду: {де}
-- Заклик до дії: {кнопка}
-- Посадкова сторінка з UTM: {посилання}
+## Required elements
+- Logo / brand mention: {where}
+- Call to action: {button}
+- Landing page with UTM: {link}
 
-## Заборонено
-- {слова, обіцянки, візуал, правила ніші}
+## Forbidden
+- {words, promises, visuals, niche rules}
 
-## План тесту
-- Перша хвиля: {кількість} варіантів
-- Перемога: {метрика} краща за {поріг} після {N} днів або {N} результатів
-- Що робимо з переможцем: {масштаб / нові варіації}
+## Test plan
+- First wave: {number} variants
+- Win: {metric} better than {threshold} after {N} days or {N} results
+- What we do with the winner: {scale / new variants}

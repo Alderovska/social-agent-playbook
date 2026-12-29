@@ -103,9 +103,9 @@ def exchange_code(code, redirect_uri, client_id, client_secret):
 def main():
     args = parse_args()
     if not args.client_secret:
-        args.client_secret = getpass.getpass("Client Secret (не показується на екрані): ").strip()
+        args.client_secret = getpass.getpass("Client Secret (hidden while you type): ").strip()
     if not args.client_secret:
-        sys.exit("Client Secret порожній.")
+        sys.exit("Client Secret is empty.")
     state = secrets.token_urlsafe(16)
     parsed = urllib.parse.urlparse(args.redirect_uri)
     port = parsed.port or 8765
@@ -127,8 +127,8 @@ def main():
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
-            msg = "Готово, можна закрити цю вкладку." if result.get("code") else \
-                  "Помилка: %s. Поверніться в термінал." % result.get("error")
+            msg = "Done, you can close this tab." if result.get("code") else \
+                  "Error: %s. Go back to the terminal." % result.get("error")
             self.wfile.write(("<html><body><p>%s</p></body></html>" % msg).encode())
 
         def log_message(self, fmt, *a):  # silence default stderr logging
@@ -141,24 +141,24 @@ def main():
     auth_url = AUTH_URL + "?" + urllib.parse.urlencode({
         "response_type": "code", "client_id": args.client_id, "redirect_uri": args.redirect_uri,
         "scope": args.scope, "state": state})
-    print("Відкриваю браузер для входу в LinkedIn. Якщо не відкрився сам, перейдіть за адресою:")
+    print("Opening your browser to log in to LinkedIn. If it doesn't open, go to:")
     print(auth_url)
     webbrowser.open(auth_url)
 
     t.join(timeout=300)
     if not result:
-        sys.exit("Не дочекались відповіді від LinkedIn (5 хв). Запустіть ще раз.")
+        sys.exit("No response from LinkedIn (5 min). Run the script again.")
     if result.get("error"):
-        sys.exit("LinkedIn повернув помилку: %s" % result["error"])
+        sys.exit("LinkedIn returned an error: %s" % result["error"])
     if result.get("state") != state:
-        sys.exit("state не збігається: можлива підміна відповіді. Запустіть ще раз.")
+        sys.exit("The state value doesn't match, the response may have been tampered with. Run the script again.")
     if not result.get("code"):
-        sys.exit("Не отримали code від LinkedIn.")
+        sys.exit("LinkedIn didn't return a code.")
 
     tok = exchange_code(result["code"], args.redirect_uri, args.client_id, args.client_secret)
     access_token = tok.get("access_token")
     if not access_token:
-        sys.exit("Відповідь без access_token: %s" % json.dumps(tok)[:300])
+        sys.exit("No access_token in the response: %s" % json.dumps(tok)[:300])
 
     tokens_file = os.path.expanduser(args.tokens_file)
     os.makedirs(os.path.dirname(tokens_file) or ".", exist_ok=True)
@@ -168,9 +168,9 @@ def main():
     set_env_var(tokens_file, "LINKEDIN_CLIENT_SECRET_%s" % key, args.client_secret)
 
     days = int(tok.get("expires_in", 0)) // 86400
-    print("Токен збережено у %s (ключ %s). Діє приблизно %d днів." % (tokens_file, key, days))
-    print("Токен ніде не друкувався і не потрапив у браузер.")
-    print("Перевірка (після install.sh): "
+    print("Token saved to %s (key %s). Valid for about %d days." % (tokens_file, key, days))
+    print("The token was not printed and did not reach the browser.")
+    print("Check (after install.sh): "
           "LINKEDIN_TOKENS_FILE=%s python3 selftest.py --account %s --reads-only"
           % (tokens_file, args.key.lower()))
 

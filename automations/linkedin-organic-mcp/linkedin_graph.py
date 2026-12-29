@@ -46,9 +46,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-# Перевірено вручну 29.12.2026: 202611 активна (LinkedIn знімає кожну версію
-# з підтримки приблизно за рік — якщо запити почнуть повертати HTTP 426
-# "Requested version ... is not active", онови це значення, див. модуль 62).
+# Checked by hand 2026-12-29: 202611 is active (LinkedIn retires each version
+# after about a year. If requests start returning HTTP 426
+# "Requested version ... is not active", update this value, see module 62).
 DEFAULT_VERSION = "202611"
 API_BASE = os.environ.get("LINKEDIN_API_BASE", "https://api.linkedin.com")
 USERINFO_URL = "https://api.linkedin.com/v2/userinfo"

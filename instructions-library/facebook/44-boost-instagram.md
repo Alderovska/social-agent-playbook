@@ -1,22 +1,22 @@
 ---
 module: 44-boost-instagram
-status: не перевірено
-who: менеджер з реклами
+status: not tested
+who: whoever runs the ads
 ---
 
-# 44. Просування постів Instagram
+# 44. Boosting Instagram posts
 
-## Навіщо
-Буст органічного посту Instagram з Claude.
+## Why
+Boosting an ordinary Instagram post from Claude.
 
-## Передумови
-- Модуль 20: Meta Ads MCP підключено в Claude, у потрібного кабінету `is_ads_mcp_enabled: true` (запит «Покажи мої рекламні кабінети»).
-- Правила модуля 03: усе нове створюється як чернетка в Ads Manager; публікація (вона одразу запускає показ), бюджет і видалення лише після вашого «так».
+## Requirements
+- Module 20: the Meta Ads MCP is connected in Claude, and your account has `is_ads_mcp_enabled: true` (ask "Show my ad accounts").
+- The rules from module 03: everything new is created as a draft in Ads Manager. Publishing (it starts delivery at once), budgets and deleting need your "yes".
 
-## Інструменти
-`ads_get_ig_accounts` → `ads_get_ig_media` (вибрати пост) → `ads_boost_ig_post` (створює кампанію; лише після «так», бо це витрати).
+## Tools
+`ads_get_ig_accounts` → `ads_get_ig_media` (choose a post) → `ads_boost_ig_post` (creates a campaign; only after a "yes", because it spends money).
 
-## Перевірка
-`ads_get_ig_accounts` повертає ваші Instagram-акаунти разом з `page_id` їхніх сторінок.
+## Check
+`ads_get_ig_accounts` returns your Instagram accounts with the `page_id` of their pages.
 
-`ads_get_ig_media` першими віддає свіжі **Stories** (без підпису), тому для вибору посту просіть фільтр «тільки пости і Reels» (`product_type` FEED, REELS). Сам буст не тестували, бо це витрати.
+`ads_get_ig_media` returns recent **Stories** first (with no caption), so ask for "posts and Reels only" (`product_type` FEED, REELS). We didn't test the boost itself, because it costs money.

@@ -1,62 +1,62 @@
 ---
 module: 53-agency-skill-pack
-status: чернетка: частину навичок прогнано на відкритих даних Бібліотеки реклами; fb-ad-audit на живих даних не перевірено. Сценарії тестів: tests/fb-skills/
-time: ~15 хв на встановлення, далі щодня
-who: менеджер з реклами або креативний стратег клієнта
+status: "draft: some skills were run on public Ad Library data; fb-ad-audit is not tested on live data. Test scenarios: tests/fb-skills/"
+time: ~15 min to install, then daily
+who: whoever runs the ads or plans creatives
 ---
 
-# 53. Набір навичок «агенція в Claude»
+# 53. Ad skills pack
 
-## Навіщо
-Один менеджер з Claude закриває цикл, який зазвичай ділять стратег, копірайтер і таргетолог: аудит кабінету → бриф → тексти і сценарії → чернетка кампанії → перевірка перед запуском. Навички фіксують, як саме це робити, щоб результат був однаковий у всіх менеджерів і клієнтів.
+## Why
+One person with Claude covers a cycle usually split between a strategist, a copywriter and a media buyer: account audit → brief → copy and scripts → campaign draft → check before launch. The skills fix how each step is done, so the result doesn't depend on who asks.
 
-## Передумови
-- Claude Pro, Max, Team або Enterprise з увімкненими Skills і Code execution (модуль 51).
-- Meta Ads MCP підключено (модуль 20), кабінет з `is_ads_mcp_enabled: true` (модуль 40).
-- Для органіки й коментарів: конектор органіки (модуль 23). Необов'язково.
-- Паспорт підключення клієнта заповнено (модуль 01).
-- Правила модуля 03 вставлено в інструкцію проєкту.
-- Для відео: OpenMotion (безкоштовний відкритий відеоредактор для агентів, github.com/nexu-io/openmotion; десктоп OpenDesign або навичка `openmotion` + Cloud MCP). Він збирає ремейк референсу з матеріалів клієнта і рендерить MP4. Генерація відсутніх кадрів, музики чи голосу йде через платні сервіси за вашими ключами, лише після «так».
+## Requirements
+- Claude Pro, Max, Team or Enterprise with Skills and Code execution on (module 51).
+- The Meta Ads MCP is connected (module 20), and the account has `is_ads_mcp_enabled: true` (module 40).
+- For posts and comments: the posts connector (module 23). Optional.
+- The setup record is filled in (module 01).
+- The rules from module 03 are in the project instructions.
+- For video: OpenMotion, a free open video editor for agents (github.com/nexu-io/openmotion; the OpenDesign desktop app, or the `openmotion` skill + Cloud MCP). It rebuilds a reference video from your own material and renders an MP4. Generating missing shots, music or a voice goes through paid services with your keys, only after a "yes".
 
-## Що в наборі
-Папка `skills/` у корені репозиторію.
+## What's in the pack
+The `skills/` folder at the root of the repository.
 
-| Навичка | Що робить | Рівень дій (модуль 03) | Модулі |
+| Skill | What it does | Action level (module 03) | Modules |
 |---|---|---|---|
-| `fb-ad-audit` | Аудит кабінету: структура, аудиторії, втома креативів, воронка, 5 рекомендацій. **Не перевірено на живих даних** | читання | 40, 48 |
-| `fb-creative-brief` | Бриф: кути, хуки, формати з даних кабінету, слів клієнтів і Бібліотеки реклами | читання | 32, 49 |
-| `fb-ad-copy` | Тексти оголошень у голосі бренду з перевіркою на правила Meta | читання | 30 |
-| `fb-reels-script` | Сценарій і розкадровка 9:16, розбір референсу, промпти для AI-відео | читання | 30, 42 |
-| `fb-reference-video` | Розбір референсного відео (кадри, хук, темп) і ремейк під бренд в OpenMotion | читання; ремейк і платна генерація після «так» | 42 |
-| `fb-campaign-draft` | Кампанія як чернетка в Ads Manager за неймінгом, з прев'ю | чернетка | 41-43 |
-| `fb-creative-qa` | Перевірка оголошення перед запуском, вердикт «готово / виправити» | читання | 42 |
-| `skill-safety-check` | Перевірка чужих навичок і плагінів перед встановленням | читання | 51 |
+| `fb-ad-audit` | Account audit: structure, audiences, creative fatigue, funnel, 5 recommendations. **Not tested on live data** | reading | 40, 48 |
+| `fb-creative-brief` | Brief: angles, hooks and formats from account data, customers' words and the Ad Library | reading | 32, 49 |
+| `fb-ad-copy` | Ad copy in the brand's voice, checked against Meta's rules | reading | 30 |
+| `fb-reels-script` | 9:16 script and storyboard, prompts for AI video | reading | 30, 42 |
+| `fb-reference-video` | Breaks down a reference video (shots, hook, pace) and remakes it for your brand in OpenMotion | reading; remake and paid generation after a "yes" | 42 |
+| `fb-campaign-draft` | A campaign as a draft in Ads Manager with names and previews | draft | 41-43 |
+| `fb-creative-qa` | Checks an ad before launch, verdict "ready / fix" | reading | 42 |
+| `skill-safety-check` | Checks other people's skills and plugins before you install them | reading | 51 |
 
-Жодна навичка не публікує, не запускає кампанії і не змінює бюджет. Публікація чернетки лише окремою фразою людини.
+No skill publishes, launches campaigns or changes budgets. Publishing a draft takes a separate phrase from you.
 
-## Встановлення
-1. Зберіть ZIP-и: у Terminal у папці репозиторію `bash skills/build-zips.sh`. З'явиться папка `dist/skills/` з окремим ZIP на кожну навичку.
-2. Claude → **Customize → Skills** → «+» → **Create skill** → **Upload a skill** → оберіть ZIP. Повторіть для кожного.
-3. Увімкніть перемикачі.
-4. Команда (Team/Enterprise): три крапки → **Share** або **Publish to org** (модуль 51, крок 6).
-5. Якщо стоїть плагін Small Business: його `ad-manager` і `social-content-engine` можуть перехоплювати схожі запити. Пишіть у запиті «Meta» або назву навички.
+## Installation
+1. Build the ZIPs: in Terminal, in the repository folder, run `bash skills/build-zips.sh`. A `dist/skills/` folder appears with a ZIP for each skill.
+2. Claude → **Customize → Skills** → "+" → **Create skill** → **Upload a skill** → choose a ZIP. Repeat for each.
+3. Turn on the switches.
+4. For a team (Team/Enterprise): three dots → **Share** or **Publish to org** (module 51, step 6).
+5. If you have the Small Business plugin, its `ad-manager` and `social-content-engine` may catch similar requests. Write "Meta" or the skill's name in your request.
 
-## Робочий цикл (готові запити)
-1. «Зроби аудит рекламного кабінету <клієнт> за 28 днів» → `fb-ad-audit`.
-2. «На основі аудиту зроби бриф на креативи, подивись конкурентів <назви> у Бібліотеці реклами» → `fb-creative-brief`.
-3. «Напиши тексти оголошень для кутів 1 і 2» → `fb-ad-copy`.
-4. «Розбери це відео <посилання> і зроби ремейк для нашого продукту» → `fb-reference-video` (розбір, Motion.md, після «так» ремейк в OpenMotion).
-5. «Зроби сценарій Reels на 20 секунд для кута 1, формат UGC» → `fb-reels-script`.
-6. Креативи готові → «Збери чернетку кампанії: мета ліди, 500 грн на день, Київ, 25-45» → `fb-campaign-draft` показує план, чекає «так», створює чернетку і проганяє `fb-creative-qa`.
-7. Ви дивитесь прев'ю в Ads Manager → «публікуй <назва кампанії>».
-8. Через 5-7 днів → знову крок 1, тепер з даними тесту.
+## The working cycle (ready requests)
+1. "Audit the ad account <brand> for 28 days" → `fb-ad-audit`.
+2. "Make a creative brief from the audit, look at competitors <names> in the Ad Library" → `fb-creative-brief`.
+3. "Write ad copy for angles 1 and 2" → `fb-ad-copy`.
+4. "Break down this video <link> and remake it for our product" → `fb-reference-video` (breakdown, Motion.md, and after a "yes" a remake in OpenMotion).
+5. "Write a 20-second Reels script for angle 1, UGC format" → `fb-reels-script`.
+6. The creatives are ready → "Build a campaign draft: goal leads, 500 UAH a day, Kyiv, 25-45" → `fb-campaign-draft` shows a plan, waits for a "yes", creates the draft and runs `fb-creative-qa`.
+7. You look at the previews in Ads Manager → "publish <campaign name>".
+8. In 5-7 days → step 1 again, now with test data.
 
-Регулярно (модуль 50): щопонеділка `fb-ad-audit` за 7 днів, результат у звіт клієнту.
+Regularly (module 50): `fb-ad-audit` for 7 days every Monday.
 
-## Перевірка «працює»
-У новому чаті: «Зроби аудит рекламного кабінету за 7 днів». Claude має назвати навичку `fb-ad-audit`, прочитати кабінет через Ads MCP і видати звіт за шаблоном. Нічого в кабінеті не змінюється (журнал змін, модуль 40, порожній).
+## Check
+In a new chat: "Audit the ad account for 7 days." Claude should name the `fb-ad-audit` skill, read the account through the Ads MCP and return a report in the template. Nothing in the account changes (the change log from module 40 shows nothing new).
 
-## Безпека
-- Навички не містять ID і токенів: усе береться з паспорта клієнта.
-- Чужі набори навичок проганяйте через `skill-safety-check` перед встановленням.
-- Сценарії й брифи не копіюють чужу рекламу: з Бібліотеки реклами беремо лише спостереження.
+## Safety
+- The skills contain no IDs or tokens. Everything comes from the setup record.
+- Run other people's skill packs through `skill-safety-check` before installing them.
+- Scripts and briefs don't copy other people's ads. From the Ad Library we take only observations.

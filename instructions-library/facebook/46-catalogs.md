@@ -1,20 +1,20 @@
 ---
 module: 46-catalogs
-status: читання перевірено 12.2026 (порожній список)
-who: менеджер з реклами
+status: reading tested 12.2026 (empty list)
+who: whoever runs the ads
 ---
 
-# 46. Каталоги
+# 46. Catalogs
 
-## Навіщо
-Каталог, фіди, набори товарів, динамічна реклама.
+## Why
+Catalog, feeds, product sets, dynamic ads.
 
-## Передумови
-- Модуль 20: Meta Ads MCP підключено в Claude, у потрібного кабінету `is_ads_mcp_enabled: true` (запит «Покажи мої рекламні кабінети»).
-- Правила модуля 03: усе нове створюється як чернетка в Ads Manager; публікація (вона одразу запускає показ), бюджет і видалення лише після вашого «так».
+## Requirements
+- Module 20: the Meta Ads MCP is connected in Claude, and your account has `is_ads_mcp_enabled: true` (ask "Show my ad accounts").
+- The rules from module 03: everything new is created as a draft in Ads Manager. Publishing (it starts delivery at once), budgets and deleting need your "yes".
 
-## Інструменти
-`ads_catalog_list_catalogs` (з ID портфоліо), `ads_catalog_create`, `ads_catalog_create_product_feed`, `ads_catalog_list_products`, `ads_catalog_get_diagnostics`, `ads_catalog_get_dynamic_ads_health`.
+## Tools
+`ads_catalog_list_catalogs` (with the portfolio ID), `ads_catalog_create`, `ads_catalog_create_product_feed`, `ads_catalog_list_products`, `ads_catalog_get_diagnostics`, `ads_catalog_get_dynamic_ads_health`.
 
-## Перевірка
-Запит списку працює; порожня відповідь означає, що каталогів ще немає. Створення не тестувалось.
+## Check
+The list request works. An empty answer means there are no catalogs yet. Creating one wasn't tested.

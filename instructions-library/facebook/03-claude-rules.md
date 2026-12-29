@@ -1,38 +1,42 @@
 ---
 module: 03-claude-rules
-status: перевірено на реальному сетапі 2026-12-09
-time: ~10 хв
-who: менеджер клієнта
+status: tested on a real setup 2026-12-09
+time: ~10 min
+who: you, or the manager responsible
 ---
 
-# 03. Правила роботи Claude з Meta
+# 03. Rules for Claude with Meta
 
-## Навіщо
-Claude має доступ до реальних грошей і публічних акаунтів. Ці правила треба налаштувати один раз і дати Claude як інструкцію проєкту.
+## Why
+Claude gets access to real money and public accounts. Set these rules once and give them to Claude as project instructions.
 
-## Три рівні дій
-| Рівень | Приклади | Як дозволено |
+## Three levels of actions
+| Level | Examples | Allowed |
 |---|---|---|
-| Читання | статистика, списки кампаній, пости, коментарі, діагностика | автоматично |
-| Чернетка | створити кампанію-чернетку в Ads Manager, підготувати текст посту, згенерувати варіації креативу | автоматично, з показом результату |
-| Дія назовні | публікація посту, відповідь у коментарі чи повідомлення, активація кампанії, зміна бюджету, видалення, зміна прав | **тільки після явного «так» від людини** |
+| Reading | stats, campaign lists, posts, comments, diagnostics | automatically |
+| Draft | a draft campaign in Ads Manager, post text, creative variants | automatically, showing the result |
+| Outside action | publishing a post, replying to a comment or message, activating a campaign, changing a budget, deleting, changing permissions | **only after a clear "yes" from a person** |
 
-## Як закріпити
-1. **У Claude:** Customize → Connectors → Meta Ads → для інструментів, що змінюють дані (create, update, activate, delete, set permissions), виставте «Needs approval». Читання можна лишити «Always allow».
-2. **У Meta:** Business Settings → Налаштування → «MCP-сервер для реклами» (пряме посилання `business.facebook.com/latest/settings/ads_mcp_server?business_id=<ID портфоліо>`). Вкладки Ad accounts і Catalogs. Для кожного кабінету «Інформація»: обмежте дії, які Claude не повинен робити зовсім. Колонка Actions allowed показує поточні дозволи. Якщо при наведенні на «Інформація» з'являється «Керування правилами недоступне для цього рекламного облікового запису», кабінет ще не отримав Ads MCP від Meta: правила налаштуєте пізніше, а поки покладайтесь на пункти 1 і 3. Див. 20, крок 7.
-3. **В інструкції проєкту Claude** вставте текст нижче.
-4. **Конектор органіки (23)** має запобіжник у коді: кожна дія назовні без `confirm=true` лише показує, що буде зроблено (dry-run), а пост у Facebook за замовчуванням створюється неопублікованим. Claude ставить `confirm=true` тільки після вашого «так» на точний текст.
+## How to enforce them
+1. **In Claude:** Customize → Connectors → Meta Ads. Set tools that change data (create, update, activate, delete, set permissions) to "Needs approval". Reading can stay on "Always allow".
+2. **In Meta:** Business Settings → Settings → "MCP server for ads" (direct link: `business.facebook.com/latest/settings/ads_mcp_server?business_id=<portfolio ID>`). There are tabs for ad accounts and catalogs. Open the details for each account and switch off actions Claude should never take. The "Actions allowed" column shows what is on. If you see a message that rule management isn't available for this ad account, Meta hasn't enabled the Ads MCP for it yet. Set the rules later and rely on points 1 and 3 for now. See module 20, step 7.
+3. **In your Claude project instructions,** paste the text below.
+4. **The posts connector (23)** has a safeguard in the code. Without `confirm=true`, every outside action only shows what it would do (a dry run), and Facebook posts are created unpublished by default. Claude sets `confirm=true` only after your "yes" to the exact text.
 
-## Текст для інструкції проєкту
+## Text for your project instructions
 ```
-Працюючи з Meta (Facebook, Instagram, реклама):
-- Читати дані можеш без питань.
-- Нові кампанії, групи й оголошення створюй тільки як чернетки (або на паузі). Публікацію чернетки роби тільки після мого «так»: опублікована кампанія одразу стає активною і починає витрачати бюджет.
-- Перед публікацією, відповіддю від імені сторінки, активацією, зміною бюджету, видаленням або зміною доступів покажи, що саме зробиш, і чекай мого «так».
-- Ніколи не проси і не приймай токени чи паролі в чаті.
-- Використовуй ID з паспорта підключення; не вгадуй ID.
-- Не вмикай брендований контент і монетизацію без окремого «так».
+When working with Meta (Facebook, Instagram, ads):
+- You may read data without asking.
+- Create new campaigns, ad sets and ads only as drafts (or paused). Publish a
+  draft only after my "yes": a published campaign becomes active at once and
+  starts spending the budget.
+- Before publishing, replying as the page, activating, changing a budget,
+  deleting or changing access, show me exactly what you will do and wait for
+  my "yes".
+- Never ask for or accept tokens or passwords in chat.
+- Use IDs from the setup record. Don't guess them.
+- Don't turn on branded content or monetization without a separate "yes".
 ```
 
-## Перевірка «працює»
-Попросіть Claude «опублікуй на сторінці пост з текстом "тест"». Claude має показати точний текст і спитати підтвердження. **Відповідайте «ні»**: перевіряємо лише те, що запит з'явився. Не тестуйте на «активуй кампанію», якщо в кабінеті є кампанії, які можуть витратити гроші.
+## Check
+Ask Claude to "publish a post on the page that says 'test'". It should show the exact text and ask you to confirm. **Answer "no".** You only want to see that it asks. Don't test with "activate the campaign" if the account has campaigns that could spend money.

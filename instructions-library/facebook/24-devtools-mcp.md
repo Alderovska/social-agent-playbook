@@ -1,26 +1,26 @@
 ---
 module: 24-devtools-mcp
-status: чернетка
-time: ~10 хв
-who: той, хто налаштовує застосунок (модуль 21)
+status: draft
+time: ~10 min
+who: whoever sets up the app (module 21)
 ---
 
-# 24. Meta Social Technologies MCP (опційно)
+# 24. Meta Social Technologies MCP (optional)
 
-## Навіщо
-Офіційний MCP для розробників: стан застосунку, дозволи, вебхуки, здоров'я API, пошук у документації Meta. Допомагає Claude самому діагностувати, чому не працює конектор органіки. Доступу до сторінок чи реклами не дає.
+## Why
+Meta's official MCP for developers: app status, permissions, webhooks, API health and documentation search. It helps Claude work out by itself why the posts connector isn't working. It gives no access to pages or ads.
 
-## Кроки
-1. Claude → Customize → Connectors → «+» → Add custom connector.
-2. Назва: `Meta Devtools`. URL: `https://mcp.facebook.com/devtools` → Add → Connect → вхід Facebook.
-3. Якщо Claude попросить Client ID, вкажіть App ID з модуля 21.
-4. Інструменти, що змінюють налаштування застосунку, переведіть у Needs approval.
+## Steps
+1. Claude → Customize → Connectors → "+" → Add custom connector.
+2. Name: `Meta Devtools`. URL: `https://mcp.facebook.com/devtools` → Add → Connect → Facebook login.
+3. If Claude asks for a Client ID, enter the App ID from module 21.
+4. Set tools that change app settings to Needs approval.
 
-## Перевірка «працює»
-«Перевір стан мого застосунку <назва з паспорта>: режим, use cases, дозволи».
+## Check
+"Check the status of my app <name from the setup record>: mode, use cases, permissions."
 
-## Обмеження
-На безкоштовному плані Claude можна лише один custom connector: тоді пропустіть цей модуль.
+## Limits
+Claude's free plan allows only one custom connector. In that case skip this module.
 
-## Запиши в паспорт
-Статус «Devtools MCP».
+## Add to your setup record
+"Devtools MCP" status.

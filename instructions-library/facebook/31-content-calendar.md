@@ -1,43 +1,44 @@
 ---
 module: 31-content-calendar
-status: перевірено 2026-12-04 (планування поста у Facebook, з видаленням)
-time: ~15 хв на налаштування
-who: менеджер клієнта
+status: tested 2026-12-04 (scheduling a Facebook post, then deleting it)
+time: ~15 min to set up
+who: you, or the manager responsible
 ---
 
-# 31. Контент-календар з Claude
+# 31. Content calendar with Claude
 
-## Навіщо
-Claude планує пости наперед: готує тексти, ставить їх у розклад Facebook і показує, що вже заплановано.
+## Why
+Claude plans posts ahead: writes the texts, schedules them on Facebook and shows what is already planned.
 
-## Передумови
-- Модуль 30 пройдено.
+## Requirements
+- Module 30 is done.
 
-## Кроки
-1. Дайте Claude тему, тон і частоту («3 пости на тиждень, вівторок / четвер / субота, 10:00 за Києвом»).
-2. Claude готує таблицю: дата, час, майданчик, текст, картинка. Ви правите і погоджуєте.
-3. Facebook: Claude ставить кожен пост у розклад:
-   `POST <page-id>/feed` з `message`, `published=false`, `scheduled_publish_time=<unix-час>` (від 10 хвилин до 30 днів наперед).
-4. Перевірка розкладу: `GET <page-id>/scheduled_posts`. Той самий список видно в Meta Business Suite → Planner.
-5. Зняти з розкладу: `DELETE <post-id>`.
+## Steps
+1. Give Claude a topic, a tone and a frequency ("3 posts a week, Tuesday / Thursday / Saturday, 10:00 Kyiv time").
+2. Claude prepares a table: date, time, platform, text, image. You edit and approve it.
+3. Facebook: Claude schedules each post:
+   `POST <page-id>/feed` with `message`, `published=false`, `scheduled_publish_time=<unix time>` (10 minutes to 30 days ahead).
+4. See the schedule: `GET <page-id>/scheduled_posts`. The same list is in Meta Business Suite → Planner.
+5. Remove from the schedule: `DELETE <post-id>`.
 
 ## Instagram
-Graph API не вміє планувати публікації в Instagram. Варіанти:
-- запланувати в Meta Business Suite вручну за текстами від Claude;
-- регулярна задача Claude (модуль 50), яка в потрібний час створює контейнер і просить вашого «так» на публікацію.
+The Graph API can't schedule Instagram posts. Your options:
+- schedule them by hand in Meta Business Suite with Claude's texts
+- a scheduled task in Claude (module 50) that prepares the post at the right time and asks for your "yes"
+- the calendar script from module 52, which publishes rows you approved
 
-## Перевірка «працює»
-«Заплануй тестовий пост на завтра, покажи список запланованих і видали його» → пост є в `scheduled_posts` з `is_published: false`, після видалення список порожній.
-Тест 2026-12-04: пройдено.
+## Check
+"Schedule a test post for tomorrow, show the list of scheduled posts and delete it" → the post is in `scheduled_posts` with `is_published: false`, and after deletion the list is empty.
+Test on 2026-12-04: passed.
 
-## Безпека
-Запланований пост вийде сам. Ставити в розклад лише погоджені тексти; погодження = ваше «так» на всю таблицю або на кожен пост.
+## Safety
+A scheduled post goes out by itself. Schedule only approved texts. Approval means your "yes" to the whole table or to each post.
 
-## Типові помилки
-| Симптом | Причина | Що робити |
+## Common errors
+| Symptom | Cause | What to do |
 |---|---|---|
-| «scheduled publish time is invalid» | Менше 10 хв або більше 30 днів наперед | Змінити час |
-| Час зсунувся на 2–3 години | Час не в UTC | Claude має переводити час з Києва в unix-час |
+| "scheduled publish time is invalid" | Less than 10 minutes or more than 30 days ahead | Change the time |
+| The time is off by a few hours | The time zone wasn't converted | Claude has to convert your local time to unix time |
 
-## Запиши в паспорт
-Де живе календар (таблиця, документ), хто погоджує.
+## Add to your setup record
+Where the calendar lives (sheet, document), who approves it.

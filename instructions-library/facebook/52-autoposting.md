@@ -1,98 +1,98 @@
 ---
 module: 52-autoposting
-status: перевірено 12.2026 на Mac: тест без публікації, таймер, перший справжній пост
-time: ~20 хв на встановлення
-who: менеджер клієнта (встановлення може зробити Claude)
+status: "tested 12.2026 on a Mac: a test without publishing, the timer, the first real post"
+time: ~20 min to install
+who: you (Claude can do the installation)
 ---
 
-# 52. Автопостинг за розкладом (Facebook + Instagram)
+# 52. Calendar posting (Facebook + Instagram)
 
-## Навіщо
-Пости з контент-календаря виходять самі у вказаний час на сторінці Facebook і в Instagram. Людина лише погоджує рядки в календарі.
+## Why
+Posts from your content calendar go out by themselves at the right time on your Facebook page and Instagram. You only approve rows in the calendar.
 
-## Спершу: чи не вистачить Meta Business Suite
-Business Suite (Planner → «Створити допис») уже вміє одним дописом публікувати у Facebook та Instagram і ставити його в розклад (приблизно до 29–30 днів наперед). Для цього не потрібні ні застосунок Meta, ні скрипт.
+## First: is Meta Business Suite enough?
+Business Suite (Planner → Create post) can already publish one post to Facebook and Instagram and schedule it about 29-30 days ahead. You need neither a Meta app nor a script for that.
 
-| Ситуація | Що брати |
+| Situation | What to use |
 |---|---|
-| Людина сама пише пост і ставить його в розклад | **Business Suite** |
-| Кілька постів на тиждень, тексти готує людина | **Business Suite** |
-| Тексти готує Claude пачками, календар живе у файлі/таблиці | **Автопостинг (цей модуль)** |
-| Потрібне погодження в таблиці, журнал, однакова схема для багатьох клієнтів | **Автопостинг** |
-| Instagram за розкладом без Business Suite | **Автопостинг** (Graph API не вміє ставити Instagram у розклад, скрипт публікує в потрібну хвилину) |
+| You write a post and schedule it yourself | **Business Suite** |
+| A few posts a week, written by a person | **Business Suite** |
+| Claude writes posts in batches, the calendar is a file or a sheet | **Calendar posting (this module)** |
+| You need approval in a table, a log, one scheme for several brands | **Calendar posting** |
+| Scheduled Instagram posts without Business Suite | **Calendar posting** (the Graph API can't schedule Instagram, so the script publishes at the right minute) |
 
-## Передумови
-- Модулі 21–22 (застосунок Meta, токени сторінок у `~/.config/<компанія>/meta-tokens.env`) і 30 (публікація перевірена).
-- Mac з Python 3.9+ (`/usr/bin/python3`; якщо його немає — `xcode-select --install`).
+## Requirements
+- Modules 21-22 (Meta app, page tokens in `~/.config/<company>/meta-tokens.env`) and 30 (publishing tested).
+- A Mac with Python 3.9+ (`/usr/bin/python3`; if it's missing, `xcode-select --install`).
 
-## Де запускати
-| Варіант | Плюси | Мінуси | Коли |
+## Where to run it
+| Option | Pros | Cons | When |
 |---|---|---|---|
-| **Mac + launchd** (таймер macOS) | Безкоштовно, токени не залишають комп'ютер | Пост не вийде, поки Mac вимкнений або спить | **Старт, один клієнт** |
-| Дешевий сервер (VPS ~4–6 €/міс) | Працює завжди | Налаштування, токени на сервері | Коли постів багато або клієнтів кілька |
-| Регулярна задача Claude (модуль 50) | Claude може сам дописувати тексти й питати «так» | Мережа хмари може не пускати до Meta, токени треба давати хмарі, витрата лімітів на кожен запуск | Для підготовки контенту, не для самої публікації |
+| **Mac + launchd** (the macOS timer) | Free, tokens stay on your computer | No posts while the Mac is off or asleep | **To start with, one brand** |
+| A cheap server (VPS, ~4-6 €/month) | Always on | Setup, tokens on the server | Many posts or several brands |
+| A Claude scheduled task (module 50) | Claude can write texts and ask for your "yes" | The cloud network may not reach Meta, you'd have to give it tokens, each run uses your limits | Preparing content, not publishing |
 
-Рекомендація: почати з Mac, при розгортанні в клієнтів переносити той самий скрипт на сервер.
+Start with a Mac and move the same script to a server later if you need to.
 
-## Як влаштовано
-Папка `autopost/` (шаблон: папка `automations/autopost/` цього репозиторію):
-- `calendar.csv` — контент-календар;
-- `settings.env` — режим (`dry-run` або `live`), часовий пояс, шлях до токенів;
-- `autopost.py` — скрипт; `install.sh` / `uninstall.sh` — увімкнути/вимкнути таймер (кожні 5 хв);
-- `logs/autopost.log` — журнал.
+## How it works
+The `autopost/` folder (in this repository: `automations/autopost/`):
+- `calendar.csv`: the content calendar
+- `settings.env`: mode (`dry-run` or `live`), time zone, path to the tokens
+- `autopost.py`: the script. `install.sh` / `uninstall.sh` turn the timer on and off (every 5 minutes)
+- `logs/autopost.log`: the log
 
-### Календар (`calendar.csv`)
-| Колонка | Що писати |
+### Calendar (`calendar.csv`)
+| Column | What to write |
 |---|---|
-| `id` | Номер рядка (будь-який унікальний) |
-| `publish_at` | Час за Києвом: `2026-12-10 10:00` |
-| `platforms` | Через `;`: `fb_brand`, `ig_brand` (@example_brand), `fb_blog`, `ig_blog` (@example_blog) |
-| `text` | Текст поста (можна кілька рядків) |
-| `image_url` | Назва JPEG-файлу з папки `images/` або публічне посилання `https://`. Для Instagram обов'язкове |
-| `image_ig` | Необов'язково: окрема картинка для Instagram (наприклад, обрізана до 4:5, бо вертикальні 9:16 Instagram у стрічку не приймає) |
-| `status` | `draft` → ви ставите `approved` → скрипт ставить `published` / `error` / `missed` |
-| `result`, `published_at`, `note` | Заповнює скрипт (id постів, час, помилка) |
+| `id` | Row number (anything unique) |
+| `publish_at` | Time in the time zone from `settings.env`: `2026-12-10 10:00` |
+| `platforms` | Separated by `;`: `fb_brand`, `ig_brand` (@example_brand), `fb_blog`, `ig_blog` (@example_blog) |
+| `text` | Post text (can have several lines) |
+| `image_url` | Name of a JPEG file in `images/` or a public `https://` link. Required for Instagram |
+| `image_ig` | Optional: a separate image for Instagram (for example cropped to 4:5, because the Instagram feed doesn't accept vertical 9:16) |
+| `status` | `draft` → you set `approved` → the script sets `published` / `error` / `missed` |
+| `result`, `published_at`, `note` | Filled in by the script (post ids, time, error) |
 
-Публікується **лише** `approved`. Без вашого погодження рядок не вийде, навіть у режимі `live`.
+**Only** `approved` rows are published. Without your approval a row won't go out, even in `live` mode.
 
-## Кроки
-1. Скопіювати папку на Mac (наприклад, `~/Claude/Projects/autopost`).
-2. Перевірка: `python3 autopost.py check` → календар OK, усі майданчики `OK`.
-3. Безпечний тест рядка: `python3 autopost.py test <id>` → у Facebook створюється **неопублікований** пост і одразу видаляється, в Instagram створюється контейнер **без публікації**. Календар не змінюється.
-4. Таймер: `bash install.sh` → режим `dry-run`, у журналі видно, що *було б* опубліковано.
-5. Перший справжній пост: погоджений тестовий рядок → у `settings.env` поставити `MODE=live`.
+## Steps
+1. Copy the folder to your Mac (for example `~/Claude/Projects/autopost`). Copy `settings.env.example` to `settings.env` and `calendar.example.csv` to `calendar.csv`.
+2. Check: `python3 autopost.py check` → the calendar is OK, every platform says `OK`.
+3. Safe test of one row: `python3 autopost.py test <id>` → on Facebook it creates an **unpublished** post and deletes it at once, on Instagram it creates a container **without publishing**. The calendar doesn't change.
+4. Timer: `bash install.sh` → in `dry-run` mode the log shows what *would* be published.
+5. First real post: an approved test row → set `MODE=live` in `settings.env`.
 
-## Перевірка «працює»
-- `python3 autopost.py run --dry-run --now "2026-12-10 10:05"` показує рядки, які вийшли б у цей час.
-- `launchctl list | grep autopost` показує задачу.
-- Журнал `logs/autopost.log` у режимі `live` **мовчить**, коли публікувати нічого (пише лише про рядки, що настали). Тому «тиша в журналі» не означає, що таймер зламаний. Ознака, що таймер живий: час зміни файлу `logs/.lock` оновлюється кожні 5 хв (`ls -la logs/.lock`).
+## Check
+- `python3 autopost.py run --dry-run --now "2026-12-10 10:05"` shows the rows that would go out at that time.
+- `launchctl list | grep autopost` shows the job.
+- In `live` mode `logs/autopost.log` is **silent** when there's nothing to publish. Silence doesn't mean the timer is broken. The sign that it works: the modification time of `logs/.lock` changes every 5 minutes (`ls -la logs/.lock`).
 
-## Що це дає Claude
-Claude пише пости пачкою прямо в `calendar.csv` зі статусом `draft`, ви переглядаєте й ставите `approved` (або кажете Claude «погоджую рядки 3–7»), далі все виходить само.
+## What this gives Claude
+Claude writes posts in batches straight into `calendar.csv` with the status `draft`. You review them and set `approved` (or tell Claude "I approve rows 3-7"), and the rest happens by itself.
 
-## Рекомендації перед публікацією (правила монетизації Meta)
-Перед тим як ставити рядку `approved`, запустіть `python3 autopost.py review` (усі чернетки) або `review <id>`. Скрипт попередить про те, що знижує охоплення або загрожує монетизації: engagement bait («лайкни», «позначте друга», «напишіть +»), клікбейт, забагато хештегів, довгий текст разом з хештегами, посилання в Instagram, ВЕЛИКІ ЛІТЕРИ, повтор тексту, невідповідні пропорції чи низьку якість фото. Наприкінці він покаже чек-лист того, що треба перевірити очима: водяні знаки, оригінальність, чужа музика, «Paid partnership».
-- Попередження **не блокують** публікацію. Під час публікації вони пишуться в журнал.
-- Правила лежать у `rules/content-rules.json` (фрази, ліміти, ручний чек-лист), пояснення і джерела в `rules/monetization-checklist.md`. Щоб оновити правила, достатньо дописати фразу чи змінити число в JSON.
-- Claude, готуючи рядки календаря, сам запускає `review` і показує попередження разом з чернеткою.
+## Advice before publishing (Meta's monetization rules)
+Before you set a row to `approved`, run `python3 autopost.py review` (all drafts) or `review <id>`. The script warns about things that reduce reach or threaten monetization: engagement bait ("smash like", "tag a friend", "comment yes"), clickbait, too many hashtags, long text with hashtags, links on Instagram, CAPITAL LETTERS, repeated text, wrong proportions or low photo quality. At the end it shows a checklist for your own eyes: watermarks, originality, someone else's music, "Paid partnership".
+- Warnings **don't block** publishing. They are also written to the log.
+- The rules are in `rules/content-rules.json` (phrases in English and Ukrainian, limits, checklist), with explanations and sources in `rules/monetization-checklist.md`. To add phrases in your language or change a limit, edit the JSON.
+- When Claude prepares calendar rows, it runs `review` itself and shows the warnings with the draft.
 
-## Безпека і обмеження
-- Токени читаються з файлу і не потрапляють ні в журнал, ні в календар.
-- Пропущений пост (Mac спав довше за `MAX_LATE_MINUTES`, типово 3 год) **не** публікується із запізненням, а отримує статус `missed` і чекає нового погодження.
-- Після кожного майданчика скрипт одразу записує результат, тож повторний запуск не створить дубль. Щоб повторити після помилки, поставте рядку знову `approved`: уже опубліковані майданчики буде пропущено.
-- Пост в Instagram через API не видалити. Перед `approved` перевіряйте текст і картинку.
-- Поки календар відкритий в Excel, не зберігайте його в хвилину публікації (скрипт може переписати файл).
-- Локальна картинка для Instagram тимчасово завантажується на пов'язану сторінку Facebook як неопубліковане фото (щоб Instagram міг її забрати) і після цього видаляється.
-- Ще не підтримується: каруселі, Reels, Stories.
+## Safety and limits
+- Tokens are read from the file and don't get into the log or the calendar.
+- A missed post (the Mac slept longer than `MAX_LATE_MINUTES`, 3 hours by default) is **not** published late. It gets the status `missed` and waits for new approval.
+- The script saves the result after each platform, so running it again doesn't create a duplicate. To retry after an error, set the row to `approved` again. Platforms already published are skipped.
+- An Instagram post can't be deleted through the API. Check the text and image before you approve.
+- If the calendar is open in Excel, don't save it at the minute of publishing, because the script may overwrite the file.
+- A local image for Instagram is uploaded for a moment to the linked Facebook page as an unpublished photo, so that Instagram can fetch it, and is then deleted.
+- Not supported yet: carousels, Reels, Stories.
 
-## Типові помилки
-| Симптом | Причина | Що робити |
+## Common errors
+| Symptom | Cause | What to do |
 |---|---|---|
-| `error`: `ig_… needs image_url` | Instagram без картинки | Додати посилання на картинку |
-| `error`: код 324 / 9004 | Meta не змогла завантажити картинку | Інше посилання (JPEG, публічне) |
-| `missed` | Mac був вимкнений/спав | Новий час + `approved` |
-| `error`: код 190 | Токен недійсний або відкликаний | Модуль 22, оновити токен |
-| У журналі нічого | Таймер не встановлено | `bash install.sh` |
+| `error`: `ig_... needs image_url` | Instagram without an image | Add an image |
+| `error`: code 324 / 9004 | Meta couldn't download the image | Another link (JPEG, public) |
+| `missed` | The Mac was off or asleep | A new time + `approved` |
+| `error`: code 190 | The token is invalid or revoked | Module 22, renew the token |
+| Nothing in the log | The timer isn't installed | `bash install.sh` |
 
-## Запиши в паспорт
-Де лежить папка автопостингу, на якому комп'ютері/сервері вона працює, режим (`dry-run`/`live`), хто погоджує рядки.
+## Add to your setup record
+Where the folder is, which computer or server runs it, the mode (`dry-run`/`live`), who approves rows.

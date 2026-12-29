@@ -1,23 +1,23 @@
 ---
 module: 48-analysis
-status: читання перевірено 2026-12-04
-who: менеджер з реклами
+status: reading tested 2026-12-04
+who: whoever runs the ads
 ---
 
-# 48. Аналіз і оптимізація
+# 48. Analysis
 
-## Навіщо
-Статистика, аномалії, порівняння з ринком, рекомендації.
+## Why
+Stats, anomalies, comparison with the market, recommendations.
 
-## Передумови
-- Модуль 20: Meta Ads MCP підключено в Claude, у потрібного кабінету `is_ads_mcp_enabled: true` (запит «Покажи мої рекламні кабінети»).
-- Правила модуля 03: усе нове створюється як чернетка в Ads Manager; публікація (вона одразу запускає показ), бюджет і видалення лише після вашого «так».
+## Requirements
+- Module 20: the Meta Ads MCP is connected in Claude, and your account has `is_ads_mcp_enabled: true` (ask "Show my ad accounts").
+- The rules from module 03: everything new is created as a draft in Ads Manager. Publishing (it starts delivery at once), budgets and deleting need your "yes".
 
-## Інструменти
-`ads_get_ad_entities` (кампанії, групи, оголошення з метриками за період), `ads_insights_performance_trend`, `ads_insights_anomaly_signal`, `ads_insights_performance_vs_peers`, `ads_insights_industry_benchmark`, `ads_get_opportunity_score`.
+## Tools
+`ads_get_ad_entities` (campaigns, ad sets and ads with metrics for a period), `ads_insights_performance_trend`, `ads_insights_anomaly_signal`, `ads_insights_performance_vs_peers`, `ads_insights_industry_benchmark`, `ads_get_opportunity_score`.
 
-## Що просити
-«Звіт по кабінету за 28 днів: витрати, охоплення, результати, ціна за результат, що працює гірше за ринок і що змінити».
+## What to ask
+"Report on the account for 28 days: spend, reach, results, cost per result, what does worse than the market and what to change."
 
-## Перевірка
-Список кампаній з витратами читається. Звіт на кабінеті з активними витратами не перевірено.
+## Check
+The list of campaigns with spend loads. A report on an account with active spend wasn't tested.

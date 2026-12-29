@@ -1,190 +1,111 @@
-# Соцмережі з ШІ-агентом: LinkedIn, Facebook, Instagram
+# Run LinkedIn, Facebook and Instagram with an AI agent
 
-Шаблон для тих, хто розвиває особистий бренд, веде блог або шукає роботу. Ваш ШІ-помічник (далі **Агент**) збирає ідеї, готує чернетки, публікує пости й переносить аналітику. Усе, що бачать люди або що коштує грошей, він робить лише після вашого «так».
+English | [Українська](README.uk.md)
 
-## З чого почати
+A free template for people who are building a personal brand, blogging or looking for a job. Your AI assistant (the **agent**) collects post ideas, drafts posts, publishes them and brings the numbers back. Anything other people can see, or that costs money, waits for your "yes".
 
-1. Натисніть **Use this template → Create a new repository** і виберіть **Private**: у вашій копії з часом з'являться особисті нотатки. Без GitHub: **Code → Download ZIP**.
-2. Дайте папку Агенту і напишіть: **«Прочитай AGENTS.md і проведи мене крок за кроком»**.
-3. Виберіть маршрут:
+> Everything here is in English. The full Ukrainian version, modules included, is in the [`uk` branch](https://github.com/Alderovska/social-agent-playbook/tree/uk). Part of the Meta setup was tested in a Ukrainian interface, so a few button names may differ from what you see.
 
-| Що потрібно | Куди йти | Час |
+## Start here
+
+1. Click **Use this template → Create a new repository** and choose **Private**. Your copy will fill up with personal notes. No GitHub account? Use **Code → Download ZIP**.
+2. Give the folder to your agent and write: **"Read AGENTS.md and guide me step by step."** It can do that in your language.
+3. Pick a route:
+
+| You want | Go to | Time |
 |---|---|---|
-| Лише особистий профіль LinkedIn | Розділ [LinkedIn](#linkedin-особистий-профіль) | 1-2 год |
-| Facebook та Instagram | [Кроки по порядку](#кроки-по-порядку) | 3-5 год |
-| Лише борд з ідеями й чернетками | Модуль [linkedin/22](instructions-library/linkedin/22-content-board.md), конектор не потрібен | 30 хв |
+| Your personal LinkedIn profile | [LinkedIn](#linkedin-personal-profile) | 1-2 h |
+| Facebook and Instagram | [Facebook and Instagram](#facebook-and-instagram) | 3-5 h |
+| Only a board for ideas and drafts | Module [linkedin/22](instructions-library/linkedin/22-content-board.md), no connector needed | 30 min |
 
-**Чесно про стан:** перевірено лише з Claude і на кількох акаунтах. Що саме працює, написано в рядку `status` кожного модуля. Конектори поки лише для Mac. Це неофіційний проєкт, не пов'язаний з LinkedIn, Meta чи Anthropic.
+I have tested this only with Claude and on a handful of accounts. The `status` line at the top of each module says what worked and what nobody has tried yet. The connectors need a Mac. This is an unofficial project with no ties to LinkedIn, Meta or Anthropic.
 
-[AGENTS.md](AGENTS.md) (і його копія `CLAUDE.md`) написаний для самого Агента, вам його читати не обов'язково.
+**Never paste passwords or access tokens into a chat, an email or a messenger.** They belong in a file on your computer and in your password manager.
 
----
+## LinkedIn (personal profile)
 
-## Facebook та Instagram: що підготувати
+The agent publishes to your own profile after you approve the exact text. It can also keep an idea board in Notion, turn ideas into drafts and add your post analytics to the board.
 
-| Що | Навіщо |
-|---|---|
-| Акаунт Facebook з правами адміністратора в бізнес-портфоліо компанії | Через нього все підключається |
-| Сторінка Facebook і професійний акаунт Instagram, пов'язані між собою | Для постів, коментарів і статистики |
-| Рекламний кабінет зі способом оплати | Для реклами |
-| Підписка на Агента (для Claude підходить будь-який план; на безкоштовному можна підключити лише один зовнішній конектор) | Агент, якого ви підключаєте |
-| Комп'ютер Mac | Конектор для постів і автопостинг поки зроблені під Mac. Рекламу можна підключити з будь-якого комп'ютера |
-| Менеджер паролів (1Password, Bitwarden тощо) | Щоб зберегти ключі доступу (токени) |
-| Закритий документ компанії (Google Drive, Notion) | Для «паспорта підключення» |
-| Від 3 до 5 годин часу, можна частинами | Перше підключення. Далі все працює щодня без вас |
+Tested on a real account in December 2026: the LinkedIn app, the token, the connector, a text post, the board and one analytics import. Not tested yet: posts with an image or a link, deleting through the connector, scheduled tasks.
 
-Головне правило безпеки: **ключі доступу (токени) і паролі ніколи не вставляйте в чат з Агентом**, у пошту чи месенджери. Вони живуть лише у файлі на вашому комп'ютері та в менеджері паролів.
+You need a LinkedIn profile, a Mac with Python 3.9+ and the Claude app, and a password manager. Steps 6 and 7 also need Notion connected to Claude. Fully automatic analytics needs Chrome with the Claude extension.
 
----
-
-## Як працювати з інструкціями
-
-1. Збережіть свою копію у зручну папку, наприклад `Документи/social-playbook`.
-2. Відкрийте Агента і дайте йому цю папку (у Claude: проєкт з файлами або Claude Code у цій папці). Напишіть: «Прочитай AGENTS.md і проведи мене по README крок за кроком».
-3. Ідіть кроками нижче по черзі. Кожен крок посилається на модуль у папці `instructions-library/facebook/`. Кожен модуль закінчується перевіркою «працює»: не переходьте далі, доки вона не пройшла.
-4. Що вийшло, записуйте в паспорт підключення (крок 1).
-
----
-
-## Кроки по порядку
-
-### Крок 1. Паспорт підключення (20 хв)
-Створіть документ, де будуть усі назви, ID і хто що підключив. Токени туди не пишемо.
-Модуль: [01-connection-passport](instructions-library/facebook/01-connection-passport.md)
-
-### Крок 2. Правила для Агента (10 хв)
-Налаштуйте, що Агент може робити сам (читати, готувати чернетки), а що лише після вашого «так» (публікувати, запускати рекламу, міняти бюджет, видаляти).
-Модуль: [03-claude-rules](instructions-library/facebook/03-claude-rules.md)
-
-### Крок 3. Порядок у Meta (від 30 хв до 1 год)
-Бізнес-портфоліо, ролі, двофакторний захист, зв'язка «сторінка, Instagram, рекламний кабінет» в одному портфоліо.
-Модулі: [10](instructions-library/facebook/10-portfolio-and-roles.md), [11](instructions-library/facebook/11-asset-linking.md), [13](instructions-library/facebook/13-portfolio-security.md). За бажанням оформлення сторінки: [14](instructions-library/facebook/14-page-profile-setup.md).
-
-### Крок 4. Підключити рекламу (15 хв)
-Офіційний конектор Meta для реклами додається в Агента за адресою `https://mcp.facebook.com/ads`. Нічого встановлювати не треба.
-Модуль: [20-ads-mcp](instructions-library/facebook/20-ads-mcp.md)
-Якщо Meta ще не ввімкнула цей конектор для вашого кабінету (так буває, вмикають поступово), рекламу підключаємо запасним шляхом після кроку 5: модуль [26](instructions-library/facebook/26-ads-connector.md).
-
-### Крок 5. Підключити пости, коментарі і статистику (1-2 год)
-Для звичайних постів офіційного конектора Meta немає, тому тут три частини:
-1. Застосунок Meta для вашої компанії: [21](instructions-library/facebook/21-meta-app-organic.md).
-2. Ключі доступу (токени) і файл, де вони зберігаються: [22](instructions-library/facebook/22-tokens.md). Надійніший варіант через «системного користувача»: [12](instructions-library/facebook/12-system-user-and-partners.md).
-3. Конектор `meta-organic` з цього репозиторію, встановлення однією командою на Mac: [23](instructions-library/facebook/23-organic-connector.md).
-
-### Крок 6. Перевірити все разом (30 хв)
-Безпечний тест: читання, чернетка, тестовий пост без публікації, рекламна чернетка.
-Модуль: [25-connection-test](instructions-library/facebook/25-connection-test.md)
-
-### Крок 7. Щоденна робота
-- Пости, Reels, Stories, календар, коментарі, статистика: модулі [30-33](instructions-library/facebook/30-publishing.md).
-- Реклама: перевірка кабінету, кампанії, креативи, аудиторії, аналіз, бібліотека реклами конкурентів: модулі [40-49](instructions-library/facebook/40-account-check.md).
-
-### Крок 8. Автоматизації (за бажанням)
-- Регулярні задачі, наприклад щотижневий звіт: [50](instructions-library/facebook/50-scheduled-tasks.md).
-- Готові навички для реклами (аудит, бриф, тексти, сценарії Reels): [51](instructions-library/facebook/51-skills.md), [53](instructions-library/facebook/53-agency-skill-pack.md), папка `skills/`.
-- Автопостинг за календарем: [52](instructions-library/facebook/52-autoposting.md).
-
----
-
-## LinkedIn (особистий профіль)
-
-Окрема частина, кроки Meta для неї не потрібні. Що отримаєте: Агент публікує пости на вашому особистому профілі після вашого «так», веде борд з ідеями в Notion, готує чернетки і переносить туди аналітику.
-
-**Що перевірено на реальному акаунті (грудень 2026):** застосунок, токен, конектор, публікація текстового поста, борд, одне перенесення аналітики. **Ще ні:** пости з картинкою і посиланням, видалення через конектор, задачі за розкладом.
-
-### Що підготувати
-| Що | Для чого |
-|---|---|
-| Особистий профіль LinkedIn | З нього йдуть пости |
-| Mac з Python 3.9+ і застосунком Claude | Конектор працює на вашому комп'ютері |
-| Менеджер паролів | Client Secret застосунку |
-| Notion, підключений до Claude | Лише для кроків 6-7 |
-| Chrome з розширенням Claude | Лише для автоматичної аналітики |
-| 1-1,5 години | Кроки 1-5. Ще близько 45 хв на кроки 6-7 |
-
-### Як почати
-Дайте Агенту папку шаблону і напишіть: **«Прочитай AGENTS.md і розгорни мені LinkedIn крок за кроком»**. Агент веде, але дещо робите тільки ви:
-- входите в LinkedIn і погоджуєтесь з умовами;
-- вводите Client Secret у терміналі, коли скрипт про нього спитає. **Не в чат**;
-- кажете «так» на кожен пост і кожну заплановану задачу.
-
-### Кроки
-| Крок | Час | Що буде в результаті | Модуль |
+| Step | Time | What you get | Module |
 |---|---|---|---|
-| 1. Паспорт і правила | 20 хв | Документ з ID і датами; Агент знає, що публікує лише після «так» | [01](instructions-library/linkedin/01-connection-passport.md), [03](instructions-library/linkedin/03-claude-rules.md) |
-| 2. Застосунок LinkedIn Developer | 15 хв | Client ID і два продукти додано. Потрібна будь-яка сторінка компанії, це вимога форми | [10](instructions-library/linkedin/10-developer-app.md) |
-| 3. Токен | 10 хв | Файл токенів на вашому Mac, діє близько 60 днів | [11](instructions-library/linkedin/11-oauth-token.md) |
-| 4. Конектор і тест | 20 хв | На «хто я в LinkedIn?» Агент називає ваше ім'я | [12](instructions-library/linkedin/12-organic-connector.md), [13](instructions-library/linkedin/13-connection-test.md) |
-| 5. Правила вашої компанії | 15 хв | Агент звіряє кожну чернетку з вашими заборонами і NDA | [21](instructions-library/linkedin/21-company-rules.md) |
-| 6. Борд, семантичне ядро, чернетки (за бажанням) | 30 хв | Ідеї в Notion стають чернетками | [22](instructions-library/linkedin/22-content-board.md) |
-| 7. Аналітика (за бажанням) | 15 хв | Перегляди й залучення в картках борду | [33](instructions-library/linkedin/33-analytics-import.md) |
+| 1. Setup record and rules | 20 min | One document with IDs and dates, and an agent that asks before it posts | [01](instructions-library/linkedin/01-connection-passport.md), [03](instructions-library/linkedin/03-claude-rules.md) |
+| 2. LinkedIn Developer app | 15 min | A Client ID and two products. LinkedIn's form asks for a company page, any page will do | [10](instructions-library/linkedin/10-developer-app.md) |
+| 3. Token | 10 min | A token file on your Mac, valid for about 60 days | [11](instructions-library/linkedin/11-oauth-token.md) |
+| 4. Connector and test | 20 min | Ask "who am I on LinkedIn?" and the agent answers with your name | [12](instructions-library/linkedin/12-organic-connector.md), [13](instructions-library/linkedin/13-connection-test.md) |
+| 5. Your company's rules | 15 min | Every draft is checked against your restrictions and NDA | [21](instructions-library/linkedin/21-company-rules.md) |
+| 6. Board, topics, drafts (optional) | 30 min | Ideas in Notion become drafts | [22](instructions-library/linkedin/22-content-board.md) |
+| 7. Analytics (optional) | 15 min | Views and engagement on each card | [33](instructions-library/linkedin/33-analytics-import.md) |
 
-### Щоденна робота
-Ідея в борд → чернетка → ви правите → «опублікуй» → Агент показує точний текст → ваше «так» → пост на профілі. Модуль: [20](instructions-library/linkedin/20-publishing.md). У LinkedIn немає неопублікованого стану: після «так» пост одразу публічний.
+Some things only you can do: log in to LinkedIn, accept its terms, type the Client Secret into the terminal, and say "yes" to each post and each scheduled task.
 
-### Раз на 60 днів
-Поновити токен: модуль [60](instructions-library/linkedin/60-access-lifecycle.md). Помилки: [61](instructions-library/linkedin/61-troubleshooting.md). Чого конектор не вміє: [62](instructions-library/linkedin/62-limits-and-api-changes.md). Усі модулі: [00-map](instructions-library/linkedin/00-map.md).
+LinkedIn's API has no drafts. Once you say "yes", the post is public, so read the final text before you answer. More on daily posting in module [20](instructions-library/linkedin/20-publishing.md).
 
----
+The token runs out after about 60 days. Module [60](instructions-library/linkedin/60-access-lifecycle.md) shows how to renew it, [61](instructions-library/linkedin/61-troubleshooting.md) covers errors, and [62](instructions-library/linkedin/62-limits-and-api-changes.md) lists what the connector can't do.
 
-## Що куди підключається
+## Facebook and Instagram
 
-| Що хочете робити | Куди підключаємо | Де це робиться | Модуль |
+You need:
+
+- a Facebook account with admin rights in your business portfolio
+- a Facebook page linked to a professional Instagram account
+- an ad account with a payment method, if you plan to run ads
+- a Mac for posting (ads work from any computer)
+- a password manager and a private document for your setup record
+
+On Claude's free plan you can add only one external connector.
+
+Go in order. Each module ends with a check, and it's worth passing it before you move on.
+
+| Step | Time | What happens | Module |
 |---|---|---|---|
-| Реклама: кампанії, креативи, аудиторії, статистика | Офіційний конектор Meta `https://mcp.facebook.com/ads` | Налаштування Агента, розділ конекторів | 20 |
-| Реклама, якщо офіційний конектор ще не ввімкнено | Конектор `meta-organic` (рекламні інструменти) | Ваш Mac + файл токенів | 26 |
-| Пости, Reels, Stories, коментарі, статистика сторінки та Instagram | Конектор `meta-organic` з папки `automations/meta-organic-mcp/` | Ваш Mac + файл токенів | 21-23 |
-| Ключі доступу (токени) | Файл `~/.config/<компанія>/meta-tokens.env` на вашому Mac, копія в менеджері паролів | Термінал, приклад у `automations/meta-tokens.env.example` | 22 |
-| Обмеження, що Агенту можна в рекламі | Meta: Налаштування портфоліо → «MCP-сервер для реклами» | business.facebook.com | 03, 20 |
-| Автопостинг за календарем | Папка `automations/autopost/` | Ваш Mac | 52 |
-| Пости на особистому профілі LinkedIn | Конектор `linkedin-organic` з папки `automations/linkedin-organic-mcp/` | Ваш Mac + файл токенів | linkedin/10-13 |
-| Ключі доступу LinkedIn | Файл `~/.config/<ви>/linkedin-tokens.env`, копія в менеджері паролів | Термінал, приклад у `automations/linkedin-tokens.env.example` | linkedin/11 |
+| 1. Setup record | 20 min | Names, IDs and who connected what. No tokens | [01](instructions-library/facebook/01-connection-passport.md) |
+| 2. Rules for the agent | 10 min | What it may do alone and what needs your "yes" | [03](instructions-library/facebook/03-claude-rules.md) |
+| 3. Meta cleanup | 30-60 min | Roles, two-factor login, and your page, Instagram and ad account in one portfolio | [10](instructions-library/facebook/10-portfolio-and-roles.md), [11](instructions-library/facebook/11-asset-linking.md), [13](instructions-library/facebook/13-portfolio-security.md), optional [14](instructions-library/facebook/14-page-profile-setup.md) |
+| 4. Ads | 15 min | Meta's official connector, `https://mcp.facebook.com/ads` | [20](instructions-library/facebook/20-ads-mcp.md) |
+| 5. Posts, comments, stats | 1-2 h | A Meta app, the tokens and the `meta-organic` connector | [21](instructions-library/facebook/21-meta-app-organic.md), [22](instructions-library/facebook/22-tokens.md), [23](instructions-library/facebook/23-organic-connector.md), sturdier tokens in [12](instructions-library/facebook/12-system-user-and-partners.md) |
+| 6. Full test | 30 min | Reading, a draft, an unpublished post and an ad draft | [25](instructions-library/facebook/25-connection-test.md) |
 
----
+Meta is switching its ads connector on account by account. If yours isn't ready, finish step 5 and use the backup in module [26](instructions-library/facebook/26-ads-connector.md). That backup hasn't been tested on a live ad account.
 
-## Якщо щось не вийшло
+After setup, modules [30-33](instructions-library/facebook/30-publishing.md) cover posts, comments and stats, and [40-49](instructions-library/facebook/40-account-check.md) cover ads. You can also add [scheduled reports](instructions-library/facebook/50-scheduled-tasks.md), [ad skills](instructions-library/facebook/53-agency-skill-pack.md) and [calendar posting](instructions-library/facebook/52-autoposting.md).
 
-1. Подивіться таблицю «Типові помилки» в кінці модуля, на якому зупинились.
-2. Відкрийте [61-troubleshooting](instructions-library/facebook/61-troubleshooting.md): там зібрані помилки, які траплялися під час перевірок, і що з ними робити.
-3. Покажіть Агенту текст помилки (без токенів!) і напишіть: «Ось помилка на кроці N, знайди причину в модулі 61».
-4. Найчастіші випадки:
-   - **Агент не бачить рекламного кабінету.** Відключіть і заново підключіть конектор реклами, вибравши потрібне портфоліо (модуль 20, крок 4).
-   - **«Ads MCP is gradually being rolled out».** Meta ще не ввімкнула конектор для кабінету. Прискорити не можна: працюйте через модуль 26.
-   - **Агент не бачить інструментів `meta_…` після встановлення.** Повністю закрийте застосунок Агента і відкрийте знову.
-   - **Помилка про токен або дозволи.** Модуль 22, розділ «Перевірка», і модуль 60, якщо доступ відкликали.
-5. Не виходить і далі: створіть Issue в репозиторії шаблону, назвіть крок і текст помилки. Без токенів, ID і особистих даних.
+## When something breaks
 
----
+Start with the error table at the end of the module you're on, then open troubleshooting for [LinkedIn](instructions-library/linkedin/61-troubleshooting.md) or [Facebook and Instagram](instructions-library/facebook/61-troubleshooting.md). You can also show the error to your agent, without the token.
 
-## Якщо ваш Агент не Claude
+- **The agent doesn't see its new tools.** Quit the app completely and open it again.
+- **It doesn't see your ad account.** Reconnect the ads connector and choose the right portfolio.
+- **"Ads MCP is gradually being rolled out".** Meta hasn't enabled your account yet. Use module 26.
+- **LinkedIn returns error 426.** The API version is out of date. See module [62](instructions-library/linkedin/62-limits-and-api-changes.md).
 
-- Інструкції в модулях написані на прикладі Claude. Де написано «Claude», читайте «Агент».
-- Офіційний конектор реклами Meta працює за стандартом MCP. Його можна додати в будь-якого Агента, який вміє підключати MCP-сервери за адресою з входом через Facebook. Чи вміє ваш, дивіться в довідці Агента.
-- Конектор `meta-organic` теж працює за стандартом MCP, але скрипт `install.sh` реєструє його лише в Claude. Для іншого Агента додайте його вручну в налаштуваннях MCP (команда запуску: `python3 ~/.local/share/meta-organic-mcp/server.py`, файл токенів у змінній `META_TOKENS_FILE`). Попросіть Агента допомогти, показавши йому модуль 23.
-- Навички з папки `skills/` і регулярні задачі (модуль 50) зроблені у форматі Claude. Іншому Агенту можна дати файл `SKILL.md` як звичайну інструкцію.
-- Ми не перевіряли ці кроки з іншими Агентами. Якщо щось пройшло або зламалось, створіть Issue: доповнимо інструкцію.
+Still stuck? Open an issue with the step and the error text. Leave out tokens, IDs and personal data.
 
----
+## Using another agent
 
-## Що в репозиторії
+The modules were written for Claude, and I haven't tried them with ChatGPT, Codex or anything else. In principle, any agent that supports MCP (a standard way to plug tools into AI apps) can use the connectors. `install.sh` registers them only in Claude, so elsewhere you add them by hand:
 
-| Папка | Що там |
+| Connector | Command | Variable with the token file path |
+|---|---|---|
+| `linkedin-organic` | `python3 ~/.local/share/linkedin-organic-mcp/server.py` | `LINKEDIN_TOKENS_FILE` |
+| `meta-organic` | `python3 ~/.local/share/meta-organic-mcp/server.py` | `META_TOKENS_FILE` |
+
+If you try it, open an issue and tell me what happened.
+
+## What's inside
+
+| Path | Contents |
 |---|---|
-| `AGENTS.md`, `CLAUDE.md` | Правила і порядок дій для Агента (однаковий текст) |
-| `instructions-library/facebook/` | 37 модулів: 00-03 старт, 10-14 підготовка Meta, 20-26 підключення, 30-33 контент, 40-49 реклама, 50-53 автоматизації, 60-62 підтримка. Карта: `00-map.md` |
-| `instructions-library/linkedin/` | 15 модулів для особистого профілю LinkedIn: 00-03 старт, 10-13 підключення, 20-22 контент, 33 аналітика, 60-62 підтримка. Карта: `00-map.md` |
-| `automations/meta-organic-mcp/` | Конектор для постів, коментарів, статистики і запасний для реклами (Python 3.9+, без додаткових програм). Модулі 23 і 26 |
-| `automations/linkedin-organic-mcp/` | Конектор для постів на особистому профілі LinkedIn (Python 3.9+). Модулі linkedin/10-13 |
-| `automations/autopost/` | Автопостинг за календарем. Модуль 52 |
-| `automations/meta-tokens.env.example` | Які рядки мають бути у файлі токенів Meta (без самих токенів) |
-| `automations/linkedin-tokens.env.example` | Які рядки мають бути у файлі токенів LinkedIn (без самих токенів) |
-| `skills/` | Готові навички для реклами Meta (`fb-*`) і перевірка чужих навичок |
-| `tests/` | Тестові дані для перевірки навичок |
+| `AGENTS.md`, `CLAUDE.md` | Instructions for the agent, same text in both |
+| `instructions-library/linkedin/` | 15 LinkedIn modules, map in [00-map](instructions-library/linkedin/00-map.md) |
+| `instructions-library/facebook/` | 37 Facebook, Instagram and ads modules, map in [00-map](instructions-library/facebook/00-map.md) |
+| `automations/` | Two connectors, calendar posting and sample token files |
+| `skills/` | Claude skills for Meta ads, plus a safety check for skills you download |
+| `tests/` | Made-up data for testing the ad skills |
 
-## Статус перевірки
-Кожен модуль має рядок `status` угорі: що саме перевірено на реальному акаунті і коли. Позначка «чернетка» означає, що модуль ще не пройдено повністю. Усі перевірки зроблено з Claude.
+## License
 
-**LinkedIn** перевірено частково, на одному акаунті: перелік на початку розділу «LinkedIn (особистий профіль)», деталі в рядку `status` кожного модуля.
-
-## Ліцензія
-[MIT](LICENSE): можна брати, змінювати й поширювати, зокрема в комерційних цілях, якщо зберегти текст ліцензії з іменем автора. Без гарантій.
+[MIT](LICENSE). Use it, change it, share it, sell what you build with it. Keep the license text with the author's name. No warranty.

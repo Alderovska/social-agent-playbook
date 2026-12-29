@@ -1,86 +1,86 @@
 ---
 module: 26-ads-connector
-status: чернетка: код готовий, на реальному кабінеті не перевірено
-time: ~20 хв на клієнта (раз)
-who: адмін портфоліо клієнта (кроки 1–3), людина з Mac, де лежить файл токенів (кроки 4–6)
+status: "draft: the code is ready, not tested on a real ad account"
+time: ~20 min, once
+who: portfolio admin (steps 1-3), a person with the Mac where the token file is (steps 4-6)
 ---
 
-# 26. Реклама через власний конектор (Marketing API): коли офіційний Ads MCP ще не ввімкнено
+# 26. Ads through your own connector (Marketing API), while the official Ads MCP isn't enabled
 
-## Навіщо
-Офіційний Meta Ads MCP (модуль 20) — **основний маршрут**, він працює. Але Meta вмикає його поступово: для частини кабінетів `is_ads_mcp_enabled: false` з причиною «gradually being rolled out», і зробити з цим нічого не можна. Щоб не чекати, ті самі базові дії з рекламою Claude робить через наш сервер `meta-organic` (модуль 23), у якому є рекламні інструменти `meta_ads_*`. Вони ходять напряму в Marketing API через застосунок Meta клієнта і системного користувача.
+## Why
+The official Meta Ads MCP (module 20) is the **main route**. But Meta enables it gradually. Some accounts show `is_ads_mcp_enabled: false` with the reason "gradually being rolled out", and there's nothing you can do about it. So that you don't have to wait, our `meta-organic` server (module 23) has ad tools, `meta_ads_*`, for the same basic actions. They call the Marketing API directly through your Meta app and system user.
 
-Коли Meta ввімкне офіційний MCP для кабінету, переходьте на модуль 20 (він уміє більше: бенчмарки, аномалії, каталоги, тести, бібліотека реклами).
+When Meta enables the official MCP for your account, switch to module 20. It can do more: benchmarks, anomalies, catalogs, tests, the Ad Library.
 
-## Передумови
-- Модулі 12 (системний користувач), 21 (застосунок), 22 (токени), 23 (сервер `meta-organic` встановлено).
-- Рекламний кабінет належить портфоліо клієнта або доданий у нього як партнерський.
+## Requirements
+- Modules 12 (system user), 21 (app), 22 (tokens), 23 (`meta-organic` installed).
+- The ad account belongs to your portfolio or was added to it as a partner asset.
 
-## Кроки
-1. **Застосунок → сценарій Marketing API.** developers.facebook.com → ваш застосунок → «Сценарії використання» → **Add use cases** → «Create & manage ads with Marketing API» → Save. У Customize мають бути `ads_read` і `ads_management` зі статусом «Ready for testing». App Review не потрібен: для кабінетів, якими керує ваш портфоліо, вистачає стандартного доступу.
-2. **Призначити системного користувача кабінету.** Business Settings → Облікові записи → Рекламні облікові записи → кабінет → **Призначити людей** → системний користувач → увімкнути «Керувати (рекламними) кампаніями» (перегляд ефективності вмикається сам) → Призначити. Повний доступ (фінанси) не давайте: перед «Призначити» перевірте, що перемикач «Повний доступ → Керування рекламними обліковими записами» **вимкнений** (у вікні він буває увімкнений сам). Частковий доступ: «Керувати кампаніями» + «Перегляд ефективності» (+ «Креативна студія» вмикається разом).
-   - Якщо це робить Claude у браузері, крок «Призначити» підтверджує людина: це зміна доступів у портфоліо.
-3. **Новий токен системного користувача з рекламними дозволами.** Користувачі → Системні користувачі → користувач → **Згенерувати токен** → застосунок → термін «Ніколи» → дозволи: `ads_read`, `ads_management`, `business_management` (можна додати й сторінкові з модуля 22) → Згенерувати. Токен **не** вставляйте в чат.
-4. **Зберегти токен у файл.** У Terminal спершу запустіть команду: вона 4 хвилини стежить за буфером обміну і сама запише токен, щойно він туди потрапить (рядок, що починається з `EAA`). Потім натисніть «Копіювати» біля токена:
+## Steps
+1. **App → Marketing API use case.** developers.facebook.com → your app → Use cases → **Add use cases** → "Create & manage ads with Marketing API" → Save. Under Customize, `ads_read` and `ads_management` should say "Ready for testing". App Review isn't needed: standard access is enough for accounts your portfolio manages.
+2. **Assign the system user to the ad account.** Business Settings → Accounts → Ad accounts → your account → **Assign people** → the system user → turn on "Manage campaigns" (viewing performance turns on by itself) → Assign. Don't give full control (finance). Before you click Assign, check that the full control switch, "Manage ad accounts", is **off**, because the window sometimes turns it on by itself. Partial access means "Manage campaigns" + "View performance" (Creative Hub comes along with them).
+   - If Claude does this in the browser, a person confirms the Assign step: it changes access in the portfolio.
+3. **A new system user token with ad permissions.** Users → System users → the user → **Generate token** → app → expiration "Never" → permissions `ads_read`, `ads_management`, `business_management` (you can add the page ones from module 22) → Generate. **Don't** paste the token into a chat.
+4. **Save the token to the file.** Run the command in Terminal first. For 4 minutes it watches the clipboard and saves the token as soon as it appears there (a string starting with `EAA`). Then click Copy next to the token:
    ```
-   echo "Чекаю токен..."; for i in $(seq 120); do t=$(pbpaste); case "$t" in EAA*) sed -i '' '/^META_ADS_TOKEN_<КЛЮЧ>=/d' ~/.config/<компанія>/meta-tokens.env; printf 'META_ADS_TOKEN_<КЛЮЧ>=%s\n' "$t" >> ~/.config/<компанія>/meta-tokens.env; pbcopy </dev/null; echo OK; break;; esac; sleep 2; done
+   echo "Waiting for the token..."; for i in $(seq 120); do t=$(pbpaste); case "$t" in EAA*) sed -i '' '/^META_ADS_TOKEN_<KEY>=/d' ~/.config/<company>/meta-tokens.env; printf 'META_ADS_TOKEN_<KEY>=%s\n' "$t" >> ~/.config/<company>/meta-tokens.env; pbcopy </dev/null; echo OK; break;; esac; sleep 2; done
    ```
-   Не використовуйте `read -p`: у zsh (стандартний shell macOS) він не працює і записує сміття замість токена. Порядок важливий: якщо скопіювати команду з чату після токена, буфер перезапишеться.
-5. **Оновити сервер.** `cd ~/Sites/meta-organic-mcp && bash install.sh ~/.config/<компанія>/meta-tokens.env <ключ-за-замовчуванням>`, потім перезапустити застосунок Claude.
-6. **Самоперевірка.** `META_TOKENS_FILE=~/.config/<компанія>/meta-tokens.env python3 ~/.local/share/meta-organic-mcp/selftest_ads.py` (лише читання). З `--write` тест ще створює одну кампанію **на паузі**, читає її і видаляє.
+   Don't use `read -p`. It doesn't work in zsh, the default macOS shell, and saves garbage instead of the token. The order matters: if you copy the command after the token, it overwrites the clipboard.
+5. **Update the server.** `cd ~/Sites/meta-organic-mcp && bash install.sh ~/.config/<company>/meta-tokens.env <default-key>`, then restart the Claude app.
+6. **Self-test.** `META_TOKENS_FILE=~/.config/<company>/meta-tokens.env python3 ~/.local/share/meta-organic-mcp/selftest_ads.py` (reading only). With `--write` it also creates one **paused** campaign, reads it and deletes it.
 
-## Налаштування у файлі токенів
-| Змінна | Що робить |
+## Settings in the token file
+| Variable | What it does |
 |---|---|
-| `META_ADS_TOKEN_<КЛЮЧ>` | Токен для реклами (крок 3). Можна кілька: по одному на портфоліо. Якщо немає жодного, сервер пробує `META_SYSTEM_TOKEN_<КЛЮЧ>` |
-| `META_AD_ACCOUNTS=act_1,act_2` | Необов'язково: Claude бачить лише ці кабінети |
-| `META_ADS_ALLOW_ACTIVATE=1` | Дозволити Claude вмикати кампанії (витрата грошей). За замовчуванням **вимкнено**: запуск робить людина в Ads Manager |
+| `META_ADS_TOKEN_<KEY>` | The ads token (step 3). You can have several, one per portfolio. If there are none, the server tries `META_SYSTEM_TOKEN_<KEY>` |
+| `META_AD_ACCOUNTS=act_1,act_2` | Optional: Claude sees only these accounts |
+| `META_ADS_ALLOW_ACTIVATE=1` | Lets Claude turn campaigns on (spends money). **Off** by default: a person launches in Ads Manager |
 
-## Що вміє (14 інструментів)
-| Інструмент | Що робить | Пише? |
+## What it can do (14 tools)
+| Tool | What it does | Writes? |
 |---|---|---|
-| `meta_ads_list_accounts` | Кабінети, статус, валюта, витрачено, чи є оплата | ні |
-| `meta_ads_list` | Кампанії / групи / оголошення з бюджетами і статусами | ні |
-| `meta_ads_get` | Один об'єкт за id | ні |
-| `meta_ads_insights` | Статистика: витрати, покази, охоплення, кліки, CTR, CPC, CPM, дії; розбивки, по днях | ні |
-| `meta_ads_search_targeting` | Пошук інтересів і географії для таргетингу | ні |
-| `meta_ads_estimate_audience` | Оцінка розміру аудиторії | ні |
-| `meta_ads_preview` | Посилання на прев'ю оголошення / креативу | ні |
-| `meta_ads_create_campaign` | Кампанія, **завжди на паузі** | так |
-| `meta_ads_create_adset` | Група оголошень (бюджет, таргетинг, ціль), **завжди на паузі** | так |
-| `meta_ads_upload_image` | Картинка в бібліотеку кабінету (файл з Mac або URL) | так, невидимо |
-| `meta_ads_create_creative` | Креатив: просування поста FB / IG або нове оголошення з посиланням | так, невидимо |
-| `meta_ads_create_ad` | Оголошення, **завжди на паузі** | так |
-| `meta_ads_update` | Назва, бюджет, дата кінця, таргетинг, пауза / архів; ACTIVE лише з `META_ADS_ALLOW_ACTIVATE=1` і `spend_ok=true` | так |
-| `meta_ads_delete` | Видалити об'єкт на паузі (наприклад тестовий); активний не видаляє | так |
+| `meta_ads_list_accounts` | Accounts, status, currency, amount spent, whether there is a payment method | no |
+| `meta_ads_list` | Campaigns, ad sets and ads with budgets and statuses | no |
+| `meta_ads_get` | One object by id | no |
+| `meta_ads_insights` | Stats: spend, impressions, reach, clicks, CTR, CPC, CPM, actions, breakdowns, by day | no |
+| `meta_ads_search_targeting` | Search for interests and locations for targeting | no |
+| `meta_ads_estimate_audience` | Audience size estimate | no |
+| `meta_ads_preview` | Preview link for an ad or creative | no |
+| `meta_ads_create_campaign` | A campaign, **always paused** | yes |
+| `meta_ads_create_adset` | An ad set (budget, targeting, goal), **always paused** | yes |
+| `meta_ads_upload_image` | An image for the account's library (a file on the Mac or a URL) | yes, invisible |
+| `meta_ads_create_creative` | A creative: promote a Facebook or Instagram post, or a new ad with a link | yes, invisible |
+| `meta_ads_create_ad` | An ad, **always paused** | yes |
+| `meta_ads_update` | Name, budget, end date, targeting, pause or archive. ACTIVE only with `META_ADS_ALLOW_ACTIVATE=1` and `spend_ok=true` | yes |
+| `meta_ads_delete` | Delete a paused object (a test one, for example). Doesn't delete active ones | yes |
 
-Бюджети задаються у звичайних грошах кабінету: `150` = 150 грн (сервер сам переводить у копійки).
+Budgets are in the account's normal currency units: `150` = 150 UAH if the account is in hryvnias. The server converts to the smallest units itself.
 
-## Різниця з офіційним Ads MCP
-| | Офіційний (модуль 20) | Свій конектор (цей модуль) |
+## How it differs from the official Ads MCP
+| | Official (module 20) | Own connector (this module) |
 |---|---|---|
-| Де живе | сервер Meta, підключається URL | на Mac клієнта, файл токенів |
-| Доступ | особистий вхід Facebook | системний користувач (не залежить від людини) |
-| Що створює | чернетку в Ads Manager; публікація = одразу ACTIVE | справжні об'єкти зі статусом PAUSED; увімкнути = окремий крок |
-| Обсяг | усе (аудиторії, каталоги, тести, бенчмарки, бібліотека реклами) | базове: кабінети, кампанії, групи, креативи, оголошення, статистика |
-| Коли | кабінет має `is_ads_mcp_enabled: true` | кабінет ще не ввімкнено, або потрібен доступ без особистого профілю |
+| Where it runs | Meta's server, connected by URL | on your Mac, with a token file |
+| Access | your personal Facebook login | a system user (doesn't depend on a person) |
+| What it creates | a draft in Ads Manager; publishing it = ACTIVE at once | real objects with the status PAUSED; turning them on is a separate step |
+| Scope | everything (audiences, catalogs, tests, benchmarks, Ad Library) | the basics: accounts, campaigns, ad sets, creatives, ads, stats |
+| When | the account has `is_ads_mcp_enabled: true` | the account isn't enabled yet, or you need access without a personal profile |
 
-## Безпека
-- Нічого, що витрачає гроші, без явного «так» людини з названою сумою (модуль 03).
-- Усе створюється на паузі; кампанія на паузі не витрачає нічого навіть у кабінеті з карткою.
-- Кожен інструмент, що пише, без `confirm=true` лише показує, що зробив би.
-- Системний користувач: лише «Керувати кампаніями», без фінансів. Токен лише у файлі (права 600), ніколи в чаті.
+## Safety
+- Nothing that spends money without a person's clear "yes" to a stated amount (module 03).
+- Everything is created paused. A paused campaign spends nothing, even with a card on the account.
+- Without `confirm=true`, every tool that writes only shows what it would do.
+- The system user gets only "Manage campaigns", no finance. The token stays in the file (permissions 600), never in a chat.
 
-## Типові помилки
-| Симптом | Причина | Що робити |
+## Common errors
+| Symptom | Cause | What to do |
 |---|---|---|
-| «No ads token configured» | У файлі немає `META_ADS_TOKEN_*` / `META_SYSTEM_TOKEN_*` | Кроки 3–4 |
-| Кабінету немає у `meta_ads_list_accounts` | Системному користувачу не призначено кабінет | Крок 2 |
-| `(#200) ... ads_management` або `ads_read` | Токен згенеровано без рекламних дозволів або в застосунку немає сценарію Marketing API | Крок 1, потім новий токен (крок 3) |
-| Помилка про спосіб оплати при створенні групи / оголошення | У кабінеті немає картки | Модуль 11, крок 7 (додає власник кабінету) |
-| Нові інструменти не з'явились у Claude | Сервер не перевстановлено / застосунок не перезапущено | Крок 5 |
+| "No ads token configured" | No `META_ADS_TOKEN_*` / `META_SYSTEM_TOKEN_*` in the file | Steps 3-4 |
+| The account isn't in `meta_ads_list_accounts` | The system user isn't assigned to it | Step 2 |
+| `(#200) ... ads_management` or `ads_read` | The token was generated without ad permissions, or the app has no Marketing API use case | Step 1, then a new token (step 3) |
+| A payment method error when creating an ad set or ad | No card on the account | Module 11, step 7 (the account owner adds it) |
+| The new tools aren't in Claude | The server wasn't reinstalled or the app wasn't restarted | Step 5 |
 
-## Запиши в паспорт
-Які кабінети йдуть через цей конектор, ключ токена (`META_ADS_TOKEN_<КЛЮЧ>`), дата генерації, чи ввімкнено активацію.
+## Add to your setup record
+Which accounts use this connector, the token key (`META_ADS_TOKEN_<KEY>`), the date it was generated, whether activation is on.
 
-Перевірено: ще ні, на реальному кабінеті не прогнано.
+Tested: not yet, never run on a real ad account.

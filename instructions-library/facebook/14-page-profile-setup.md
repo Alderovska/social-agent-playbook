@@ -1,66 +1,66 @@
 ---
 module: 14-page-profile-setup
-status: перевірено на реальній сторінці (2026-12-04, сторінка нового формату)
-time: ~20 хв
-who: адмін сторінки (Claude у браузері клієнта + людина для пароля)
+status: tested on a real page (2026-12-04, new page format)
+time: ~20 min
+who: page admin (Claude in your browser, a person for the password)
 ---
 
-# 14. Оформлення сторінки Facebook з профілю Instagram
+# 14. Setting up a Facebook page from an Instagram profile
 
-## Навіщо
-Порожня сторінка Facebook отримує те саме обличчя, що й Instagram: фото, обкладинку, опис, категорії, посилання, кнопку дії і коротку адресу.
+## Why
+An empty Facebook page gets the same look as your Instagram: photo, cover, description, categories, links, a button and a short address.
 
-## Передумови
-- Сторінка і Instagram в одному портфоліо (модуль 11).
-- Claude має доступ до браузера клієнта, де людина вже увійшла у Facebook та Instagram.
-- Клієнт погодив список змін «було / стане» (модуль 03: без «так» нічого не міняємо).
+## Requirements
+- The page and Instagram are in one portfolio (module 11).
+- Claude can use your browser, where you are logged in to Facebook and Instagram.
+- You approved the list of changes "now / after" (module 03: nothing changes without a "yes").
 
-## Кроки
-1. Зібрати дані з Instagram: ім'я, біо, посилання, контакти (лише публічні), актуальні (highlights), аватарку, 2-3 фото для обкладинки.
-2. Зібрати, що зараз на сторінці (Інформація → Категорія / Інформація / Контактна інформація).
-3. Показати клієнту список «було → стане», дочекатися «так».
-4. Переключитися на сторінку: на сторінці кнопка «Перейти» (Switch). Перший раз з'являється вікно «Вітаємо на оновленій сторінці» → «Use Page».
-5. Фото профілю: клік на аватар → «Вибрати основну світлину» → «Завантажити світлину» → Зберегти.
-6. Обкладинка: «Додати обкладинку» → «Завантажити світлину» → посунути кадр → «Зберегти зміни». Видимий кадр на ПК приблизно 2,7:1, верх і низ обрізаються.
-7. «Редагувати» → вкладка Інформація:
-   - Про себе → Біографія (ліміт 255 символів у новому форматі сторінки, не 101).
-   - Категорія → до 3 категорій, перша показується під назвою.
-   - Контактна інформація → Соціальні мережі → Instagram + ім'я користувача.
-8. Кнопка дії: блок «Здоров'я сторінки» → «Додати кнопку дії» → «Надіслати повідомлення» → Зберегти.
-9. Коротка адреса: Налаштування → Налаштування сторінки → Ім'я → «Ім'я користувача». Лише букви, цифри, крапки. Facebook просить пароль власника, тому цей крок завершує людина.
+## Steps
+1. Collect from Instagram: name, bio, links, contacts (public ones only), highlights, avatar, 2-3 photos for the cover.
+2. Collect what the page has now (About → Category / Basic info / Contact info).
+3. Show the owner the "now → after" list and wait for "yes".
+4. Switch to the page: the Switch button on the page. The first time a welcome window appears → "Use Page".
+5. Profile photo: click the avatar → choose profile picture → upload → Save.
+6. Cover: Add cover photo → upload → adjust the frame → Save changes. On a computer the visible frame is about 2.7:1, the top and bottom are cropped.
+7. Edit → About tab:
+   - Bio (the limit is 255 characters in the new page format, not 101).
+   - Category → up to 3, the first one appears under the name.
+   - Contact info → Social links → Instagram + username.
+8. Button: the page health block → Add action button → Send message → Save.
+9. Short address: Settings → Page settings → Name → Username. Only letters, numbers and periods. Facebook asks for the owner's password, so a person finishes this step.
 
-## Перевірка «працює»
-Відкрити сторінку як відвідувач (переключитися назад на особистий профіль): видно фото, обкладинку, біо, категорію, кнопку «Повідомлення», посилання на Instagram; facebook.com/<username> відкривається.
+## Check
+Open the page as a visitor (switch back to your personal profile). You see the photo, cover, bio, category, message button and Instagram link, and facebook.com/<username> opens.
 
-## Що це дає Claude
-Claude може сам зібрати дані з Instagram, підготувати текст і зображення, внести зміни у браузері після погодження.
+## What this gives Claude
+Claude can collect the details from Instagram, prepare the text and images, and make the changes in the browser after you approve them.
 
-## Безпека і обмеження
-- Зміна фото профілю й обкладинки автоматично створює допис у стрічці сторінки («оновлює обкладинку»). Те саме робить зміна фото профілю («оновлює свою основну світлину»). Попередити клієнта заздалегідь. Кнопки «Видалити» в меню такого допису немає: є «Приховати зі сторінки» (три крапки на дописі), обкладинка при цьому лишається, приховання можна скасувати. Робити лише після окремого погодження.
-- Перейменування сторінки: окреме погодження, Facebook перевіряє і обмежує частоту.
-- Пароль, коди 2FA вводить тільки людина.
-- Graph API для цих полів не перевірявся. Надійний шлях: браузер.
+## Safety and limits
+- Changing the profile photo or cover automatically creates a post on the page. Tell the owner beforehand. Such a post has no Delete option, only "Hide from Page" (three dots). The cover stays, and hiding can be undone. Do it only after separate approval.
+- Renaming the page needs separate approval. Facebook reviews it and limits how often you can do it.
+- Only a person types the password and 2FA codes.
+- We didn't test the Graph API for these fields. The browser is the reliable way.
 
-## Технічні нотатки для Claude
-- Сторінка нового формату відкривається як profile.php?id=<profile id>, цей id відрізняється від Page ID у Graph API.
-- Як передати картинку з Instagram у форму Facebook без завантаження файлу: у вкладці Instagram намалювати зображення на весь екран (canvas з fetch картинки), зробити скриншот і завантажити його у file input Facebook. window.name між сайтами не передається.
-- Поле username: автозаповнення Chrome підставляє чужі значення, перевіряти поле перед збереженням.
+## Technical notes for Claude
+- A new-format page opens as profile.php?id=<profile id>. That ID is different from the Page ID in the Graph API.
+- To move an image from Instagram to a Facebook form without downloading a file: draw it full screen in the Instagram tab (a canvas from the fetched image), take a screenshot and upload that to Facebook's file input. window.name isn't passed between sites.
+- Username field: Chrome's autofill inserts unrelated values. Check the field before saving.
 
-## Перенесення зі старої сторінки на нову
-- Спершу перевірити стару сторінку очима адміністратора (Switch → Редагувати → Інформація): часто там майже нічого немає, і краще брати дані з Instagram.
-- Застарілі категорії (наприклад «Здоров'я/Краса») не вибираються на новій сторінці; найближча сучасна: «Краса, косметика та догляд за тілом».
-- Перша категорія у списку показується під назвою: щоб змінити порядок, прибрати стару, додати нову, повернути стару.
-- Посилання на сайт або Telegram: Інформація → Посилання (опис + URL). Instagram: Контактна інформація → Соціальні мережі.
-- Відгуки: Інформація → Оцінки та відгуки → «Дозволити відгуки».
-- Після збереження посилання Facebook пропонує «Опублікувати» допис про зміну: не натискати.
-- Символ «/» поза полем вводу відкриває вікно про гарячі клавіші: вибрати «Не вимикати».
+## Moving from an old page to a new one
+- First look at the old page as an admin (Switch → Edit → About). Often there's almost nothing there, and Instagram is a better source.
+- Retired categories (such as "Health/Beauty") can't be chosen on a new page. The closest current one is "Beauty, cosmetic & personal care".
+- The first category appears under the name. To change the order, remove the old one, add the new one, then add the old one back.
+- Website or Telegram link: About → Links (description + URL). Instagram: Contact info → Social links.
+- Reviews: About → Ratings and reviews → allow reviews.
+- After you save a link, Facebook offers to publish a post about it. Don't click.
+- Typing "/" outside a text field opens a window about keyboard shortcuts. Choose not to turn them on.
 
-## Типові помилки
-| Симптом | Причина | Що робити |
+## Common errors
+| Symptom | Cause | What to do |
 |---|---|---|
-| «Це ім'я користувача вже використовується» | зайнято (часто особистим профілем) | запропонувати варіант з крапкою в іншому порядку |
-| Після «Зберегти» username вікно «Confirm your password» | захист Facebook | людина вводить пароль сама |
-| В адмін-вигляді не видно кнопки дії | адмін бачить «Редагувати» | перевіряти з особистого профілю |
+| The username is already taken | Often by your own personal profile | Suggest a version with a period or another order |
+| "Confirm your password" after saving the username | Facebook's protection | The person types the password |
+| The button isn't visible in the admin view | Admins see "Edit" instead | Check from a personal profile |
 
-## Запиши в паспорт
-Username сторінки, profile id сторінки нового формату, дата оформлення.
+## Add to your setup record
+Page username, profile ID of the new-format page, date.

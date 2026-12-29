@@ -1,53 +1,53 @@
 ---
 module: 11-asset-linking
-status: перевірено на реальному сетапі 2026-12-09
-time: ~20–40 хв
-who: адміністратор портфоліо
+status: tested on a real setup 2026-12-09
+time: ~20-40 min
+who: portfolio admin
 ---
 
-# 11. Зв'язка активів
+# 11. Linking assets
 
-## Навіщо
-Claude працює з ланцюжком: сторінка ↔ Instagram ↔ рекламний кабінет ↔ датасет ↔ каталог. Усі ланки мають належати одному портфоліо (або бути додані в нього як партнерські) і бути зв'язані між собою.
+## Why
+Claude works with a chain: page ↔ Instagram ↔ ad account ↔ dataset ↔ catalog. All the links must belong to one portfolio (or be added to it as partner assets) and be connected to each other.
 
-## Передумови
-- Модуль 10 пройдено.
-- Адміністраторський доступ до кожного активу.
+## Requirements
+- Module 10 is done.
+- Admin access to every asset.
 
-## Кроки
-### Сторінка Facebook
-1. Business Settings → Accounts → **Pages** → Add → «Add a Page» (якщо ви власник) або «Request access» (якщо сторінка належить іншому портфоліо).
-2. Якщо сторінка в іншому портфоліо, і її треба перенести (наприклад, між двома своїми портфоліо): у новому портфоліо «Сторінки» → «Додати» → наявна сторінка, поставте прапорець умов і, якщо до сторінки підключений Instagram, увійдіть в Instagram (це робить власник). Перевірено 12.2026: сторінка з Instagram переїхала разом, зв'язка сторінка ↔ Instagram збереглась, токени сторінки і автопостинг працювали без змін.
-   - Після перенесення Instagram у новому портфоліо може показувати «Потрібно ввійти»: власник один раз входить в Instagram.
-   - Якщо щось не переноситься, запасний шлях: власник вилучає сторінку зі старого портфоліо, потім додаєте її в нове.
+## Steps
+### Facebook page
+1. Business Settings → Accounts → **Pages** → Add → "Add a Page" if you own it, or "Request access" if it belongs to another portfolio.
+2. To move a page from another portfolio, for example between two of your own: in the new portfolio open Pages → Add → existing page, accept the terms and, if the page has a linked Instagram, log in to Instagram (the owner does this). Tested 12.2026: the page and Instagram moved together, stayed linked, and the page tokens and calendar posting kept working.
+   - After the move, Instagram may show that a login is needed in the new portfolio. The owner logs in once.
+   - If something won't move, the owner removes the page from the old portfolio and then adds it to the new one.
 
 ### Instagram
-3. Акаунт Instagram має бути **професійним** (бізнес або автор): Instagram → Налаштування → Тип акаунта.
-4. Business Settings → Accounts → **Instagram accounts** → Add → вхід в Instagram (вводить власник акаунта сам).
-5. Прив'яжіть Instagram до сторінки: Pages → сторінка → Connected assets (або в налаштуваннях сторінки: Linked accounts → Instagram). Має бути видно «1 asset is connected to this Facebook Page».
+3. The Instagram account must be **professional** (business or creator): Instagram → Settings → Account type.
+4. Business Settings → Accounts → **Instagram accounts** → Add → log in to Instagram (the account owner types the password).
+5. Link Instagram to the page: Pages → your page → Connected assets (or in the page settings: Linked accounts → Instagram). You should see "1 asset is connected to this Facebook Page".
 
-### Рекламний кабінет
-6. Accounts → **Ad accounts** → Add → додайте наявний або створіть новий. Перевірте валюту і часовий пояс (потім не змінюються).
-7. У кабінеті додайте спосіб оплати (Billing & payments).
+### Ad account
+6. Accounts → **Ad accounts** → Add → add an existing one or create a new one. Check the currency and time zone, they can't be changed later.
+7. Add a payment method (Billing & payments).
 
-### Датасет і каталог (якщо потрібні)
-8. Data sources → **Datasets** → Add, назвіть за конвенцією «Компанія — сайт». Підключіть до рекламного кабінету (Connected assets).
-9. Data sources → **Catalogs** → Add, підключіть датасет і кабінет.
+### Dataset and catalog (if you need them)
+8. Data sources → **Datasets** → Add. Name it "Company - site". Connect it to the ad account (Connected assets).
+9. Data sources → **Catalogs** → Add, then connect the dataset and the ad account.
 
-### Права людей на активи
-10. Для кожного активу: Assign people → людині, яка підключатиме Claude, дайте **Full control / Manage**.
+### People's permissions
+10. For each asset: Assign people → give **Full control / Manage** to the person who will connect Claude.
 
-## Перевірка «працює»
-- Claude через конектор органіки (`meta_list_accounts`) бачить кожну сторінку разом з її Instagram (ID збігаються з паспортом).
-- Pages → сторінка → Connected assets показує Instagram, кабінет, датасет.
-- Людина з модуля 20 бачить усі активи у своєму списку з повними правами.
+## Check
+- Through the posts connector (`meta_list_accounts`) Claude sees each page with its Instagram, and the IDs match your setup record.
+- Pages → your page → Connected assets shows Instagram, the ad account and the dataset.
+- The person from module 20 sees all the assets with full permissions.
 
-## Типові помилки
-| Симптом | Причина | Що робити |
+## Common errors
+| Symptom | Cause | What to do |
 |---|---|---|
-| Сторінку не можна додати | Вона в іншому портфоліо | Request access або перенесення (крок 2) |
-| Instagram не прив'язується | Особистий тип акаунта | Перемкнути на професійний |
-| Після перенесення Instagram «Потрібно ввійти» або зник | Портфоліо ще не має входу в цей Instagram | Власник входить в Instagram (крок 4), за потреби підключає знову (крок 5) |
+| The page can't be added | It's in another portfolio | Request access or move it (step 2) |
+| Instagram won't link | It's a personal account | Switch it to professional |
+| After a move Instagram asks for a login or disappears | The portfolio isn't logged in to that Instagram yet | The owner logs in (step 4) and links it again if needed (step 5) |
 
-## Запиши в паспорт
-ID сторінки, Instagram, кабінету, датасету, каталогу.
+## Add to your setup record
+IDs of the page, Instagram, ad account, dataset and catalog.

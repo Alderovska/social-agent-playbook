@@ -1,72 +1,55 @@
 ---
 module: 33-analytics-import
-status: експорт і перенесення в Notion пройдено один раз вручну (2026-12-29, період 7 днів); вибір 365 днів і щомісячний запуск ще не перевірено
-time: ~15 хв перший раз
-who: власник профілю + агент
+status: export and import into Notion done once by hand (2026-12-29, a 7-day period); the 365-day range and the monthly run are not tested
+time: ~15 min the first time
+who: profile owner + agent
 ---
 
-# 33. Аналітика: експорт із LinkedIn у Notion
+# 33. Analytics: from LinkedIn's export to Notion
 
-## Навіщо
-API не віддає статистику особистого профілю (модуль 62). Але LinkedIn дає
-власнику завантажити її файлом у кабінеті. Агент читає цей файл і заповнює
-борд, цифри вручну вписувати не треба.
+## Why
+The API doesn't return analytics for personal profiles (module 62), but LinkedIn lets you download them as a file. The agent reads the file and fills in the board, so you don't type any numbers.
 
-## Передумови
-- Борд із модуля 22.
-- Для ручного варіанта більше нічого.
-- Для автоматичного: Claude in Chrome, вхід у LinkedIn у цьому Chrome,
-  застосунок Claude на комп'ютері й дозвіл на папку Downloads. Комп'ютер має
-  бути ввімкнений під час запуску.
+## Requirements
+- The board from module 22.
+- For the manual route, nothing else.
+- For the automatic route: Claude in Chrome, a LinkedIn login in that Chrome, the Claude app on your computer and access to the Downloads folder. The computer has to be on when the task runs.
 
-## Кроки
-1. Відкрийте `https://www.linkedin.com/analytics/creator/content/`.
-2. Виберіть період і **застосуйте вибір**. Переконайтеся, що кнопка показує
-   новий період, а не «7 days».
-3. **Export** → **Confirm**. Завантажиться
-   `AggregateAnalytics_<ім'я>_<початок>_<кінець>.xlsx`.
-4. Перевірте дати в назві файлу.
-5. Перетягніть файл у чат: «Онови борд за модулем linkedin/33».
+## Steps
+1. Open `https://www.linkedin.com/analytics/creator/content/`.
+2. Choose a period and **apply it**. Make sure the button shows the new period and not "7 days".
+3. **Export** → **Confirm**. You get `AggregateAnalytics_<name>_<start>_<end>.xlsx`.
+4. Check the dates in the file name.
+5. Drop the file into the chat: "Update the board using module linkedin/33."
 
-## Як агенту читати файл
-| Аркуш | Що там |
+## How the agent reads the file
+| Sheet | Contents |
 |---|---|
-| DISCOVERY | Період, покази, охоплення |
-| ENGAGEMENT | Покази й залучення по днях |
-| TOP POSTS | Дві **незалежні** таблиці поруч: ліва за залученнями, права за показами. Рядки не збігаються, об'єднувати за Post URL |
-| FOLLOWERS | Приріст підписників |
-| DEMOGRAPHICS | Посади, галузі, міста, компанії |
+| DISCOVERY | Period, impressions, members reached |
+| ENGAGEMENT | Impressions and engagements by day |
+| TOP POSTS | Two **independent** tables side by side: engagements on the left, impressions on the right. The rows don't match, join them by Post URL |
+| FOLLOWERS | New followers |
+| DEMOGRAPHICS | Job titles, industries, cities, companies |
 
-- Дати у форматі місяць/день/рік, числа збережено як текст.
-- Картку шукати за властивістю «Посилання». Є: оновити «Перегляди»,
-  «Залучення», «Період цифр». Немає: створити.
-- Немає значення в таблиці залучень: лишити порожнім, не ставити нуль.
-- Цифри стосуються **лише періоду файлу**. Старий пост у тижневому експорті
-  матиме 1-3 перегляди, і це не весь його результат. Порівнювати можна тільки
-  рядки з однаковим «Період цифр».
+- Dates are month/day/year, and numbers are stored as text.
+- Find the card by its "Post link". If it exists, update "Views", "Engagements" and "Stats period". If not, create it.
+- If a post is missing from the engagement table, leave the field empty. Don't write zero.
+- The numbers cover **only the file's period**. In a weekly export an old post may show 1-3 views, and that's not its lifetime total. Compare only rows with the same "Stats period".
 
-## Щомісячний запуск
-Агент може створити заплановану задачу, яка робить кроки 1-5 через ваш
-Chrome. У її тексті обов'язково: перевірити період до Export, звірити дати у
-файлі, при розбіжності нічого не записувати; пароль не вводити; якщо
-LinkedIn розлогінило, зупинитись і повідомити. Папку Downloads дозвольте на
-сторінці задачі в застосунку Claude.
+## Monthly run
+The agent can create a scheduled task that does steps 1-5 in your Chrome. The task text must tell it to check the period before Export, compare the dates in the file, write nothing if they don't match, never type a password, and stop and tell you if LinkedIn has logged you out. Allow the Downloads folder on the task's page in the Claude app.
 
-## Що робити з цифрами
-Раз на місяць: які пости найсильніші й що між ними спільного, чи збігаються
-частки категорій із планом, чи відповідає демографія вашим аудиторіям. За
-висновками змініть пріоритети в ядрі (модуль 22). Коли постів мало, висновків
-не робіть.
+## What to do with the numbers
+Once a month, look at which posts did best and what they share, whether your content mix matches the plan, and whether the demographics match your audiences. Then change the priorities of your topics (module 22). With only a few posts, don't draw conclusions yet.
 
-## Перевірка «працює»
-Три випадкові картки збігаються з файлом, «Період цифр» дорівнює датам у
-назві файлу.
+## Check
+Pick three cards. Their numbers match the file, and "Stats period" matches the dates in the file name.
 
-## Типові помилки
-| Помилка | Причина | Що робити |
+## Common errors
+| Error | Cause | What to do |
 |---|---|---|
-| Файл за 7 днів, хоча вибрали 365 (**сталося 29.12.2026**) | Вибір періоду не застосовано | Повторіть крок 2 і звірте кнопку перед Export |
-| Агент не бачить файл | Немає дозволу на Downloads | Дозвольте в застосунку на комп'ютері або перетягніть файл у чат |
+| The file covers 7 days although you chose 365 (**happened 2026-12-29**) | The period wasn't applied | Repeat step 2 and check the button before Export |
+| The agent can't see the file | No access to Downloads | Allow it in the app on your computer, or drop the file into the chat |
 
-## Запиши в паспорт
-Дату останнього експорту, його період, назву задачі.
+## Add to your setup record
+Date of the last export, its period, the task's name.

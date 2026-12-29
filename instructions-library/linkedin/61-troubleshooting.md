@@ -1,26 +1,23 @@
 ---
 module: 61-troubleshooting
-status: чернетка
-time: за потреби
-who: власник профілю / агент
+status: draft
+time: as needed
+who: profile owner / agent
 ---
 
-# 61. Траблшутинг підключень LinkedIn
+# 61. LinkedIn troubleshooting
 
-| Симптом | Ймовірна причина | Що робити |
+| Symptom | Likely cause | What to do |
 |---|---|---|
-| `linkedin_whoami` → 401 | токен прострочений, невірний, або файл токенів не той | модуль 11 (новий токен), перевірте `LINKEDIN_TOKENS_FILE` |
-| `linkedin_whoami` → 403 | застосунку не вистачає продукту "Sign In with LinkedIn using OpenID Connect" | модуль 10, вкладка Products |
-| `linkedin_create_post` → 403 | немає продукту "Share on LinkedIn", або токен отримано без scope `w_member_social` | модуль 10, потім заново модуль 11 |
-| `linkedin_get_post` → 403 `partnerApiPostsExternal` | LinkedIn не дає читати пости self-serve застосунку | Це не поломка: перевірте пост на профілі (модуль 62) |
-| `linkedin_create_post` → 422 | тіло запиту не відповідає поточній схемі Posts API | покажіть точний текст помилки; перевірте `LINKEDIN_API_VERSION` в файлі токенів — можливо, LinkedIn змінив версію (модуль 62) |
-| `linkedin_check_connection` → помилка «client_id/client_secret required» | `LINKEDIN_CLIENT_ID_*`/`LINKEDIN_CLIENT_SECRET_*` відсутні у файлі токенів | додайте їх (мали записатись автоматично в модулі 11; якщо ні, впишіть вручну з паспорта) |
-| `get_token.py` зависає на «Не дочекались відповіді» | redirect URI в LinkedIn не збігається з переданим, або браузер не повернув запит | звірте модуль 10, спробуйте інший `--redirect-uri`/порт |
-| selftest: помилка з'єднання до `api.linkedin.com` | мережа заблокована (фаєрвол, VPN) | перевірте доступ до `https://api.linkedin.com` і `https://www.linkedin.com` зі свого комп'ютера |
-| Пост опублікувався, але без картинки/посилання | `image`/`article_url` не передали в `linkedin_create_post`, або `linkedin_upload_image` не викликали заздалегідь | модуль 20, двокроковий процес для картинок |
-| `linkedin_create_post` → HTTP 426 «Requested version ... is not active» | `LINKEDIN_API_VERSION` у файлі токенів застаріла — LinkedIn зняв її з підтримки (**реально сталось 29.12.2026**: типовий `202411` у коді давно прострочений) | 1) Онови `LINKEDIN_API_VERSION` у файлі токенів на свіжу дату (модуль 62, формат `YYYYMM`). 2) **Обов'язково повністю перезапусти Claude desktop** — конектор завантажує конфіг один раз при старті процесу й тримає в пам'яті, тож сама лише правка файлу без перезапуску нічого не змінить і помилка повториться. |
+| `linkedin_whoami` → 401 | The token expired, is wrong, or comes from another file | Module 11 (new token), check `LINKEDIN_TOKENS_FILE` |
+| `linkedin_whoami` → 403 | The app lacks "Sign In with LinkedIn using OpenID Connect" | Module 10, Products tab |
+| `linkedin_create_post` → 403 | "Share on LinkedIn" is missing, or the token has no `w_member_social` scope | Module 10, then module 11 again |
+| `linkedin_get_post` → 403 `partnerApiPostsExternal` | LinkedIn doesn't let self-serve apps read posts | Nothing is broken. Look at the post on your profile (module 62) |
+| `linkedin_create_post` → 422 | The request doesn't match the current Posts API | Show the exact error and check `LINKEDIN_API_VERSION` in the token file (module 62) |
+| `linkedin_check_connection` → "client_id/client_secret required" | `LINKEDIN_CLIENT_ID_*` or `LINKEDIN_CLIENT_SECRET_*` is missing from the token file | Run `get_token.py` again (module 11), it writes both |
+| `get_token.py` ends with "No response from LinkedIn" | The redirect URI doesn't match, or the browser never came back | Compare with module 10, try another `--redirect-uri` port |
+| selftest can't reach `api.linkedin.com` | A firewall or VPN blocks it | Check that `https://api.linkedin.com` and `https://www.linkedin.com` open on your computer |
+| The post went out without its image or link | `image` or `article_url` wasn't passed, or `linkedin_upload_image` wasn't called first | Module 20, the two-step image process |
+| `linkedin_create_post` → HTTP 426 "Requested version ... is not active" | LinkedIn retired the version in `LINKEDIN_API_VERSION` (**happened 2026-12-29** with the old default `202411`) | 1) Set a current `LINKEDIN_API_VERSION` in the token file (module 62, format `YYYYMM`). 2) **Quit the Claude app completely and reopen it.** The connector reads its settings once at startup, so editing the file alone changes nothing |
 
-Якщо причину не знайдено, опишіть людині точний текст помилки (без токена)
-і яку дію ви саме виконували, і запропонуйте звернутись до підтримки
-LinkedIn Developer через developers.linkedin.com (сторінку статусу API
-окремо не перевіряли — не вгадуйте її адресу).
+If you can't find the cause, tell the person the exact error (without the token) and what you were doing. LinkedIn Developer support is reachable through developers.linkedin.com. We haven't checked the address of an API status page, so don't guess it.

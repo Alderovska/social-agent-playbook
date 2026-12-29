@@ -1,6 +1,5 @@
 {
   "_about": "Pre-publish recommendations based on Meta rules (checked 2026-12-04). Warnings only, they never block publishing. Edit freely: add phrases, change limits. Sources are listed in rules/monetization-checklist.md.",
-
   "limits": {
     "ig_caption_max_chars": 2200,
     "ig_hashtags_recommended_max": 5,
@@ -16,54 +15,52 @@
     "image_min_width": 1080,
     "ig_image_max_mb": 8
   },
-
   "phrase_checks": [
     {
       "id": "engagement_bait_comment",
-      "title": "Engagement bait: прохання коментувати заради охоплення",
-      "why": "Meta знижує охоплення постів, які прямо просять коментарів (comment baiting) і може обмежити монетизацію. Щире запитання до читачів - нормально, погано, коли коментар просять заради охоплення.",
-      "phrases": ["напишіть \"так\"", "напишіть «так»", "пишіть так", "напиши так", "напишіть +", "поставте +", "став +", "плюс у коментарях", "+ в коментарях", "напишіть у коментарях", "пишіть у коментарях", "коментуйте якщо", "comment yes", "type yes", "comment below if"]
+      "title": "Engagement bait: asking for comments to get reach",
+      "why": "Meta cuts the reach of posts that openly ask for comments (comment baiting) and may limit monetization. An honest question to readers is fine. Asking for a comment only for reach isn't.",
+      "phrases": ["напишіть \"так\"", "напишіть «так»", "пишіть так", "напиши так", "напишіть +", "поставте +", "став +", "плюс у коментарях", "+ в коментарях", "напишіть у коментарях", "пишіть у коментарях", "коментуйте якщо", "comment yes", "type yes", "comment below if", "comment \"yes\"", "drop a comment", "leave a + in the comments"]
     },
     {
       "id": "engagement_bait_react",
-      "title": "Engagement bait: прохання лайкнути/реагувати",
-      "why": "React baiting і vote baiting (\"лайк якщо...\", \"❤️ = так, 😮 = ні\") Meta прямо називає приманкою і знижує в стрічці.",
-      "phrases": ["лайкни", "лайкніть", "постав лайк", "поставте лайк", "лайк якщо", "тисни лайк", "like if", "like this if", "react with", "голосуйте реакцією", "❤️ якщо", "= так", "= ні"]
+      "title": "Engagement bait: asking for likes or reactions",
+      "why": "Meta calls react baiting and vote baiting (\"like if...\", \"❤️ = yes, 😮 = no\") bait and lowers such posts in the feed.",
+      "phrases": ["лайкни", "лайкніть", "постав лайк", "поставте лайк", "лайк якщо", "тисни лайк", "like if", "like this if", "react with", "голосуйте реакцією", "❤️ якщо", "= так", "= ні", "smash like", "hit like", "vote with a reaction", "❤️ if", "= yes", "= no"]
     },
     {
       "id": "engagement_bait_share_tag",
-      "title": "Engagement bait: прохання поширити або позначити друзів",
-      "why": "Share baiting і tag baiting (\"поширте\", \"позначте друга\") знижуються Meta так само, як прохання лайкнути.",
-      "phrases": ["поширте", "поділіться з друзями", "репост якщо", "зробіть репост", "відмітьте друга", "позначте друга", "відміть подругу", "тегніть", "share if", "share this with", "tag a friend", "tag someone"]
+      "title": "Engagement bait: asking to share or tag friends",
+      "why": "Meta lowers share baiting and tag baiting (\"share this\", \"tag a friend\") just like asking for likes.",
+      "phrases": ["поширте", "поділіться з друзями", "репост якщо", "зробіть репост", "відмітьте друга", "позначте друга", "відміть подругу", "тегніть", "share if", "share this with", "tag a friend", "tag someone", "repost if", "share with your friends"]
     },
     {
       "id": "clickbait",
-      "title": "Клікбейт або сенсаційність",
-      "why": "Заголовки, що приховують суть або перебільшують (\"ви не повірите\", \"шок\"), Meta відносить до низькоякісного контенту, який отримує менше показів.",
-      "phrases": ["ви не повірите", "шок!", "шок:", "шокуюч", "такого ви ще не бачили", "те, що сталося далі", "що сталося далі", "дочитайте до кінця", "you won't believe", "what happened next", "shocking"]
+      "title": "Clickbait or sensationalism",
+      "why": "Headlines that hide the point or exaggerate (\"you won't believe\", \"shocking\") count as low-quality content and get fewer impressions.",
+      "phrases": ["ви не повірите", "шок!", "шок:", "шокуюч", "такого ви ще не бачили", "те, що сталося далі", "що сталося далі", "дочитайте до кінця", "you won't believe", "what happened next", "shocking", "wait for the end", "read to the end"]
     },
     {
       "id": "giveaway_bait",
-      "title": "Розіграш з умовами «лайк + репост + відмітка»",
-      "why": "Розіграші дозволені, але умови «щоб взяти участь, поставте лайк/зробіть репост/позначте друзів» Meta вважає приманкою; на Facebook не можна вимагати поширення як умову участі.",
-      "phrases": ["умови розіграшу", "для участі", "щоб взяти участь", "giveaway"]
+      "title": "Giveaway that requires like + share + tag",
+      "why": "Giveaways are allowed, but Meta treats \"like, share or tag friends to enter\" as bait. On Facebook you can't require sharing to enter.",
+      "phrases": ["умови розіграшу", "для участі", "щоб взяти участь", "giveaway", "enter to win", "giveaway rules"]
     },
     {
       "id": "off_platform_money",
-      "title": "Збори коштів, реферальні чи «швидкий заробіток»",
-      "why": "Обіцянки легких грошей, MLM і реферальні схеми порушують Partner Monetization Policies; збори коштів краще робити через інструменти Meta.",
-      "phrases": ["швидкий заробіток", "легкі гроші", "пасивний дохід без", "заробіток без вкладень", "реферальн", "easy money", "get rich"]
+      "title": "Fundraising, referrals or quick money",
+      "why": "Promises of easy money, MLM and referral schemes break the Partner Monetization Policies. For fundraising, use Meta's own tools.",
+      "phrases": ["швидкий заробіток", "легкі гроші", "пасивний дохід без", "заробіток без вкладень", "реферальн", "easy money", "get rich", "quick money", "referral link", "passive income without"]
     }
   ],
-
   "manual_checklist": [
-    "Фото/відео ваше власне або ви суттєво його змінили (не репост чужого, не дубль вашого старого поста).",
-    "На картинці немає водяних знаків інших платформ (TikTok, CapCut тощо) і рамок.",
-    "Текст стосується того, що на фото (без «невідповідних» підписів заради охоплення).",
-    "Немає чужої музики, логотипів, брендів без права на використання.",
-    "Немає реклами регульованих товарів (алкоголь, тютюн, вейпи, ліки, ставки) і обіцянок швидкого заробітку.",
-    "Немає відвертого, шокуючого чи насильницького контенту (не потрапить у рекомендації).",
-    "Брендована співпраця позначена через інструмент «Paid partnership», а не лише хештегом.",
-    "Якщо картинка згенерована ШІ і виглядає фотореалістично, позначте це (мітка AI info)."
+    "The photo or video is your own, or you changed it substantially (not a repost, not a duplicate of your old post).",
+    "No watermarks from other platforms (TikTok, CapCut and others) and no borders.",
+    "The text is about what's in the photo (no unrelated captions for reach).",
+    "No music, logos or brands you don't have the right to use.",
+    "No ads for regulated goods (alcohol, tobacco, vapes, medicine, betting) and no promises of quick money.",
+    "No explicit, shocking or violent content (it won't be recommended).",
+    "A brand collaboration is marked with the \"Paid partnership\" tool, not only a hashtag.",
+    "If the image is AI-generated and looks photorealistic, label it (AI info)."
   ]
 }

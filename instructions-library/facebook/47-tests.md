@@ -1,23 +1,23 @@
 ---
 module: 47-tests
-status: читання перевірено 2026-12-04
-who: менеджер з реклами
+status: reading tested 2026-12-04
+who: whoever runs the ads
 ---
 
-# 47. Тести
+# 47. Tests
 
-## Навіщо
-A/B-тести і тести приросту (lift).
+## Why
+A/B tests and lift tests.
 
-## Передумови
-- Модуль 20: Meta Ads MCP підключено в Claude, у потрібного кабінету `is_ads_mcp_enabled: true` (запит «Покажи мої рекламні кабінети»).
-- Правила модуля 03: усе нове створюється як чернетка в Ads Manager; публікація (вона одразу запускає показ), бюджет і видалення лише після вашого «так».
+## Requirements
+- Module 20: the Meta Ads MCP is connected in Claude, and your account has `is_ads_mcp_enabled: true` (ask "Show my ad accounts").
+- The rules from module 03: everything new is created as a draft in Ads Manager. Publishing (it starts delivery at once), budgets and deleting need your "yes".
 
-## Інструменти
+## Tools
 `ads_experiment_list_tests`, `ads_experiment_check_eligibility`, `ads_experiment_abtest_create_test`, `ads_experiment_lift_create_test`.
 
-## Перевірка
-`ads_experiment_list_tests` працює. Створення тестів не перевірено.
+## Check
+`ads_experiment_list_tests` works. Creating tests wasn't tested.
 
-## Правило
-Якщо є активний тест, Claude не змінює бюджет, таргетинг і креативи в ньому без окремого «так».
+## Rule
+While a test is running, Claude doesn't change its budget, targeting or creatives without a separate "yes".

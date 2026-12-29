@@ -1,35 +1,35 @@
 ---
 name: fb-reels-script
-description: Сценарій і розкадровка коротких вертикальних відео (Reels, Stories, рекламне відео 9:16) для Facebook та Instagram - хук, сцени, текст на екрані, озвучка, промпти для AI-генерації кадрів. Використовуй, коли просять "сценарій для рілс", "відео для реклами", "розкадровка", "UGC сценарій", "розбери це відео".
+description: Script and storyboard for short vertical videos (Reels, Stories, 9:16 video ads) for Facebook and Instagram - hook, scenes, on-screen text, voice-over, prompts for AI-generated shots. Use when asked for a "Reels script", "video for an ad", "storyboard", "UGC script".
 ---
 
-# Сценарій короткого відео
+# Short video script
 
-## Режими
-1. **Новий сценарій** за брифом (`fb-creative-brief`) або за кутом, який дала людина.
-2. **За референсом**: якщо людина дає чуже відео, спершу зроби розбір навичкою `fb-reference-video` (таблиця кадрів, хук, темп, Motion.md). Сценарій пиши на основі цього розбору своїми словами й своїми сценами: чужий сценарій, текст і візуал не копіюй.
+## Modes
+1. **New script** from a brief (`fb-creative-brief`) or from an angle the person gave.
+2. **From a reference**: if the person gives someone else's video, first break it down with `fb-reference-video` (shot table, hook, pace, Motion.md). Write the script from that breakdown in your own words and with your own scenes. Don't copy the original's script, text or visuals.
 
-## Структура (15-30 секунд)
-| Секунди | Блок | Що відбувається |
+## Structure (15-30 seconds)
+| Seconds | Block | What happens |
 |---|---|---|
-| 0-3 | Хук | Візуальна дія + текст на екрані. Зрозуміло без звуку |
-| 3-8 | Проблема або інтрига | Чому це важливо глядачу |
-| 8-20 | Рішення / демонстрація | Продукт у дії, деталі, доказ |
-| 20-27 | Доказ | Відгук, цифра, результат (лише реальні) |
-| 27-30 | Заклик | Одна дія. Логотип або назва бренду |
+| 0-3 | Hook | A visual action + on-screen text. Clear without sound |
+| 3-8 | Problem or intrigue | Why the viewer should care |
+| 8-20 | Solution / demo | The product in action, details, proof |
+| 20-27 | Proof | A review, a number, a result (real ones only) |
+| 27-30 | Call to action | One action. Logo or brand name |
 
-## Формати на вибір
-- **UGC**: людина говорить у камеру, як другові. Пиши живу мову, з паузами.
-- **Демонстрація**: руки й продукт, без обличчя. Підходить, коли немає актора.
-- **Текстове відео**: фото або фон + великі титри. Найдешевше у виробництві.
-- **Анімація / AI-відео**: сцени генеруються сервісом. Для кожної сцени пиши окремий промпт.
+## Formats
+- **UGC**: a person talks to the camera as to a friend. Write natural speech with pauses.
+- **Demo**: hands and the product, no face. Good when there's no actor.
+- **Text video**: a photo or background + large titles. The cheapest to make.
+- **Animation / AI video**: a service generates the scenes. Write a separate prompt for each.
 
-## Видача
-Таблиця по сценах: № | секунди | кадр (що видно) | текст на екрані | озвучка / репліка | звук | примітка для монтажу.
-Плюс:
-- 3 альтернативні хуки для A/B тесту.
-- Підпис до Reels (за чек-листом монетизації з модуля 52: без закликів «лайкни/постав плюс», без клікбейту, 3-5 хештегів).
-- Для AI-відео: промпт на кожну сцену англійською (об'єкт, дія, камера, світло, стиль, 9:16, тривалість). Не описуй реальних людей без їхньої згоди й не використовуй чужих персонажів чи брендів.
+## Output
+A scene table: # | seconds | shot (what we see) | on-screen text | voice-over / line | sound | editing note.
+Plus:
+- 3 alternative hooks for an A/B test.
+- A Reels caption (following the monetization checklist from module 52: no "smash like" or "comment yes", no clickbait, 3-5 hashtags).
+- For AI video: a prompt for each scene in English (subject, action, camera, light, style, 9:16, length). Don't describe real people without their consent, and don't use other people's characters or brands.
 
-## Чого навичка не робить
-Рендер відео й озвучку робить окремий сервіс (генератор відео, синтез голосу) за вибором агенції, з оплатою там. Готове відео публікує конектор органіки (модуль 30) або йде в кампанію через `fb-campaign-draft`, в обох випадках після «так» людини.
+## What this skill doesn't do
+Rendering video and voice-over is done by a separate service of your choice and paid for there. The posts connector publishes the finished video (module 30), or it goes into a campaign through `fb-campaign-draft`, in both cases after a person's "yes".

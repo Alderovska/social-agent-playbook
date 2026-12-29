@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Пакує кожну навичку з папки skills/ в окремий ZIP для Claude → Customize → Skills → Upload.
-# Запуск з кореня репозиторію: bash skills/build-zips.sh
+# Packs each skill in skills/ into its own ZIP for Claude → Customize → Skills → Upload.
+# Run from the repository root: bash skills/build-zips.sh
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 out="$root/dist/skills"

@@ -1,20 +1,20 @@
 ---
 module: 45-datasets
-status: читання перевірено 12.2026 (порожній список)
-who: менеджер з реклами
+status: reading tested 12.2026 (empty list)
+who: whoever runs the ads
 ---
 
-# 45. Датасети (піксель) і події
+# 45. Datasets (pixel) and events
 
-## Навіщо
-Піксель і Conversions API: створення, якість подій, кастомні конверсії.
+## Why
+The pixel and Conversions API: creation, event quality, custom conversions.
 
-## Передумови
-- Модуль 20: Meta Ads MCP підключено в Claude, у потрібного кабінету `is_ads_mcp_enabled: true` (запит «Покажи мої рекламні кабінети»).
-- Правила модуля 03: усе нове створюється як чернетка в Ads Manager; публікація (вона одразу запускає показ), бюджет і видалення лише після вашого «так».
+## Requirements
+- Module 20: the Meta Ads MCP is connected in Claude, and your account has `is_ads_mcp_enabled: true` (ask "Show my ad accounts").
+- The rules from module 03: everything new is created as a draft in Ads Manager. Publishing (it starts delivery at once), budgets and deleting need your "yes".
 
-## Інструменти
+## Tools
 `ads_get_datasets`, `ads_get_dataset_details`, `ads_get_dataset_quality`, `ads_get_dataset_stats`, `ads_dataset_create`, `ads_get_customconversions`, `ads_pixel_event_*`.
 
-## Перевірка
-Запит списку працює; порожня відповідь означає, що датасетів ще немає. Створення не тестувалось.
+## Check
+The list request works. An empty answer means there are no datasets yet. Creating one wasn't tested.
