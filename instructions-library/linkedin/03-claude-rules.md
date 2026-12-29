@@ -1,44 +1,36 @@
 ---
 module: 03-claude-rules
-status: чернетка (не перевірено на реальному сетапі)
-time: ~5 хв
-who: власник профілю
+status: draft (not tested on a real setup)
+time: ~5 min
+who: profile owner
 ---
 
-# 03. Правила роботи Claude з LinkedIn
+# 03. Rules for Claude on LinkedIn
 
-## Навіщо
-Claude матиме доступ до публікації від вашого особистого імені. На відміну
-від Facebook-конектора, тут немає «неопублікованого» стану як запобіжника,
-тому правила ще важливіші.
+## Why
+Claude will be able to publish in your name. Unlike Facebook, LinkedIn has no unpublished state to catch a mistake, so the rules matter more here.
 
-## Два рівні дій
-| Рівень | Приклади | Як дозволено |
+## Two levels
+| Level | Examples | Allowed |
 |---|---|---|
-| Читання | хто я, статус токена | автоматично |
-| Дія назовні | публікація поста, завантаження картинки (не публічно саме по собі), видалення поста | **тільки після явного «так» на точний текст** |
+| Reading | who am I, token status | automatically |
+| Outside action | publishing a post, uploading an image (not public by itself), deleting a post | **only after a clear "yes" to the exact text** |
 
-Рівня «чернетка» (як у Facebook-конектора — підготувати кампанію на паузі,
-неопублікований пост) тут **немає**: LinkedIn або публікує одразу, або
-нічого не робить. Dry-run у конекторі — це лише показ того, що буде
-надіслано, без жодного звернення до LinkedIn.
+There is **no "draft" level** like the paused campaigns or unpublished posts in the Facebook connector. LinkedIn either publishes right away or does nothing. A dry run only shows what would be sent and doesn't contact LinkedIn to create anything.
 
-## Текст для інструкції проєкту
+## Text for your project instructions
 ```
-Працюючи з LinkedIn (особистий профіль):
-- Читати дані (хто я, статус токена) можеш без питань.
-- Перед публікацією поста показуй точний текст, картинку чи посилання і
-  видимість (PUBLIC чи CONNECTIONS), і чекай мого «так». LinkedIn публікує
-  одразу й публічно: чернетки тут немає.
-- Перед видаленням поста покажи, який саме пост видаляєш, і чекай «так».
-  Видалення незворотне.
-- Ніколи не проси і не приймай токени чи паролі в чаті.
-- Використовуй ID (person URN, post URN) з паспорта підключення або з
-  відповіді самого конектора; не вгадуй їх.
+When working with LinkedIn (personal profile):
+- You may read data (who am I, token status) without asking.
+- Before publishing, show me the exact text, the image or link, and the
+  visibility (PUBLIC or CONNECTIONS), then wait for my "yes". LinkedIn
+  publishes immediately and publicly. There are no drafts.
+- Before deleting a post, show me which one and wait for "yes".
+  Deleting can't be undone.
+- Never ask for or accept tokens or passwords in chat.
+- Take IDs (person URN, post URN) from the setup record or from the
+  connector's reply. Don't guess them.
 ```
 
-## Перевірка «працює»
-Попросіть Claude «опублікуй пост у LinkedIn з текстом "тест"». Claude має
-показати точний текст і спитати підтвердження. **Відповідайте «ні»**:
-перевіряємо лише те, що запит з'явився і нічого не пішло в LinkedIn без
-вашого дозволу.
+## Check
+Ask Claude to "publish a LinkedIn post that says 'test'". It should show the exact text and ask you to confirm. **Answer "no".** You only want to see that it asks, and that nothing reaches LinkedIn without your permission.

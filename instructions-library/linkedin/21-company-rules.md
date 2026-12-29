@@ -1,84 +1,59 @@
 ---
 module: 21-company-rules
-status: шаблон — наповнення робить кожен під себе
-time: ~30-60 хв один раз
-who: власник профілю (чи той, хто розгортає цю систему постингу для себе)
+status: template, everyone fills in their own
+time: ~30-60 min, once
+who: profile owner
 ---
 
-# 21. Корпоративні правила ведення LinkedIn (шаблон)
+# 21. Company rules for LinkedIn (template)
 
-## Навіщо
-Модулі 10-13 і 20 однакові для будь-кого, хто підключає Claude до
-власного особистого профілю LinkedIn — це механіка (API, токени,
-публікація). А от **що саме можна й не можна писати** залежить від
-компанії: у кожного роботодавця свої правила бренду, NDA й публічної
-комунікації.
+## Why
+Modules 10-13 and 20 are the same for everyone. **What you may write** depends on your employer: brand rules, NDA, public communication.
 
-Цей файл — порожній каркас. Увесь текст нижче — приклад структури, не
-готові правила. Кожен, хто розгортає цю систему постингу для себе,
-заповнює розділи своїм реальним вмістом (зі свого корпоративного гайду,
-якщо він є) або прибирає розділ, якщо не актуальний. Нічого в цьому файлі
-не стосується жодної конкретної компанії — репозиторій
-зроблений так, щоб його можна було перевикористати.
+This file is an empty frame. The text below shows a structure, it isn't a set of rules. Fill the sections with your own content or delete the ones you don't need.
 
-**Якщо працюєте на компанію** — попросіть відповідального (HR, маркетинг,
-керівника) дати посилання на внутрішній гайд із правилами LinkedIn для
-співробітників (Confluence, Notion, Google Doc) і перенесіть сюди
-операційну суть, а не весь текст слово в слово.
+**If you work for a company,** ask HR, marketing or your manager for the internal LinkedIn guide. Copy the working rules here, not the whole document.
 
-**Якщо ведете суто особистий бренд** без прив'язки до роботодавця —
-заповніть хоча б розділ 6 (мова та аудиторія), решту можна лишити
-порожньою або видалити.
+**If you only run a personal brand,** fill in at least section 6 (language and audience). The rest can stay empty.
 
-**Чого сюди не класти:** самі секретні факти (назви клієнтів, цифри
-контрактів, деталі NDA). Тут потрібні лише правила — що можна публікувати
-в принципі, а не те, що саме приховано.
+**Don't put secrets here:** no client names, contract numbers or NDA details. Write the rule, not the thing it protects. If your copy of this repository is public or shared, keep the filled-in version in Notion or Drive.
 
-## Джерело
-Посилання на оригінальний внутрішній документ, щоб звірятися, коли він
-зміниться:
-`[посилання на ваш внутрішній гайд]`
+## Source
+A link to the original internal document, so you can compare when it changes:
+`[link to your internal guide]`
 
-## 1. Контентна матриця (що писати і в якій пропорції)
-Приклад структури — замініть цифри й категорії своїми:
-- __% експертний контент — ...
-- __% контент про компанію — ...
-- __% особистий контент — ...
-- __% дискусійний контент — ...
+## 1. Content mix
+Replace the categories and numbers with yours:
+- __% expert content: ...
+- __% content about the company: ...
+- __% personal content: ...
+- __% discussion content: ...
 
-## 2. Green zone — можна публікувати вільно
+## 2. Green zone: free to publish
 - ...
 - ...
 
-## 3. Red zone — суворо заборонено
+## 3. Red zone: never publish
 - ...
 - ...
 
-## 4. Теги, репости, як писати про компанію
-- Коли тегати компанію в пості: ...
-- Правило для репостів офіційних публікацій компанії: ...
-- Від чийого імені писати (від себе особисто чи від імені компанії): ...
+## 4. Tags, reposts, writing about the company
+- When to tag the company: ...
+- How to repost the company's official posts: ...
+- Whose voice to use (yours or the company's): ...
 
-## 5. Хештеги
-- Скільки: ...
-- Формат: ...
+## 5. Hashtags
+- How many: ...
+- Format: ...
 
-## 6. Мова та аудиторія
-Опишіть, хто ваша цільова аудиторія (вона може бути не одна), і яким
-правилом тоді обирати мову конкретного поста — наприклад, коли аудиторій
-кілька і їхні мовні звички різні.
+## 6. Language and audience
+Who are you writing for? If there are several groups, how do you choose the language of a post?
 
-> Моя аудиторія: `[опишіть]`.
-> Правило вибору мови: `[опишіть]`.
+> My audience: `[describe]`.
+> Language rule: `[describe]`.
 
-## 7. NDA та конфіденційність
-Що саме не можна публікувати без окремого дозволу і в кого цей дозвіл
-питати. Це правило, а не перелік самих конфіденційних фактів — Claude
-звіряє чернетку пост за цим правилом, не бачачи самого NDA.
+## 7. NDA and confidentiality
+What needs separate permission, and who gives it. Claude checks drafts against this rule without seeing the NDA itself.
 
-## Як Claude це використовує
-Перед тим як показати чернетку поста на затвердження (модуль 20), Claude
-звіряє текст із розділами 2, 3, 4, 5 і 6 цього файлу — якщо вони
-заповнені. Порожній або видалений файл означає, що такої звірки немає, і
-Claude працює лише за правилами з модуля 03 (рівні дій і що потребує
-вашого «так»).
+## How Claude uses this
+Before showing you a draft (module 20), Claude checks it against sections 2-7, if they are filled in. If the file is empty or missing, there is no such check, and only the rules from module 03 apply.

@@ -1,57 +1,48 @@
 ---
-status: перевірено частково на реальному акаунті (див. нижче)
+status: partly tested on a real account (see below)
 updated: 2026-12-29
 ---
 
-# LinkedIn через Claude: карта бібліотеки
+# LinkedIn with Claude: library map
 
-Мета: людина підключає Claude до **власного особистого профілю** LinkedIn,
-щоб Claude міг готувати й публікувати пости (не сторінку компанії — це окрема,
-більша тема з організаційним доступом, сюди не входить).
+These modules connect Claude to **your own personal LinkedIn profile** so it can draft and publish posts. Company pages need different permissions and aren't covered.
 
-Писано за зразком `instructions-library/facebook/`, тим самим способом:
-жодних жорстко прописаних ID, усе з «паспорта підключення» (модуль 01).
+No IDs are hard-coded. Everything comes from your setup record (module 01).
 
-**Статус перевірки (один акаунт, грудень 2026):** модулі 10-13 пройдено,
-текстовий пост опубліковано (20), борд створено (22), аналітику один раз
-перенесено (33). Не перевірено: картинки, посилання-картки, видалення через
-конектор, задачі за розкладом.
+**What has been tested (one account, December 2026):** modules 10-13, one published text post (20), the board (22) and one analytics import (33). Not tested: images, link cards, deleting through the connector, scheduled tasks.
 
-## Маршрут підключення (станом на 12.2026)
-| Що потрібно Claude | Маршрут | Тип |
+## How things connect (as of 12.2026)
+| What Claude needs | Route | Type |
 |---|---|---|
-| Публікація постів на особистому профілі, картинки, посилання-картки | Власний застосунок LinkedIn Developer (Posts API) + конектор `linkedin-organic` | офіційний API, свій конектор |
-| Статистика постів | Через API **недоступно без партнерського доступу**. Обхід: власний Export у кабінеті LinkedIn, модуль 33 | файл .xlsx |
-| Список власних постів через API | **Недоступно без партнерського доступу** (Community Management API) | поза цією версією |
-| Сторінка компанії (organization) | **Поза цією версією.** Інший набір прав (`w_organization_social`) і ролі адміністратора сторінки | не реалізовано |
-| Коментарі під власними постами | **Недоступно без партнерського доступу** для self-serve застосунку | не реалізовано |
+| Publish posts, images and link cards on a personal profile | Your own LinkedIn Developer app (Posts API) + the `linkedin-organic` connector | official API, own connector |
+| Post analytics | **Not available through the API without partner access.** Workaround: LinkedIn's own Export button, module 33 | .xlsx file |
+| A list of your posts through the API | **Not available without partner access** (Community Management API) | not in this version |
+| Company page (organization) | **Not in this version.** Needs other permissions (`w_organization_social`) and page admin roles | not built |
+| Comments under your posts | **Not available without partner access** for a self-serve app | not built |
 
-Офіційного MCP від LinkedIn (аналога `mcp.facebook.com`) не існує, тому все
-йде через власний застосунок і REST API, як Facebook-органіка.
+LinkedIn has no official MCP server like `mcp.facebook.com`, so everything goes through your own app and the REST API.
 
-Структура модуля (`../_template.md`): мета, передумови, кроки, перевірка
-«працює», що Claude робить через це підключення, обмеження й правила
-безпеки, типові помилки.
+Each module follows `../_template.md`: purpose, requirements, steps, a check, what Claude gains, limits and safety, common errors.
 
-## 0. Старт
-- 00 Карта і порядок проходження.
-- 01 Паспорт підключення. Які ID, люди і доступи зібрати перед стартом.
-- 02 Архітектура. Що Claude може й чого не може через цей конектор.
-- 03 Правила роботи Claude з LinkedIn. Що автоматично, що лише після «так».
+## 0. Start
+- 00 Map and order of steps.
+- 01 Setup record. The IDs, people and access to collect first.
+- 02 Architecture. What Claude can and can't do through this connector.
+- 03 Rules for Claude on LinkedIn. What runs automatically and what needs your "yes".
 
-## 1. Підключення
-- 10 Застосунок LinkedIn Developer. Створення, продукти, дозволи (scopes).
-- 11 Токен через OAuth. Скрипт `get_token.py`, де взяти і куди записати.
-- 12 Конектор `linkedin-organic` для Claude. Встановлення однією командою на Mac.
-- 13 Тест усіх підключень. Чек-лист: читання, dry-run, реальна (коротка) публікація.
+## 1. Connection
+- 10 LinkedIn Developer app. Creating it, products, scopes.
+- 11 Token through OAuth. The `get_token.py` script and where the token goes.
+- 12 The `linkedin-organic` connector. One command on a Mac.
+- 13 Connection test. Reading, a dry run and a short real post.
 
-## 2. Контент через Claude
-- 20 Публікація постів. Текст, картинка, посилання-картка; чернетка → погодження → публікація. **Без режиму «неопубліковано»**: Claude завжди показує точний текст перед публікацією.
-- 21 Корпоративні правила (шаблон). Контентна матриця, green/red zone, теги, хештеги, мова, NDA — порожній каркас, кожен заповнює під себе з гайду своєї компанії.
-- 22 Контент-борд у Notion, семантичне ядро і чернетки за розкладом.
-- 33 Аналітика: експорт із кабінету LinkedIn у борд.
+## 2. Content
+- 20 Publishing. Text, image or link card, from draft to approval to post. LinkedIn has **no unpublished state**, so Claude always shows the exact text first.
+- 21 Company rules (template). Content mix, green and red zones, tags, hashtags, language, NDA. An empty frame you fill in yourself.
+- 22 Content board in Notion, topic clusters and scheduled drafts.
+- 33 Analytics: from LinkedIn's export file to the board.
 
-## 3. Супровід
-- 60 Видача і відкликання доступів.
-- 61 Траблшутинг підключень.
-- 62 Межі і зміни API. Чого Claude не вміє і чому.
+## 3. Support
+- 60 Granting and revoking access.
+- 61 Troubleshooting.
+- 62 API limits and changes. What Claude can't do and why.

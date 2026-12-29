@@ -1,53 +1,48 @@
 ---
 module: 01-connection-passport
-status: чернетка
-time: ~15 хв
-who: власник профілю
+status: draft
+time: ~15 min
+who: profile owner
 ---
 
-# 01. Паспорт підключення
+# 01. Setup record (connection passport)
 
-## Навіщо
-Один документ, де зібрані ID застосунку, статуси і дати, щоб інші модулі не
-посилались на жорстко прописані значення, і щоб було видно, коли токен
-протермінується.
+## Why
+One document with your app's IDs, statuses and dates. Other modules refer to it instead of hard-coding values, and you can see when the token is about to expire.
 
-## Де зберігати
-У закритому документі (Google Drive, Notion). **Токени в паспорт не пишемо**,
-лише де вони зберігаються (див. 11).
+## Where to keep it
+In a private document (Google Drive, Notion). **Never write tokens in it**, only where they are stored (see 11).
 
-## Шаблон
+## Template
 
-### Людина
-| Поле | Значення |
+### Person
+| Field | Value |
 |---|---|
-| Ім'я в LinkedIn | |
-| Посилання на профіль | |
+| Name on LinkedIn | |
+| Profile link | |
 
-### Застосунок LinkedIn Developer
-| Поле | Значення | Де знайти |
+### LinkedIn Developer app
+| Field | Value | Where to find it |
 |---|---|---|
-| Назва застосунку | | developers.linkedin.com/apps |
-| App ID (Client ID) | | Вкладка Auth |
-| Продукти додані | Sign In with LinkedIn using OpenID Connect, Share on LinkedIn | Вкладка Products |
-| Authorized redirect URL | (значення, яке передали в `get_token.py --redirect-uri`) | Вкладка Auth |
+| App name | | developers.linkedin.com/apps |
+| App ID (Client ID) | | Auth tab |
+| Products added | Sign In with LinkedIn using OpenID Connect, Share on LinkedIn | Products tab |
+| Authorized redirect URL | (the value passed to `get_token.py --redirect-uri`) | Auth tab |
 
-### Статус підключень
-| Підключення | Модуль | Статус | Дата перевірки |
+### Connection status
+| Connection | Module | Status | Checked on |
 |---|---|---|---|
-| Застосунок створено | 10 | | |
-| Токен отримано | 11 | | |
-| Конектор `linkedin-organic` встановлено | 12 | | |
-| Повний тест | 13 | | |
+| App created | 10 | | |
+| Token received | 11 | | |
+| `linkedin-organic` connector installed | 12 | | |
+| Full test | 13 | | |
 
-### Токени (лише метадані)
-| Токен (змінна) | Scope | Створено | Діє до | Де зберігається |
+### Tokens (metadata only)
+| Token (variable) | Scope | Created | Valid until | Stored in |
 |---|---|---|---|---|
-| `LINKEDIN_ACCESS_TOKEN_MAIN` | openid, profile, w_member_social | | ~60 днів від створення | `~/.config/<ви>/linkedin-tokens.env` |
+| `LINKEDIN_ACCESS_TOKEN_MAIN` | openid, profile, w_member_social | | ~60 days after creation | `~/.config/<you>/linkedin-tokens.env` |
 
-Дату «Діє до» Claude бачить сам через `linkedin_check_connection` (якщо в
-файлі токенів є `LINKEDIN_CLIENT_ID_*`/`LINKEDIN_CLIENT_SECRET_*`); сам токен
-при цьому не показується.
+Claude can read the "Valid until" date with `linkedin_check_connection`, as long as the token file has `LINKEDIN_CLIENT_ID_*` and `LINKEDIN_CLIENT_SECRET_*`. The token itself is never shown.
 
-## Перевірка «працює»
-Усі рядки заповнені, App ID відкривається в developers.linkedin.com/apps.
+## Check
+Every row is filled in, and the App ID opens at developers.linkedin.com/apps.

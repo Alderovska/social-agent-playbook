@@ -1,66 +1,47 @@
 ---
 module: 20-publishing
-status: текстовий пост опубліковано на реальному акаунті (2026-12-29); картинка, посилання і видалення не перевірено
-time: за потреби
-who: власник профілю
+status: a text post was published on a real account (2026-12-29); image, link and deleting not tested
+time: as needed
+who: profile owner
 ---
 
-# 20. Публікація постів
+# 20. Publishing posts
 
-## Навіщо
-Щоденна робота з Claude: готувати текст, зображення чи посилання і
-публікувати на особистому профілі.
+## Why
+Day-to-day work: Claude prepares the text, image or link and publishes it on your profile.
 
-## Передумови
-Модуль 13 (тест) пройдено.
+## Requirements
+Module 13 is done.
 
-## Як це працює
-На відміну від Facebook-конектора, тут немає проміжного стану
-«неопубліковано». Послідовність завжди:
-1. Claude показує точний текст поста (і картинку чи посилання, якщо є) та
-   видимість (`PUBLIC` — усі, чи `CONNECTIONS` — лише контакти).
-2. Ви кажете «так» на цей конкретний пост.
-3. Тільки тоді Claude викликає `linkedin_create_post` з `confirm=true` —
-   і пост одразу публічний.
+## How it works
+LinkedIn has no unpublished state, so the order is always the same:
+1. Claude shows the exact text, the image or link if there is one, and the visibility (`PUBLIC` for everyone, `CONNECTIONS` for your connections).
+2. You say "yes" to that specific post.
+3. Only then does Claude call `linkedin_create_post` with `confirm=true`, and the post is public at once.
 
-Без вашого «так» Claude викликає інструмент без `confirm` — це dry-run,
-нічого не йде в LinkedIn, ви бачите лише, що саме було б надіслано.
+Without your "yes" Claude calls the tool without `confirm`. That's a dry run: nothing is published, you only see what would be sent.
 
-## Типи постів
-- **Текст.** Просто `commentary` (сам текст поста).
-- **З картинкою.** Спершу `linkedin_upload_image` (файл або публічний URL),
-  потім `linkedin_create_post` з отриманим `image` URN.
-- **З посиланням (картка-стаття).** `linkedin_create_post` з `article_url`
-  (і, за бажанням, своїм заголовком/описом картки).
+## Post types
+- **Text.** Just `commentary`, the post text.
+- **Image.** First `linkedin_upload_image` (a file or a public URL), then `linkedin_create_post` with the `image` URN it returned.
+- **Link card.** `linkedin_create_post` with `article_url`, plus your own card title and description if you like.
 
-## Видалення
-`linkedin_delete_post` теж працює через dry-run → «так» → `confirm=true`.
-Видалення незворотне. У стрічці пост може лишитись помітним ще якийсь час
-через кешування LinkedIn, навіть одразу після видалення через API.
+## Deleting
+`linkedin_delete_post` also goes dry run → "yes" → `confirm=true`. It can't be undone. The post may stay visible in the feed for a while because LinkedIn caches it.
 
-## Стиль і правила контенту
-Якщо заповнено модуль 21 (корпоративні правила — свій для кожної компанії
-чи людини), Claude звіряє чернетку з ним перед тим, як показати пост на
-затвердження: контентна матриця, green/red zone, теги, хештеги, мова,
-NDA. Якщо модуль 21 порожній, такої звірки немає — це про текст, а не про
-сам конектор.
+## Style and content rules
+If you filled in module 21, Claude checks each draft against it before showing it to you: content mix, green and red zones, tags, hashtags, language, NDA. If module 21 is empty, there is no such check.
 
-## Перевірка «працює»
-Один реальний пост опубліковано, ви бачите його на своєму профілі, і текст
-точно збігається з тим, що Claude показав перед «так».
+## Check
+One real post is on your profile, and its text matches exactly what Claude showed before your "yes".
 
-## Безпека і обмеження
-- Нема запланованого постингу (schedule) і нема чернеток у самому LinkedIn —
-  якщо потрібен «відкладений» пост, текст готуйте заздалегідь і публікуйте
-  вручну командою в потрібний час (або через модуль 50, якщо буде
-  автоматизація-за-розкладом).
-- Нема списку ваших постів через цей конектор (модуль 62) — Claude не може
-  сам «подивитись, що я вже публікував». Опубліковане видно в борді (модулі
-  22, 33).
+## Safety and limits
+- LinkedIn's API has no scheduling and no drafts. For a "later" post, prepare the text in advance and tell Claude to publish it when the time comes.
+- The connector can't list your posts (module 62), so Claude can't look up what you've already published. The board can (modules 22 and 33).
 
-## Типові помилки
-| Помилка | Причина | Що робити |
+## Common errors
+| Error | Cause | What to do |
 |---|---|---|
-| 422 при створенні поста | текст/поле не відповідає схемі Posts API | покажіть Claude точний текст помилки; версія API (`LINKEDIN_API_VERSION`) могла застаріти — див. модуль 62 |
-| Картинка не прикріпилась | `linkedin_upload_image` не був викликаний першим, або URN не передано в `create_post` | повторіть двокроковий процес |
-| Пост видно в стрічці після видалення | кешування LinkedIn | зачекайте, це не помилка конектора |
+| 422 when creating a post | The text or a field doesn't match the Posts API | Show Claude the exact error. The API version (`LINKEDIN_API_VERSION`) may be out of date, see module 62 |
+| The image is missing | `linkedin_upload_image` wasn't called first, or the URN wasn't passed on | Repeat both steps |
+| The post is still in the feed after deleting | LinkedIn's cache | Wait, the connector is fine |

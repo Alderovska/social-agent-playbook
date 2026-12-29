@@ -289,25 +289,25 @@ def review_row(row, rules, all_rows=()):
 
     tags = [w for w in text.split() if w.startswith("#") and len(w) > 1]
     if has_ig and len(tags) > L.get("ig_hashtags_hard_max", 30):
-        out.append(("Instagram: %d хештегів, більше 30 Instagram не прийме" % len(tags), "Ліміт Instagram API."))
+        out.append(("Instagram: %d hashtags, Instagram rejects more than 30" % len(tags), "Instagram API limit."))
     elif has_ig and len(tags) > L.get("ig_hashtags_recommended_max", 5):
-        out.append(("Instagram: %d хештегів" % len(tags), "Instagram радить 3-5 доречних хештегів; багато хештегів виглядає як спам."))
+        out.append(("Instagram: %d hashtags" % len(tags), "Instagram recommends 3-5 relevant hashtags; a long list looks like spam."))
     if has_fb and len(tags) > L.get("fb_hashtags_recommended_max", 3):
-        out.append(("Facebook: %d хештегів" % len(tags), "Facebook з 2025 знижує охоплення постів із довгим текстом і великою кількістю хештегів."))
+        out.append(("Facebook: %d hashtags" % len(tags), "Since 2025 Facebook cuts the reach of posts with long text and many hashtags."))
     if len(text) > L.get("long_caption_chars", 1500) and len(tags) > L.get("long_caption_hashtags", 5):
-        out.append(("Довгий текст + багато хештегів", "Саме це поєднання Meta назвала ознакою спаму (квітень 2025)."))
+        out.append(("Long text + many hashtags", "Meta named this combination a sign of spam (April 2025)."))
     if has_ig and len(text) > L.get("ig_caption_max_chars", 2200):
-        out.append(("Instagram: текст %d символів, ліміт 2200" % len(text), "Пост в Instagram не вийде."))
+        out.append(("Instagram: text is %d characters, the limit is 2200" % len(text), "The Instagram post will fail."))
     if has_ig and ("http://" in low or "https://" in low or "www." in low):
-        out.append(("Instagram: посилання в тексті", "В Instagram посилання в підписі не клікабельні; краще «посилання в профілі»."))
+        out.append(("Instagram: link in the text", "Links in Instagram captions aren't clickable; use 'link in bio'."))
 
     letters = [c for c in text if c.isalpha()]
     if len(letters) >= L.get("caps_min_letters", 40):
         ratio = sum(1 for c in letters if c.isupper()) / len(letters)
         if ratio > L.get("caps_ratio_max", 0.3):
-            out.append(("Багато ВЕЛИКИХ ЛІТЕР (%d%%)" % int(ratio * 100), "Виглядає як крик/клікбейт."))
+            out.append(("Lots of CAPITAL LETTERS (%d%%)" % int(ratio * 100), "Reads as shouting or clickbait."))
     if count_emoji(text) > L.get("emoji_max", 15):
-        out.append(("Багато емодзі (%d)" % count_emoji(text), "Може виглядати як спам."))
+        out.append(("Lots of emoji (%d)" % count_emoji(text), "May look like spam."))
 
     # repeated text = unoriginal duplicate
     norm = " ".join(low.split())
@@ -315,8 +315,8 @@ def review_row(row, rules, all_rows=()):
         if other is row or other.get("id") == row.get("id"):
             continue
         if norm and " ".join(other["text"].lower().split()) == norm and other["status"] in (PUBLISHED, APPROVED, PARTIAL):
-            out.append(("Той самий текст, що в рядку %s" % other["id"],
-                        "Дублі власних постів Meta вважає неоригінальним контентом."))
+            out.append(("Same text as in row %s" % other["id"],
+                        "Meta treats duplicates of your own posts as unoriginal content."))
             break
 
     # images
@@ -330,13 +330,13 @@ def review_row(row, rules, all_rows=()):
             if kind == "ig":
                 ar = w / float(h)
                 if ar < L.get("ig_aspect_min", 0.8) - 0.01 or ar > L.get("ig_aspect_max", 1.91) + 0.01:
-                    out.append(("Instagram: пропорції фото %dx%d" % (w, h),
-                                "Для стрічки потрібно від 4:5 до 1.91:1, інакше Instagram відхилить фото. Додайте image_ig з обрізкою 4:5."))
+                    out.append(("Instagram: photo proportions %dx%d" % (w, h),
+                                "The feed needs 4:5 to 1.91:1, otherwise Instagram rejects the photo. Add image_ig cropped to 4:5."))
             if w < L.get("image_min_width", 1080):
-                out.append(("%s: фото лише %d px завширшки" % (kind.upper(), w),
-                            "Низька якість зменшує шанс потрапити в рекомендації; краще від 1080 px."))
+                out.append(("%s: photo is only %d px wide" % (kind.upper(), w),
+                            "Low quality lowers the chance of being recommended; use 1080 px or more."))
         if kind == "ig" and os.path.isfile(path) and os.path.getsize(path) > L.get("ig_image_max_mb", 8) * 1024 * 1024:
-            out.append(("Instagram: файл більше 8 МБ", "Instagram може не прийняти фото."))
+            out.append(("Instagram: file is larger than 8 MB", "Instagram may reject the photo."))
     return out
 
 
@@ -528,7 +528,7 @@ def cmd_run(cfg, dry, now):
                 row["status"] = MISSED
                 row["note"] = "missed: computer was off/asleep; change publish_at and set approved again"
                 changed = True
-                notify(cfg, "Autopost", "Пропущено пост %s, потрібне нове погодження" % row["id"])
+                notify(cfg, "Autopost", "Post %s was missed and needs a new approval" % row["id"])
             continue
 
         due_count += 1
@@ -568,12 +568,12 @@ def cmd_run(cfg, dry, now):
             # are skipped when the row is set to approved again
             row["status"] = ERROR
             row["note"] = " | ".join(errors)
-            notify(cfg, "Autopost: помилка", "Пост %s: %s" % (row["id"], errors[0]))
+            notify(cfg, "Autopost: error", "Post %s: %s" % (row["id"], errors[0]))
         else:
             row["status"] = PUBLISHED
             row["published_at"] = datetime.now(tz).strftime("%Y-%m-%d %H:%M")
             row["note"] = ""
-            notify(cfg, "Autopost", "Опубліковано пост %s" % row["id"])
+            notify(cfg, "Autopost", "Post %s published" % row["id"])
         changed = True
 
     if changed:

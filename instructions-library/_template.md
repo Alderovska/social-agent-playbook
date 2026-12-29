@@ -1,37 +1,37 @@
 ---
-module: NN-назва
-status: чернетка | перевірено на реальному акаунті (дата)
-time: ~N хв
-who: хто виконує (власник портфоліо / менеджер / розробник)
+module: NN-name
+status: draft | tested on a real account (date)
+time: ~N min
+who: who does this (portfolio owner / manager / developer)
 ---
 
-# NN. Назва
+# NN. Title
 
-## Навіщо
-Одне-два речення: що з'явиться в результаті.
+## Why
+One or two sentences on what you end up with.
 
-## Передумови
-- Які модулі пройдено.
-- Які доступи потрібні.
-- Що мати під рукою з паспорта підключення.
+## Requirements
+- Modules already done.
+- Access you need.
+- What to have at hand from the setup record.
 
-## Кроки
-1. Де натиснути (шлях у меню).
-2. Що вибрати і що вписати.
-3. Що має з'явитися на екрані.
+## Steps
+1. Where to click (menu path).
+2. What to choose and enter.
+3. What should appear on the screen.
 
-## Перевірка «працює»
-Конкретна дія і очікуваний результат.
+## Check
+A specific action and the expected result.
 
-## Що це дає Claude
-Які задачі тепер можна давати Claude.
+## What this gives Claude
+Tasks you can now give Claude.
 
-## Безпека і обмеження
-Що не можна робити, що потребує підтвердження.
+## Safety and limits
+What isn't allowed and what needs confirmation.
 
-## Типові помилки
-| Симптом | Причина | Що робити |
+## Common errors
+| Symptom | Cause | What to do |
 |---|---|---|
 
-## Запиши в паспорт
-Які дані після цього модуля внести в паспорт підключення.
+## Add to your setup record
+What to write down after this module.

@@ -1,66 +1,53 @@
 ---
 module: 11-oauth-token
-status: пройдено на реальному акаунті (грудень 2026); введення секрету через запит перевірено на підставному сервері, з LinkedIn ще ні
-time: ~10 хв
-who: власник профілю (технічна частина — агент у терміналі)
+status: done on a real account (December 2026); entering the secret at a prompt was tested on a mock server, not yet with LinkedIn
+time: ~10 min
+who: profile owner (the agent helps with the terminal)
 ---
 
-# 11. Токен через OAuth
+# 11. Token through OAuth
 
-## Навіщо
-LinkedIn не має інструмента типу Facebook Graph API Explorer, де можна
-клацнути й одразу отримати токен. Єдиний шлях — пройти OAuth-потік один раз
-(і потім приблизно раз на 60 днів повторювати, див. модуль 62).
+## Why
+LinkedIn has nothing like Facebook's Graph API Explorer, where you click and get a token. You go through the OAuth login once, then repeat it about every 60 days (module 62).
 
-## Передумови
-Модуль 10 пройдено: є Client ID, Client Secret, і в застосунку додано
-`http://localhost:8765/callback` (або ваш варіант) в Authorized redirect URLs.
-Python 3.9+ на комп'ютері.
+## Requirements
+Module 10 is done: you have a Client ID and Client Secret, and `http://localhost:8765/callback` (or your own value) is listed under Authorized redirect URLs. Python 3.9+ on your computer.
 
-## Кроки
-1. У терміналі, в теці `automations/linkedin-organic-mcp/`, виконайте:
+## Steps
+1. In the terminal, go to `automations/linkedin-organic-mcp/` and run:
    ```
    python3 get_token.py \
-     --client-id ВАШ_CLIENT_ID \
+     --client-id YOUR_CLIENT_ID \
      --tokens-file ~/.config/linkedin/linkedin-tokens.env \
      --key main
    ```
-   Скрипт спитає Client Secret. Вставте його в термінал і натисніть Enter:
-   символи не показуються, це нормально. Так секрет не лишається в історії
-   команд.
-2. Відкриється браузер із входом у LinkedIn. Увійдіть і натисніть «Дозволити».
-3. Вкладка покаже «Готово, можна закрити цю вкладку» — закрийте її,
-   поверніться в термінал.
-4. Скрипт сам запише токен у вказаний файл і виведе, на скільки днів він
-   діє. Сам токен ніде не з'являється на екрані.
+   The script asks for the Client Secret. Paste it into the terminal and press Enter. Nothing appears as you paste, that's normal. This keeps the secret out of your command history.
+2. Your browser opens LinkedIn's login page. Log in and click "Allow".
+3. The tab says "Done, you can close this tab." Close it and go back to the terminal.
+4. The script saves the token to the file and tells you how many days it's valid. The token itself is never displayed.
 
-## Перевірка «працює»
+## Check
 ```
 grep -c '^LINKEDIN_ACCESS_TOKEN_MAIN=.' ~/.config/linkedin/linkedin-tokens.env
 ls -l ~/.config/linkedin/linkedin-tokens.env
 ```
-Перша команда показує `1`, друга починається з `-rw-------`. Сам файл не
-виводьте на екран (`cat`): у ньому токен і секрет.
+The first command prints `1`. The second line starts with `-rw-------`. Don't print the file itself with `cat`: it contains the token and the secret.
 
-## Що це дає Claude
-Нічого напряму; готує файл, який читає конектор (модуль 12).
+## What this gives Claude
+Nothing directly. It prepares the file the connector reads (module 12).
 
-## Безпека і обмеження
-- Токен діє **приблизно 60 днів** і не оновлюється сам (немає «refresh
-  token» без окремого партнерського статусу в LinkedIn). Коли мине строк,
-  повторіть цей модуль.
-- Файл токенів — лише на вашому комп'ютері, права 600, не в репозиторії.
-- Якщо скрипт відмовив через «redirect_uri mismatch», перевірте, що URL у
-  модулі 10 і в `--redirect-uri` збігаються символ у символ.
+## Safety and limits
+- The token lasts **about 60 days** and doesn't renew itself. Refresh tokens need a separate partner status. When it expires, repeat this module.
+- Keep the token file on your computer only, with permissions 600, outside the repository.
+- If the script stops with "redirect_uri mismatch", the URL in module 10 and in `--redirect-uri` must match character for character.
 
-## Типові помилки
-| Помилка | Причина | Що робити |
+## Common errors
+| Error | Cause | What to do |
 |---|---|---|
-| Браузер не відкрився сам | обмеження середовища | скопіюйте посилання з терміналу вручну |
-| «redirect_uri mismatch» | URL в застосунку LinkedIn не збігається з переданим | звірте модуль 10 |
-| «Не дочекались відповіді (5 хв)» | забули дозволити вхід, чи закрили вкладку раніше | запустіть ще раз |
-| Доступ є, але `linkedin_whoami` далі падає з 401 | токен не зберігся або файл не той | перевірте шлях у `LINKEDIN_TOKENS_FILE` |
+| The browser didn't open | Your environment blocks it | Copy the link from the terminal |
+| "redirect_uri mismatch" | The URL in the LinkedIn app is different | Compare with module 10 |
+| "No response from LinkedIn (5 min)" | You didn't click Allow, or closed the tab | Run the script again |
+| Login worked, but `linkedin_whoami` returns 401 | The token wasn't saved, or the connector reads another file | Check the path in `LINKEDIN_TOKENS_FILE` |
 
-## Запиши в паспорт
-Дату отримання токена і приблизну дату закінчення (модуль 01, таблиця
-«Токени»).
+## Add to your setup record
+The date you got the token and its approximate expiry date (module 01, "Tokens").

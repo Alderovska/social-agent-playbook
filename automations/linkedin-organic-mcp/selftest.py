@@ -74,7 +74,7 @@ if READS_ONLY:
 
 print("\nAbout to create a REAL, PUBLIC post for a few seconds, then delete it.")
 ok, d = call("linkedin_create_post",
-             commentary="selftest: тестовий пост linkedin-organic, видаляється одразу.",
+             commentary="selftest: linkedin-organic test post, deleting it right away.",
              confirm=True)
 show("create PUBLISHED", ok and d.get("id"), d, 300)
 post_id = d.get("id") if ok else None

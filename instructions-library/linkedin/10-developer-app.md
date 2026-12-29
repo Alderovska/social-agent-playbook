@@ -1,118 +1,68 @@
 ---
 module: 10-developer-app
-status: перевірено на реальному акаунті (2026-12-28)
-time: ~15 хв
-who: власник профілю
+status: tested on a real account (2026-12-28)
+time: ~15 min
+who: profile owner
 ---
 
-# 10. Застосунок LinkedIn Developer
+# 10. LinkedIn Developer app
 
-## Навіщо
-Без власного застосунку немає `client_id`/`client_secret`, а без них немає
-OAuth-потоку і токена. Це особистий застосунок людини, не компанії.
+## Why
+The app gives you a `client_id` and `client_secret`. Without them you can't log in through OAuth or get a token. The app belongs to you, not to your employer.
 
-## Передумови
-Звичайний акаунт LinkedIn (особистий профіль, той самий, з якого буде йти
-постинг). LinkedIn вимагає прив'язати застосунок до якоїсь компанійної
-сторінки (Company Page) при створенні, **навіть якщо постинг буде лише на
-особистому профілі** — перевірено: без неї форма просто не зберігається
-("Please input a valid LinkedIn Page URL or type to search by company
-name."). Підійде будь-яка сторінка, навіть щойно створена на нейтральну
-назву — це формальна вимога форми, вона жодним чином не означає, що пости
-йтимуть від імені цієї компанії.
+## Requirements
+A regular LinkedIn account, the one you will post from. LinkedIn also makes you link the app to a company page, **even if you will only post on your personal profile**. Without a page the form won't save ("Please input a valid LinkedIn Page URL or type to search by company name."). Any page works, including one you create now with a neutral name. It's a form requirement and doesn't mean your posts will come from that company.
 
-## Кроки
+## Steps
 
-### 10.1. Якщо компанійної сторінки ще немає — створіть
-1. На кроці "LinkedIn Page" форми (нижче) натисніть **"Create a new
-   LinkedIn Page"** — відкриється окрема вкладка `linkedin.com/company/setup/new`.
-2. Оберіть тип сторінки **Company** (не Showcase page і не Educational
-   institution).
-3. Заповніть: **Name** (назва — URL-слаг `linkedin.com/company/...`
-   підставляється сам), **Industry*** (текстове поле з автодоповненням —
-   треба ввести кілька літер і **обрати варіант зі списку**, довільний
-   текст форма не прийме), **Organization size*** і **Organization type***
-   (звичайні select, для формальності можна найменші значення — "0–1
-   employees" / "Self-employed"). **Website**, **Logo** і **Tagline** на
-   цьому кроці необов'язкові.
-4. Поставте галочку "I verify that I am an authorized representative..." і
-   натисніть **Create page**.
-5. Сторінка створюється миттєво. Одразу після створення LinkedIn показує
-   спливне вікно з пропозицією безкоштовного Premium-триалу на сторінку
-   ("Redeem 1 month for ₴0") — **закрийте його (X), нічого не активуйте**:
-   це окрема платна підписка, непотрібна для конектора.
-6. Поверніться на вкладку створення застосунку: щойно створена сторінка вже
-   знаходиться пошуком за назвою (перевірено — підтягнулась за кілька
-   секунд, без перезавантаження сторінки).
+### 10.1. Create a company page if you don't have one
+1. At the "LinkedIn Page" field of the app form (below), click **"Create a new LinkedIn Page"**. A new tab opens at `linkedin.com/company/setup/new`.
+2. Choose **Company** (not Showcase page or Educational institution).
+3. Fill in **Name** (the `linkedin.com/company/...` address is filled in for you), **Industry*** (type a few letters and **pick from the list**, free text isn't accepted), **Organization size*** and **Organization type*** (the smallest values are fine: "0-1 employees", "Self-employed"). **Website**, **Logo** and **Tagline** are optional.
+4. Tick "I verify that I am an authorized representative..." and click **Create page**.
+5. The page appears immediately, along with a pop-up offering a free Premium trial for it ("Redeem 1 month for ..."). **Close it (X) and don't activate anything.** It's a separate paid subscription that the connector doesn't need.
+6. Go back to the app form. Your new page can be found by name within a few seconds, no reload needed.
 
-### 10.2. Створення самого застосунку
-1. Відкрийте developer.linkedin.com → **Create app**. Є також кнопка
-   **"Develop with MCP"** на головній — це **не** конектор для публікації, а
-   лише документація LinkedIn API у форматі MCP-сервера (Microsoft Learn
-   MCP) для кодових помічників типу Copilot/Cursor; відношення до нашого
-   `linkedin-organic` не має, ігноруйте її.
-2. **App name** — довільна назва, бачите лише ви.
-3. **LinkedIn Page** — почніть вводити назву сторінки (своєї чи щойно
-   створеної, п. 10.1), оберіть зі списку автодоповнення.
-4. **Privacy policy URL** — необов'язково, можна лишити порожнім.
-5. **App logo*** — обов'язкове поле, квадратне зображення (JPG/PNG).
-6. Поставте галочку погодження з API Terms of Use і натисніть **Create app**.
-7. Застосунок створюється миттєво; відкривається вкладка **Products** з
-   Client ID, датою створення і типом "Standalone app" у шапці.
+### 10.2. Create the app
+1. Open developer.linkedin.com → **Create app**. Ignore the **"Develop with MCP"** button on the home page. It opens LinkedIn's API docs for coding assistants and has nothing to do with `linkedin-organic`.
+2. **App name**: anything you like.
+3. **LinkedIn Page**: start typing the page name and pick it from the list.
+4. **Privacy policy URL**: optional.
+5. **App logo***: required, a square JPG or PNG.
+6. Accept the API Terms of Use and click **Create app**.
+7. The **Products** tab opens, with the Client ID, the creation date and the type "Standalone app" at the top.
 
-### 10.3. Продукти
-На вкладці **Products** для кожного з двох продуктів:
+### 10.3. Products
+On the **Products** tab, add both:
 - **"Share on LinkedIn"**
 - **"Sign In with LinkedIn using OpenID Connect"**
 
-натисніть **Request access** — відкриється окрема модалка з посиланням на
-API Terms of Use і **своїм власним** чекбоксом "I have read and agree to
-these terms" (окремо від загального на кроці створення застосунку).
-Поставте галочку і натисніть **Request access** у модалці.
+Click **Request access** for each. A window opens with a link to the API Terms of Use and **its own** checkbox, "I have read and agree to these terms". Tick it and click **Request access** there.
 
-**Перевірено: обидва продукти провіснюються миттєво** ("Success. This
-product has been provisioned to your application"), без очікування ручного
-схвалення LinkedIn — на відміну від більшості інших продуктів у списку
-(Advertising API, Lead Sync API тощо), де кнопка "Request access"
-неактивна без окремої заявки.
+**Both products were added instantly in our test** ("Success. This product has been provisioned to your application"). Most other products on the list, such as Advertising API, need a separate application.
 
-### 10.4. Вкладка Auth
-1. **Client ID** і **Primary Client Secret** — запишіть Client ID у паспорт
-   (модуль 01). Секрет збережіть у менеджері паролів: скрипт спитає його в
-   модулі 11.
-2. **Token time to live duration** — перевірено: **2 months (5184000
-   seconds)**, підтверджує оцінку "~60 днів" з модулів 11/62.
-3. **Authorized redirect URLs for your app** → "Add redirect URL" →
-   впишіть `http://localhost:8765/callback` (значення за замовчуванням у
-   `get_token.py`; якщо плануєте інший порт/шлях, впишіть сюди той самий,
-   що передасте в `--redirect-uri`) → **Update**.
-4. **OAuth 2.0 scopes** — одразу після додавання продуктів тут зʼявляються
-   `openid`, `profile`, `w_member_social` і, додатково, `email` (LinkedIn
-   додає його автоматично разом з OpenID Connect). Список міг не оновитись
-   одразу — якщо бачите "No permissions added", перезавантажте сторінку.
+### 10.4. Auth tab
+1. **Client ID** and **Primary Client Secret**: write the Client ID in your setup record (module 01). Save the secret in your password manager. The script asks for it in module 11.
+2. **Token time to live duration**: we saw **2 months (5184000 seconds)**, which matches the "~60 days" in modules 11 and 62.
+3. **Authorized redirect URLs for your app** → "Add redirect URL" → enter `http://localhost:8765/callback` → **Update**. This is the default in `get_token.py`. If you use another port or path, enter the same value you pass to `--redirect-uri`.
+4. **OAuth 2.0 scopes**: after adding the products you should see `openid`, `profile`, `w_member_social` and also `email`, which LinkedIn adds together with OpenID Connect. If you see "No permissions added", reload the page.
 
-## Перевірка «працює»
-На вкладці Products обидва продукти в розділі "Added products" (не
-"Available products" з сірою неактивною кнопкою). На вкладці Auth є
-redirect URL і непорожній список OAuth 2.0 scopes.
+## Check
+Both products are under "Added products" on the Products tab. The Auth tab has a redirect URL and a list of OAuth 2.0 scopes.
 
-## Що це дає Claude
-Нічого напряму — це підготовка перед модулем 11 (отримання токена).
+## What this gives Claude
+Nothing yet. It prepares module 11.
 
-## Безпека і обмеження
-`Client Secret` — це пароль застосунку. Не вставляйте його в чат з Claude;
-вводьте його лише на запит `get_token.py`, який запускаєте самі у своєму
-терміналі. Коли сторінка показує спливне вікно з Premium-триалом чи іншою
-підпискою — закривайте не активуючи, якщо людина окремо не попросила.
+## Safety and limits
+The `Client Secret` is your app's password. Don't paste it into a chat with Claude. Type it only when `get_token.py` asks, in a terminal you opened yourself. Close any Premium or subscription pop-ups without activating them.
 
-## Типові помилки
-| Помилка | Причина | Що робити |
+## Common errors
+| Error | Cause | What to do |
 |---|---|---|
-| "Please input a valid LinkedIn Page URL or type to search by company name." | Компанії з такою назвою не знайдено | Створіть нову сторінку (п. 10.1) або введіть точнішу назву/URL наявної |
-| Industry не приймається | Поле вимагає вибір зі списку автодоповнення, довільний текст не підходить | Введіть кілька літер і дочекайтесь і оберіть варіант зі списку |
-| OAuth 2.0 scopes порожні одразу після додавання продуктів | Сторінка не встигла оновитись | Перезавантажте вкладку Auth |
-| Спливло вікно з пропозицією Premium-підписки після створення сторінки чи застосунку | Маркетинг LinkedIn, не частина потрібного налаштування | Закрийте (X), не натискайте "Redeem" |
+| "Please input a valid LinkedIn Page URL or type to search by company name." | No company with that name | Create a page (10.1) or enter the exact name or URL of an existing one |
+| Industry isn't accepted | You have to pick a value from the list | Type a few letters, wait, choose from the list |
+| OAuth 2.0 scopes are empty after adding products | The page hasn't refreshed | Reload the Auth tab |
+| A Premium offer pops up | LinkedIn marketing | Close it (X), don't click "Redeem" |
 
-## Запиши в паспорт
-Назву застосунку, Client ID, назву і URL прив'язаної сторінки, які продукти
-додано, redirect URL, дату перевірки.
+## Add to your setup record
+App name, Client ID, the linked page's name and URL, products added, redirect URL, date checked.

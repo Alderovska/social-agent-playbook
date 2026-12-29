@@ -1,47 +1,31 @@
 ---
 module: 13-connection-test
-status: перевірено на реальному акаунті (2026-12-29)
-time: ~10 хв
-who: власник профілю
+status: tested on a real account (2026-12-29)
+time: ~10 min
+who: profile owner
 ---
 
-# 13. Тест усіх підключень
+# 13. Connection test
 
-## Навіщо
-Остання перевірка перед тим, як почати реально використовувати конектор з
-Claude в роботі (модуль 20).
+## Why
+The last check before you use the connector for real work (module 20).
 
-## Передумови
-Модулі 10–12 пройдено.
+## Requirements
+Modules 10-12 are done.
 
-## Кроки
-1. Попросіть Claude: «хто я в LinkedIn?» — має викликати `linkedin_whoami`
-   і показати ваше ім'я та person URN.
-2. Попросіть: «перевір з'єднання з LinkedIn» — `linkedin_check_connection`,
-   має показати, що токен чинний, і приблизний термін дії.
-3. Попросіть: «підготуй (але не публікуй) тестовий пост з текстом "тест
-   конектора"» — Claude має показати точний текст і сказати, що без вашого
-   «так» нічого не піде в LinkedIn (dry-run).
-4. **На свій розсуд**, якщо готові, щоб на кілька секунд з'явився й одразу
-   зник публічний тестовий пост: скажіть «так, опублікуй і видали». Claude
-   опублікує його, ви побачите пост на профілі, і Claude його видалить.
-   Прочитати пост через API не можна (403, модуль 62). Якщо видалення не
-   спрацює, видаліть пост вручну в LinkedIn.
+## Steps
+1. Ask Claude: "Who am I on LinkedIn?" It should call `linkedin_whoami` and show your name and person URN.
+2. Ask: "Check the LinkedIn connection." `linkedin_check_connection` should say the token is valid and roughly for how long.
+3. Ask: "Prepare, but don't publish, a test post that says 'connector test'." Claude should show the exact text and say nothing goes to LinkedIn without your "yes" (a dry run).
+4. **Optional**, if you don't mind a public test post appearing for a few seconds: say "yes, publish it and then delete it". Claude publishes, you look at the post on your profile, and Claude deletes it. The API can't read the post back (403, module 62). If deleting fails, remove the post by hand on LinkedIn.
 
-## Перевірка «працює»
-Усі чотири кроки пройшли без помилок; у кроці 4 (якщо робили) пост зник з
-вашого профілю після видалення.
+## Check
+All steps passed. If you did step 4, the post is gone from your profile.
 
-**Перевірено 2026-12-29:** кроки 1-3 пройшли одразу. Крок 4 пройшов не з
-плейсхолдер-текстом, а відразу зі справжнім першим постом користувачки —
-після явного «так» на точний текст його опубліковано і **свідомо лишено
-опублікованим** (не видалено), бо це був реальний контент, а не одноразовий
-тест. Повний цикл «опублікувати → перевірити → видалити» як такий окремо не
-прогонявся; коректність `linkedin_delete_post` лишається не перевіреною на
-реальному акаунті.
+**Tested 2026-12-29:** steps 1-3 passed. For step 4 a real post was published and kept, so the full publish-and-delete cycle was not run. `linkedin_delete_post` is still unproven on a real account.
 
-## Типові помилки
-Див. `61-troubleshooting.md`.
+## Common errors
+See `61-troubleshooting.md`.
 
-## Запиши в паспорт
-Дату тесту й результат (модуль 01, рядок «Повний тест»).
+## Add to your setup record
+Test date and result (module 01, "Full test").

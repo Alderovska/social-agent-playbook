@@ -1,17 +1,17 @@
-# Бібліотека інструкцій
+# Instruction library
 
-Кроки, за якими людина без технічного досвіду підключає ШІ-агента до своїх соцмереж.
+Steps that let a person with no technical background connect an AI agent to their social media.
 
-## Бібліотеки
-- `linkedin/`: особистий профіль LinkedIn. Почати з `linkedin/00-map.md`.
-- `facebook/`: Facebook, Instagram і реклама Meta. Почати з `facebook/00-map.md`.
+## Libraries
+- `linkedin/`: a personal LinkedIn profile. Start with `linkedin/00-map.md`.
+- `facebook/`: Facebook, Instagram and Meta ads. Start with `facebook/00-map.md`.
 
-## Принципи
-1. Спершу офіційні інструменти платформи, сторонні сервіси лише як запасний варіант.
-2. Жодних ID, паролів і токенів у тексті інструкцій. Усі ваші дані живуть у вашому «паспорті підключення».
-3. Кожен модуль закінчується перевіркою «працює». Модуль не вважається пройденим без неї.
-4. Claude нічого не публікує, не запускає, не витрачає гроші і не видаляє без явного підтвердження людини.
-5. Інструкцію перевіряють, пройшовши повне флоу на реальному акаунті. Що зламалося, те виправляємо в модулі.
+## Principles
+1. The platform's official tools come first. Third-party services are only a fallback.
+2. No IDs, passwords or tokens in the instructions. All your data lives in your setup record.
+3. Every module ends with a check. Without it, the module isn't done.
+4. Claude doesn't publish, launch, spend money or delete anything without a clear confirmation from a person.
+5. We test instructions by going through the whole flow on a real account, and fix whatever breaks.
 
-## Як писати новий модуль
-Копіюйте `_template.md`. Нумерація: перша цифра = розділ карти.
+## Writing a new module
+Copy `_template.md`. The first digit of the number is the section on the map.
