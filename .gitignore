@@ -1,0 +1,11 @@
+# secrets and local state
+*.env
+meta-tokens*
+!*.env.example
+settings.env
+calendar.csv
+images/
+logs/
+__pycache__/
+.DS_Store
+dist/

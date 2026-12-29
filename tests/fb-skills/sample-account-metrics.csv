@@ -1,0 +1,9 @@
+level,name,status,spend_uah,impressions,reach,frequency,link_clicks,ctr_link_pct,results,result_type,cost_per_result_uah,period
+campaign,ExampleDent_Leads_Kyiv_011126,ACTIVE,18400,212000,61000,3.48,2120,1.00,58,lead,317,last_28d
+campaign,ExampleDent_Leads_Kyiv_011126,ACTIVE,15100,190000,72000,2.64,2470,1.30,71,lead,213,prev_28d
+ad,ExampleDent_..._Video_KT,ACTIVE,9800,104000,,3.9,830,0.80,22,lead,445,last_28d
+ad,ExampleDent_..._Video_KT,ACTIVE,8200,98000,,2.9,1180,1.20,35,lead,234,prev_28d
+ad,ExampleDent_..._Static_Price,ACTIVE,6100,78000,,3.1,1010,1.29,28,lead,218,last_28d
+ad,ExampleDent_..._Static_Price,ACTIVE,4900,64000,,2.4,880,1.38,26,lead,188,prev_28d
+ad,ExampleDent_..._Carousel_Team,ACTIVE,2500,30000,,2.2,280,0.93,8,lead,313,last_28d
+ad,ExampleDent_..._Carousel_Team,ACTIVE,2000,28000,,2.0,410,1.46,10,lead,200,prev_28d
